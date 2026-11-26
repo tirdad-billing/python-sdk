@@ -19,8 +19,6 @@ Metric = Union[
         "credit_consumption",
         "credit_topups",
         "net_billing",
-        "invoice_total_issued",
-        "net_billing_issued",
         "active_customers",
     ],
     UnrecognizedStr,

@@ -40,7 +40,7 @@ from .overridelineitemrequest import (
     OverrideLineItemRequestTypedDict,
 )
 from .paymentbehavior import PaymentBehavior
-from .paymentterms import PaymentTerms
+from .paymenttermstype import PaymentTermsType
 from .prorationbehavior import ProrationBehavior
 from .settingsoverride import SettingsOverride, SettingsOverrideTypedDict
 from .subscriptioncouponinput import (
@@ -58,10 +58,25 @@ from .subscriptionphasecreaterequest import (
 from .subscriptionstatus import SubscriptionStatus
 from .taxrateoverride import TaxRateOverride, TaxRateOverrideTypedDict
 from datetime import datetime
+import pydantic
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
-from typing import Dict, List, Optional
-from typing_extensions import NotRequired, TypedDict
+from typing import Dict, List, Literal, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+CreateSubscriptionRequestPaymentTerms = Literal[
+    "15 NET",
+    "30 NET",
+    "45 NET",
+    "60 NET",
+    "75 NET",
+    "90 NET",
+    "DUE_ON_RECEIPT",
+    "END_OF_MONTH",
+    "END_OF_NEXT_MONTH",
+]
+r"""Deprecated: use payment_terms_type and payment_terms_days. \"<days> NET\" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
 
 
 class CreateSubscriptionRequestTypedDict(TypedDict):
@@ -129,7 +144,11 @@ class CreateSubscriptionRequestTypedDict(TypedDict):
     override_line_items: NotRequired[List[OverrideLineItemRequestTypedDict]]
     r"""OverrideLineItems overrides specific plan prices for this subscription."""
     payment_behavior: NotRequired[PaymentBehavior]
-    payment_terms: NotRequired[PaymentTerms]
+    payment_terms: NotRequired[CreateSubscriptionRequestPaymentTerms]
+    payment_terms_days: NotRequired[int]
+    r"""PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS."""
+    payment_terms_type: NotRequired[PaymentTermsType]
+    r"""DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
     phases: NotRequired[List[SubscriptionPhaseCreateRequestTypedDict]]
     proration_behavior: NotRequired[ProrationBehavior]
     settings: NotRequired[SettingsOverrideTypedDict]
@@ -247,7 +266,18 @@ class CreateSubscriptionRequest(BaseModel):
 
     payment_behavior: Optional[PaymentBehavior] = None
 
-    payment_terms: Optional[PaymentTerms] = None
+    payment_terms: Annotated[
+        Optional[CreateSubscriptionRequestPaymentTerms],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+
+    payment_terms_days: Optional[int] = None
+    r"""PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS."""
+
+    payment_terms_type: Optional[PaymentTermsType] = None
+    r"""DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
 
     phases: Optional[List[SubscriptionPhaseCreateRequest]] = None
 
@@ -311,6 +341,8 @@ class CreateSubscriptionRequest(BaseModel):
                 "override_line_items",
                 "payment_behavior",
                 "payment_terms",
+                "payment_terms_days",
+                "payment_terms_type",
                 "phases",
                 "proration_behavior",
                 "settings",

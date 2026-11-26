@@ -8,17 +8,22 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class StripePaymentGatewayOptionsTypedDict(TypedDict):
+    allow_promotion_codes: NotRequired[bool]
+    r"""AllowPromotionCodes lets the customer enter a promotion code; nil keeps it on."""
     tax_id_collection_enabled: NotRequired[bool]
     r"""TaxIDCollectionEnabled only applies to PAYMENT_LINK Checkout Sessions."""
 
 
 class StripePaymentGatewayOptions(BaseModel):
+    allow_promotion_codes: Optional[bool] = None
+    r"""AllowPromotionCodes lets the customer enter a promotion code; nil keeps it on."""
+
     tax_id_collection_enabled: Optional[bool] = None
     r"""TaxIDCollectionEnabled only applies to PAYMENT_LINK Checkout Sessions."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["tax_id_collection_enabled"])
+        optional_fields = set(["allow_promotion_codes", "tax_id_collection_enabled"])
         serialized = handler(self)
         m = {}
 

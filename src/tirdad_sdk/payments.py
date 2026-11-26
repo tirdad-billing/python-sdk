@@ -319,11 +319,11 @@ class Payments(BaseSDK):
     def create_payment(
         self,
         *,
-        amount: str,
         currency: str,
         destination_id: str,
         destination_type: models.PaymentDestinationType,
         payment_method_type: models.PaymentMethodType,
+        amount: Optional[str] = None,
         cancel_url: Optional[str] = None,
         gateway_options: Optional[
             Union[models.PaymentGatewayOptions, models.PaymentGatewayOptionsTypedDict]
@@ -344,11 +344,11 @@ class Payments(BaseSDK):
 
         Use when recording a payment against an invoice (e.g. after receiving funds via a gateway or manual entry).
 
-        :param amount:
         :param currency:
         :param destination_id:
         :param destination_type:
         :param payment_method_type:
+        :param amount: Amount defaults to the invoice's amount remaining for invoice payments when zero or omitted.
         :param cancel_url:
         :param gateway_options:
         :param idempotency_key:
@@ -464,11 +464,11 @@ class Payments(BaseSDK):
     async def create_payment_async(
         self,
         *,
-        amount: str,
         currency: str,
         destination_id: str,
         destination_type: models.PaymentDestinationType,
         payment_method_type: models.PaymentMethodType,
+        amount: Optional[str] = None,
         cancel_url: Optional[str] = None,
         gateway_options: Optional[
             Union[models.PaymentGatewayOptions, models.PaymentGatewayOptionsTypedDict]
@@ -489,11 +489,11 @@ class Payments(BaseSDK):
 
         Use when recording a payment against an invoice (e.g. after receiving funds via a gateway or manual entry).
 
-        :param amount:
         :param currency:
         :param destination_id:
         :param destination_type:
         :param payment_method_type:
+        :param amount: Amount defaults to the invoice's amount remaining for invoice payments when zero or omitted.
         :param cancel_url:
         :param gateway_options:
         :param idempotency_key:

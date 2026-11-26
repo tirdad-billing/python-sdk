@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from tirdad_sdk.analytics import Analytics
     from tirdad_sdk.billing_entities import BillingEntities
     from tirdad_sdk.checkout import Checkout
+    from tirdad_sdk.collections import Collections
     from tirdad_sdk.commitments import Commitments
     from tirdad_sdk.contracts import Contracts
     from tirdad_sdk.costs import Costs
@@ -75,6 +76,7 @@ class Tirdad(BaseSDK):
     analytics: "Analytics"
     billing_entities: "BillingEntities"
     checkout: "Checkout"
+    collections: "Collections"
     commitments: "Commitments"
     contracts: "Contracts"
     costs: "Costs"
@@ -123,6 +125,7 @@ class Tirdad(BaseSDK):
         "analytics": ("tirdad_sdk.analytics", "Analytics"),
         "billing_entities": ("tirdad_sdk.billing_entities", "BillingEntities"),
         "checkout": ("tirdad_sdk.checkout", "Checkout"),
+        "collections": ("tirdad_sdk.collections", "Collections"),
         "commitments": ("tirdad_sdk.commitments", "Commitments"),
         "contracts": ("tirdad_sdk.contracts", "Contracts"),
         "costs": ("tirdad_sdk.costs", "Costs"),

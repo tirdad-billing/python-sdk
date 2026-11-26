@@ -12,11 +12,12 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class CreatePaymentRequestTypedDict(TypedDict):
-    amount: str
     currency: str
     destination_id: str
     destination_type: PaymentDestinationType
     payment_method_type: PaymentMethodType
+    amount: NotRequired[str]
+    r"""Amount defaults to the invoice's amount remaining for invoice payments when zero or omitted."""
     cancel_url: NotRequired[str]
     gateway_options: NotRequired[PaymentGatewayOptionsTypedDict]
     idempotency_key: NotRequired[str]
@@ -29,8 +30,6 @@ class CreatePaymentRequestTypedDict(TypedDict):
 
 
 class CreatePaymentRequest(BaseModel):
-    amount: str
-
     currency: str
 
     destination_id: str
@@ -38,6 +37,9 @@ class CreatePaymentRequest(BaseModel):
     destination_type: PaymentDestinationType
 
     payment_method_type: PaymentMethodType
+
+    amount: Optional[str] = None
+    r"""Amount defaults to the invoice's amount remaining for invoice payments when zero or omitted."""
 
     cancel_url: Optional[str] = None
 
@@ -61,6 +63,7 @@ class CreatePaymentRequest(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "amount",
                 "cancel_url",
                 "gateway_options",
                 "idempotency_key",

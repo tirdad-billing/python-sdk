@@ -1,0 +1,14 @@
+# ReminderSummary
+
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `approved`                                                                     | *Optional[int]*                                                                | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `customer_count`                                                               | *Optional[int]*                                                                | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `held`                                                                         | *Optional[int]*                                                                | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `invoice_count`                                                                | *Optional[int]*                                                                | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `overdue_totals`                                                               | List[[models.CollectionsCurrencyTotal](../models/collectionscurrencytotal.md)] | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `skipped`                                                                      | *Optional[int]*                                                                | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `to_review`                                                                    | *Optional[int]*                                                                | :heavy_minus_sign:                                                             | N/A                                                                            |

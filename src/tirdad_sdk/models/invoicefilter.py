@@ -79,7 +79,9 @@ class InvoiceFilterTypedDict(TypedDict):
     period_start_lte: NotRequired[str]
     r"""period_start_lte filters invoices with period_start <= value"""
     skip_line_items: NotRequired[bool]
-    r"""SkipLineItems if true, will not include line items in the response"""
+    r"""SkipLineItems if true, will not include line items in the response.
+    Pages that include line items are limited to MaxInvoiceListLimitWithLineItems invoices.
+    """
     sort: NotRequired[List[SortConditionTypedDict]]
     start_time: NotRequired[datetime]
     status: NotRequired[Status]
@@ -177,7 +179,9 @@ class InvoiceFilter(BaseModel):
     r"""period_start_lte filters invoices with period_start <= value"""
 
     skip_line_items: Optional[bool] = None
-    r"""SkipLineItems if true, will not include line items in the response"""
+    r"""SkipLineItems if true, will not include line items in the response.
+    Pages that include line items are limited to MaxInvoiceListLimitWithLineItems invoices.
+    """
 
     sort: Optional[List[SortCondition]] = None
 

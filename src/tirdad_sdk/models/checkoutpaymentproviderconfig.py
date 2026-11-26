@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .collectionmethod import CollectionMethod
+from .duration import Duration, DurationTypedDict
 from .paymentmethodtype import PaymentMethodType
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
@@ -16,6 +17,7 @@ class CheckoutPaymentProviderConfigTypedDict(TypedDict):
     the customer is present, so a missed auto-charge may fall back to a hosted
     authorization link. Set true only from merchant-initiated paths (auto top-up).
     """
+    link_expiry: NotRequired[DurationTypedDict]
     max_mandate_limit: NotRequired[str]
     notify_customer: NotRequired[bool]
     r"""NotifyCustomer lets the gateway email/SMS the payment link to the customer."""
@@ -31,6 +33,8 @@ class CheckoutPaymentProviderConfig(BaseModel):
     authorization link. Set true only from merchant-initiated paths (auto top-up).
     """
 
+    link_expiry: Optional[Duration] = None
+
     max_mandate_limit: Optional[str] = None
 
     notify_customer: Optional[bool] = None
@@ -44,6 +48,7 @@ class CheckoutPaymentProviderConfig(BaseModel):
             [
                 "collection_method",
                 "customer_not_present",
+                "link_expiry",
                 "max_mandate_limit",
                 "notify_customer",
                 "payment_method",

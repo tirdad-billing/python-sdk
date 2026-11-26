@@ -5,6 +5,7 @@
 ### Available Operations
 
 * [create_checkout_session](#create_checkout_session) - Create checkout session
+* [query_checkout_session](#query_checkout_session) - Query checkout sessions
 * [get_checkout_session](#get_checkout_session) - Get checkout session
 * [delete_checkout_session](#delete_checkout_session) - Delete checkout session
 * [cancel_checkout_session](#cancel_checkout_session) - Cancel checkout session
@@ -60,6 +61,61 @@ with Tirdad(
 | models.errors.ErrorResponse      | 500                              | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 
+## query_checkout_session
+
+Use when listing checkout sessions, e.g. a customer's sessions. Expand is not supported here; read one session with GET /checkout/sessions/{id}?expand=invoice,payment for its invoice, payment and attempts.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="queryCheckoutSession" method="post" path="/checkout/sessions/search" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.checkout.query_checkout_session()
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                   | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `actions`                                                                                   | List[[models.CheckoutAction](../../models/checkoutaction.md)]                               | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `checkout_invoice_ids`                                                                      | List[*str*]                                                                                 | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `checkout_payment_ids`                                                                      | List[*str*]                                                                                 | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `checkout_statuses`                                                                         | List[[models.CheckoutStatus](../../models/checkoutstatus.md)]                               | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `configuration`                                                                             | [Optional[models.CheckoutConfigurationFilter]](../../models/checkoutconfigurationfilter.md) | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `customer_ids`                                                                              | List[*str*]                                                                                 | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `expand`                                                                                    | *Optional[str]*                                                                             | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `expires_at_gt`                                                                             | *Optional[str]*                                                                             | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `expires_at_lt`                                                                             | *Optional[str]*                                                                             | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `limit`                                                                                     | *Optional[int]*                                                                             | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `offset`                                                                                    | *Optional[int]*                                                                             | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `order`                                                                                     | [Optional[models.CheckoutSessionFilterOrder]](../../models/checkoutsessionfilterorder.md)   | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `payment_providers`                                                                         | List[[models.CheckoutPaymentProvider](../../models/checkoutpaymentprovider.md)]             | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `sort`                                                                                      | *Optional[str]*                                                                             | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `status`                                                                                    | [Optional[models.Status]](../../models/status.md)                                           | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `retries`                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                            | :heavy_minus_sign:                                                                          | Configuration to override the default retry behavior of the client.                         |
+
+### Response
+
+**[models.ListCheckoutSessionsResponse](../../models/listcheckoutsessionsresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400                              | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
 ## get_checkout_session
 
 Get checkout session
@@ -87,6 +143,7 @@ with Tirdad(
 | Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Checkout session ID                                                 |
+| `expand`                                                            | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Comma-separated fields to expand: invoice, payment                  |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response
@@ -97,7 +154,7 @@ with Tirdad(
 
 | Error Type                       | Status Code                      | Content Type                     |
 | -------------------------------- | -------------------------------- | -------------------------------- |
-| models.errors.ErrorResponse      | 404                              | application/json                 |
+| models.errors.ErrorResponse      | 400, 404                         | application/json                 |
 | models.errors.ErrorResponse      | 500                              | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 

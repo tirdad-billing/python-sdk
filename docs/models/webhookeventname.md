@@ -50,6 +50,7 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"payment.updated"`
 - `"payment.failed"`
 - `"payment.attempt.failed"`
+- `"payment.attempt.succeeded"`
 - `"payment.success"`
 - `"payment.pending"`
 - `"refund.created"`

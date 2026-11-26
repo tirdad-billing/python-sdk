@@ -1,0 +1,13 @@
+# CollectionsColumnPageResponse
+
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `as_of`                                                                    | *Optional[str]*                                                            | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `cards`                                                                    | List[[models.CollectionsItem](../models/collectionsitem.md)]               | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `has_more`                                                                 | *Optional[bool]*                                                           | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `key`                                                                      | [Optional[models.CollectionsColumnKey]](../models/collectionscolumnkey.md) | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `page`                                                                     | *Optional[int]*                                                            | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `range`                                                                    | [Optional[models.CollectionsRange]](../models/collectionsrange.md)         | :heavy_minus_sign:                                                         | N/A                                                                        |

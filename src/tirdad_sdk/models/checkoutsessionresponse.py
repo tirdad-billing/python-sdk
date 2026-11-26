@@ -7,11 +7,15 @@ from .checkoutpaymentprovider import CheckoutPaymentProvider
 from .checkoutstatus import CheckoutStatus
 from .entitycreationresult import EntityCreationResult, EntityCreationResultTypedDict
 from .paymentaction import PaymentAction, PaymentActionTypedDict
+from .paymentresponse import PaymentResponse, PaymentResponseTypedDict
 from datetime import datetime
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
-from typing import Dict, Optional
+from typing import Dict, Optional, TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    from .invoiceresponse import InvoiceResponse, InvoiceResponseTypedDict
 
 
 class CheckoutSessionResponseTypedDict(TypedDict):
@@ -19,6 +23,7 @@ class CheckoutSessionResponseTypedDict(TypedDict):
     cancel_url: NotRequired[str]
     cancelled_at: NotRequired[datetime]
     checkout_invoice_id: NotRequired[str]
+    checkout_payment: NotRequired[PaymentResponseTypedDict]
     checkout_payment_id: NotRequired[str]
     checkout_status: NotRequired[CheckoutStatus]
     completed_at: NotRequired[datetime]
@@ -30,6 +35,7 @@ class CheckoutSessionResponseTypedDict(TypedDict):
     failure_url: NotRequired[str]
     id: NotRequired[str]
     idempotency_key: NotRequired[str]
+    invoice: NotRequired["InvoiceResponseTypedDict"]
     metadata: NotRequired[Dict[str, str]]
     next_poll_after_ms: NotRequired[int]
     r"""NextPollAfterMs is how long a client should wait before reading again.
@@ -63,6 +69,8 @@ class CheckoutSessionResponse(BaseModel):
 
     checkout_invoice_id: Optional[str] = None
 
+    checkout_payment: Optional[PaymentResponse] = None
+
     checkout_payment_id: Optional[str] = None
 
     checkout_status: Optional[CheckoutStatus] = None
@@ -84,6 +92,8 @@ class CheckoutSessionResponse(BaseModel):
     id: Optional[str] = None
 
     idempotency_key: Optional[str] = None
+
+    invoice: Optional["InvoiceResponse"] = None
 
     metadata: Optional[Dict[str, str]] = None
 
@@ -124,6 +134,7 @@ class CheckoutSessionResponse(BaseModel):
                 "cancel_url",
                 "cancelled_at",
                 "checkout_invoice_id",
+                "checkout_payment",
                 "checkout_payment_id",
                 "checkout_status",
                 "completed_at",
@@ -135,6 +146,7 @@ class CheckoutSessionResponse(BaseModel):
                 "failure_url",
                 "id",
                 "idempotency_key",
+                "invoice",
                 "metadata",
                 "next_poll_after_ms",
                 "payment",

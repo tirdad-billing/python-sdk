@@ -13,7 +13,7 @@ from .creditgrantresponse import CreditGrantResponse, CreditGrantResponseTypedDi
 from .customerresponse import CustomerResponse, CustomerResponseTypedDict
 from .lineitemgrouping import LineItemGrouping
 from .pausestatus import PauseStatus
-from .paymentterms import PaymentTerms
+from .paymenttermstype import PaymentTermsType
 from .planresponse import PlanResponse, PlanResponseTypedDict
 from .prorationbehavior import ProrationBehavior
 from .settingsoverride import SettingsOverride, SettingsOverrideTypedDict
@@ -33,10 +33,28 @@ from .subscriptionphaseresponse import (
 from .subscriptionstatus import SubscriptionStatus
 from .subscriptiontype import SubscriptionType
 from datetime import datetime
+import pydantic
 from pydantic import model_serializer
-from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
-from typing import Dict, List, Optional
-from typing_extensions import NotRequired, TypedDict
+from tirdad_sdk.types import BaseModel, UNSET_SENTINEL, UnrecognizedStr
+from typing import Dict, List, Literal, Optional, Union
+from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+SubscriptionResponseV2PaymentTerms = Union[
+    Literal[
+        "15 NET",
+        "30 NET",
+        "45 NET",
+        "60 NET",
+        "75 NET",
+        "90 NET",
+        "DUE_ON_RECEIPT",
+        "END_OF_MONTH",
+        "END_OF_NEXT_MONTH",
+    ],
+    UnrecognizedStr,
+]
+r"""Deprecated: use payment_terms_type and payment_terms_days. \"<days> NET\" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
 
 
 class SubscriptionResponseV2TypedDict(TypedDict):
@@ -122,7 +140,11 @@ class SubscriptionResponseV2TypedDict(TypedDict):
     r"""Pauses are included when subscription has pause status"""
     payment_behavior: NotRequired[str]
     r"""PaymentBehavior determines how subscription payments are handled"""
-    payment_terms: NotRequired[PaymentTerms]
+    payment_terms: NotRequired[SubscriptionResponseV2PaymentTerms]
+    payment_terms_days: NotRequired[int]
+    r"""PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS."""
+    payment_terms_type: NotRequired[PaymentTermsType]
+    r"""DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
     phases: NotRequired[List[SubscriptionPhaseResponseTypedDict]]
     r"""Phases are included when \"phases\" is in expand parameter"""
     plan: NotRequired[PlanResponseTypedDict]
@@ -278,7 +300,18 @@ class SubscriptionResponseV2(BaseModel):
     payment_behavior: Optional[str] = None
     r"""PaymentBehavior determines how subscription payments are handled"""
 
-    payment_terms: Optional[PaymentTerms] = None
+    payment_terms: Annotated[
+        Optional[SubscriptionResponseV2PaymentTerms],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+
+    payment_terms_days: Optional[int] = None
+    r"""PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS."""
+
+    payment_terms_type: Optional[PaymentTermsType] = None
+    r"""DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH."""
 
     phases: Optional[List[SubscriptionPhaseResponse]] = None
     r"""Phases are included when \"phases\" is in expand parameter"""
@@ -373,6 +406,8 @@ class SubscriptionResponseV2(BaseModel):
                 "pauses",
                 "payment_behavior",
                 "payment_terms",
+                "payment_terms_days",
+                "payment_terms_type",
                 "phases",
                 "plan",
                 "plan_id",

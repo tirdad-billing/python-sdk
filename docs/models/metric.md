@@ -26,6 +26,4 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"credit_consumption"`
 - `"credit_topups"`
 - `"net_billing"`
-- `"invoice_total_issued"`
-- `"net_billing_issued"`
 - `"active_customers"`

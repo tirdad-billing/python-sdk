@@ -43,6 +43,7 @@ WebhookEventName = Union[
         "payment.updated",
         "payment.failed",
         "payment.attempt.failed",
+        "payment.attempt.succeeded",
         "payment.success",
         "payment.pending",
         "refund.created",

@@ -19,6 +19,8 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class InvoiceSyncSettingsTypedDict(TypedDict):
+    auto_advance: NotRequired[bool]
+    r"""Nil lets the sync decide from the collection method and saved payment method."""
     deposit_to_account_id: NotRequired[str]
     r"""Zoho chart-of-accounts id (\"Deposit To\"). Empty omits account_id, leaving Zoho's
     Undeposited Funds default.a
@@ -35,6 +37,8 @@ class InvoiceSyncSettingsTypedDict(TypedDict):
     r"""Zoho payment modes are merchant-editable free strings with no id, so this is passed
     through verbatim. Empty means DefaultZohoPaymentMode.
     """
+    send_invoice_email: NotRequired[bool]
+    r"""Nil sends Stripe's invoice email for send_invoice invoices."""
     service_period_custom_fields: NotRequired[ServicePeriodCustomFieldsTypedDict]
     submit_for_approval: NotRequired[bool]
     r"""Zoho rejects payments on draft invoices, and merchants configure a Zoho auto-approval
@@ -43,6 +47,9 @@ class InvoiceSyncSettingsTypedDict(TypedDict):
 
 
 class InvoiceSyncSettings(BaseModel):
+    auto_advance: Optional[bool] = None
+    r"""Nil lets the sync decide from the collection method and saved payment method."""
+
     deposit_to_account_id: Optional[str] = None
     r"""Zoho chart-of-accounts id (\"Deposit To\"). Empty omits account_id, leaving Zoho's
     Undeposited Funds default.a
@@ -65,6 +72,9 @@ class InvoiceSyncSettings(BaseModel):
     through verbatim. Empty means DefaultZohoPaymentMode.
     """
 
+    send_invoice_email: Optional[bool] = None
+    r"""Nil sends Stripe's invoice email for send_invoice invoices."""
+
     service_period_custom_fields: Optional[ServicePeriodCustomFields] = None
 
     submit_for_approval: Optional[bool] = None
@@ -76,12 +86,14 @@ class InvoiceSyncSettings(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "auto_advance",
                 "deposit_to_account_id",
                 "global_custom_fields",
                 "metadata_custom_fields",
                 "normalize_fixed_to",
                 "payment_gateways",
                 "payment_mode",
+                "send_invoice_email",
                 "service_period_custom_fields",
                 "submit_for_approval",
             ]
