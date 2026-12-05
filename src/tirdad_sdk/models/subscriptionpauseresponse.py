@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .pausemode import PauseMode
 from .pausestatus import PauseStatus
+from .prorationbehavior import ProrationBehavior
 from .resumemode import ResumeMode
 from .status import Status
 from datetime import datetime
@@ -32,6 +33,9 @@ class SubscriptionPauseResponseTypedDict(TypedDict):
     pause_start: NotRequired[datetime]
     r"""PauseStart is when the pause actually started"""
     pause_status: NotRequired[PauseStatus]
+    proration_behavior: NotRequired[ProrationBehavior]
+    proration_credit_applied: NotRequired[bool]
+    r"""ProrationCreditApplied is set once this pause's paused share of advance fixed charges is credited."""
     reason: NotRequired[str]
     r"""Reason is the reason for pausing"""
     resume_mode: NotRequired[ResumeMode]
@@ -76,6 +80,11 @@ class SubscriptionPauseResponse(BaseModel):
 
     pause_status: Optional[PauseStatus] = None
 
+    proration_behavior: Optional[ProrationBehavior] = None
+
+    proration_credit_applied: Optional[bool] = None
+    r"""ProrationCreditApplied is set once this pause's paused share of advance fixed charges is credited."""
+
     reason: Optional[str] = None
     r"""Reason is the reason for pausing"""
 
@@ -110,6 +119,8 @@ class SubscriptionPauseResponse(BaseModel):
                 "pause_mode",
                 "pause_start",
                 "pause_status",
+                "proration_behavior",
+                "proration_credit_applied",
                 "reason",
                 "resume_mode",
                 "resumed_at",

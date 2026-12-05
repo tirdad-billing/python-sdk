@@ -60,7 +60,7 @@ with Tirdad(
 | Error Type                       | Status Code                      | Content Type                     |
 | -------------------------------- | -------------------------------- | -------------------------------- |
 | models.errors.ErrorResponse      | 400                              | application/json                 |
-| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.ErrorResponse      | 500, 503                         | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 
 ## get_usage_analytics
@@ -157,7 +157,7 @@ with Tirdad(
 | Error Type                       | Status Code                      | Content Type                     |
 | -------------------------------- | -------------------------------- | -------------------------------- |
 | models.errors.ErrorResponse      | 400                              | application/json                 |
-| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.ErrorResponse      | 500, 503                         | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 
 ## delete_events

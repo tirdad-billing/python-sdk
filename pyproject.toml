@@ -1,6 +1,6 @@
 [project]
 name = "tirdad-sdk"
-version = "2.1.52"
+version = "2.1.53"
 description = "Python Client SDK for the Tirdad API."
 authors = [{ name = "Tirdad" },]
 readme = "README.md"

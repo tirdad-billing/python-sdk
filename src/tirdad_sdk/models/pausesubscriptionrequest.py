@@ -9,11 +9,16 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class PauseSubscriptionRequestTypedDict(TypedDict):
-    r"""Pauses an active subscription now. Usage and arrear fixed charges up to the pause are billed on a closing invoice."""
+    r"""Pauses an active subscription now. No invoice is raised: the period keeps its one invoice, billed at the period end or at the cancellation. Usage is billed for the time the subscription was active, and fixed charges for the paused days follow proration_behavior."""
 
     metadata: NotRequired[Dict[str, str]]
     r"""Metadata stored on the pause
     @Example {\"requested_by\": \"customer\", \"channel\": \"support_ticket\"}
+    """
+    pause_grace_period_days: NotRequired[int]
+    r"""PauseGracePeriodDays cancels the subscription if it is not resumed within these days.
+    @Description Must not go past the current period end. When omitted, the pause_grace_period_days of the subscription_config setting is used, capped at the period end, and without it the subscription is cancelled at the current period end if it is still paused.
+    @Example 15
     """
     proration_behavior: NotRequired[ProrationBehavior]
     reason: NotRequired[str]
@@ -24,11 +29,17 @@ class PauseSubscriptionRequestTypedDict(TypedDict):
 
 
 class PauseSubscriptionRequest(BaseModel):
-    r"""Pauses an active subscription now. Usage and arrear fixed charges up to the pause are billed on a closing invoice."""
+    r"""Pauses an active subscription now. No invoice is raised: the period keeps its one invoice, billed at the period end or at the cancellation. Usage is billed for the time the subscription was active, and fixed charges for the paused days follow proration_behavior."""
 
     metadata: Optional[Dict[str, str]] = None
     r"""Metadata stored on the pause
     @Example {\"requested_by\": \"customer\", \"channel\": \"support_ticket\"}
+    """
+
+    pause_grace_period_days: Optional[int] = None
+    r"""PauseGracePeriodDays cancels the subscription if it is not resumed within these days.
+    @Description Must not go past the current period end. When omitted, the pause_grace_period_days of the subscription_config setting is used, capped at the period end, and without it the subscription is cancelled at the current period end if it is still paused.
+    @Example 15
     """
 
     proration_behavior: Optional[ProrationBehavior] = None
@@ -41,7 +52,9 @@ class PauseSubscriptionRequest(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["metadata", "proration_behavior", "reason"])
+        optional_fields = set(
+            ["metadata", "pause_grace_period_days", "proration_behavior", "reason"]
+        )
         serialized = handler(self)
         m = {}
 

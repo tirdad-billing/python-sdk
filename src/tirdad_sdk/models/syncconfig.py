@@ -16,6 +16,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class SyncConfigTypedDict(TypedDict):
     aws_marketplace: NotRequired[AWSMarketplaceSyncConfigTypedDict]
+    credit_note: NotRequired[EntitySyncConfigTypedDict]
     customer: NotRequired[EntitySyncConfigTypedDict]
     deal: NotRequired[EntitySyncConfigTypedDict]
     invoice: NotRequired[EntitySyncConfigTypedDict]
@@ -30,6 +31,8 @@ class SyncConfigTypedDict(TypedDict):
 
 class SyncConfig(BaseModel):
     aws_marketplace: Optional[AWSMarketplaceSyncConfig] = None
+
+    credit_note: Optional[EntitySyncConfig] = None
 
     customer: Optional[EntitySyncConfig] = None
 
@@ -56,6 +59,7 @@ class SyncConfig(BaseModel):
         optional_fields = set(
             [
                 "aws_marketplace",
+                "credit_note",
                 "customer",
                 "deal",
                 "invoice",

@@ -12,6 +12,8 @@ from typing_extensions import NotRequired, TypedDict
 class GetDetailedCostAnalyticsResponseTypedDict(TypedDict):
     cost_analytics: NotRequired[List[CostAnalyticItemTypedDict]]
     r"""Cost analytics array (flattened from nested structure)"""
+    cost_unavailable_reason: NotRequired[str]
+    r"""CostUnavailableReason is set when cost could not be calculated; cost, margin and ROI are then zero."""
     currency: NotRequired[str]
     end_time: NotRequired[datetime]
     margin: NotRequired[str]
@@ -31,6 +33,9 @@ class GetDetailedCostAnalyticsResponseTypedDict(TypedDict):
 class GetDetailedCostAnalyticsResponse(BaseModel):
     cost_analytics: Optional[List[CostAnalyticItem]] = None
     r"""Cost analytics array (flattened from nested structure)"""
+
+    cost_unavailable_reason: Optional[str] = None
+    r"""CostUnavailableReason is set when cost could not be calculated; cost, margin and ROI are then zero."""
 
     currency: Optional[str] = None
 
@@ -60,6 +65,7 @@ class GetDetailedCostAnalyticsResponse(BaseModel):
         optional_fields = set(
             [
                 "cost_analytics",
+                "cost_unavailable_reason",
                 "currency",
                 "end_time",
                 "margin",

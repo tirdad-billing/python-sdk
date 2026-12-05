@@ -1458,6 +1458,7 @@ if TYPE_CHECKING:
     from .modifysubscriptiontype import ModifySubscriptionType
     from .onexistingentitypolicy import OnExistingEntityPolicy
     from .onpendingschedulepolicy import OnPendingSchedulePolicy
+    from .outboundoptions import OutboundOptions, OutboundOptionsTypedDict
     from .overrideentitlementrequest import (
         OverrideEntitlementRequest,
         OverrideEntitlementRequestTypedDict,
@@ -3593,6 +3594,8 @@ __all__ = [
     "OnExistingEntityPolicy",
     "OnPendingSchedulePolicy",
     "Op",
+    "OutboundOptions",
+    "OutboundOptionsTypedDict",
     "OverrideEntitlementRequest",
     "OverrideEntitlementRequestTypedDict",
     "OverrideLineItemRequest",
@@ -5425,6 +5428,8 @@ _dynamic_imports: dict[str, str] = {
     "ModifySubscriptionType": ".modifysubscriptiontype",
     "OnExistingEntityPolicy": ".onexistingentitypolicy",
     "OnPendingSchedulePolicy": ".onpendingschedulepolicy",
+    "OutboundOptions": ".outboundoptions",
+    "OutboundOptionsTypedDict": ".outboundoptions",
     "OverrideEntitlementRequest": ".overrideentitlementrequest",
     "OverrideEntitlementRequestTypedDict": ".overrideentitlementrequest",
     "OverrideLineItemRequest": ".overridelineitemrequest",
