@@ -13,3 +13,4 @@ value: GetTaxRatesStatus = "published"
 - `"published"`
 - `"deleted"`
 - `"archived"`
+- `"suppressed"`

@@ -6,14 +6,17 @@ from .sortcondition import SortCondition, SortConditionTypedDict
 from .status import Status
 from datetime import datetime
 from pydantic import model_serializer
-from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
-from typing import Dict, List, Literal, Optional
+from tirdad_sdk.types import BaseModel, UNSET_SENTINEL, UnrecognizedStr
+from typing import Dict, List, Literal, Optional, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-CustomerFilterOrder = Literal[
-    "asc",
-    "desc",
+CustomerFilterOrder = Union[
+    Literal[
+        "asc",
+        "desc",
+    ],
+    UnrecognizedStr,
 ]
 
 

@@ -13,3 +13,4 @@ value: ListBillingEntitiesStatus = "published"
 - `"published"`
 - `"deleted"`
 - `"archived"`
+- `"suppressed"`

@@ -3,7 +3,6 @@
 from __future__ import annotations
 from .ledgeraccountkey import LedgerAccountKey
 from .revenuereportgroupby import RevenueReportGroupBy
-from datetime import datetime
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
 from typing import List, Optional
@@ -11,18 +10,19 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class RollforwardRequestTypedDict(TypedDict):
-    currency: str
-    period_start: datetime
+    period_start: str
     r"""YYYY-MM"""
     accounts: NotRequired[List[LedgerAccountKey]]
     r"""defaults to [deferred_revenue]"""
     contract_ids: NotRequired[List[str]]
+    currency: NotRequired[str]
+    r"""defaults to the currency with the most entries"""
     customer_ids: NotRequired[List[str]]
     group_by: NotRequired[List[RevenueReportGroupBy]]
     limit: NotRequired[int]
     r"""item rows per page; totals are never paged"""
     offset: NotRequired[int]
-    period_end: NotRequired[datetime]
+    period_end: NotRequired[str]
     r"""YYYY-MM, an ended month; defaults to period_start"""
     pob_ids: NotRequired[List[str]]
     posted_by: NotRequired[str]
@@ -30,15 +30,16 @@ class RollforwardRequestTypedDict(TypedDict):
 
 
 class RollforwardRequest(BaseModel):
-    currency: str
-
-    period_start: datetime
+    period_start: str
     r"""YYYY-MM"""
 
     accounts: Optional[List[LedgerAccountKey]] = None
     r"""defaults to [deferred_revenue]"""
 
     contract_ids: Optional[List[str]] = None
+
+    currency: Optional[str] = None
+    r"""defaults to the currency with the most entries"""
 
     customer_ids: Optional[List[str]] = None
 
@@ -49,7 +50,7 @@ class RollforwardRequest(BaseModel):
 
     offset: Optional[int] = None
 
-    period_end: Optional[datetime] = None
+    period_end: Optional[str] = None
     r"""YYYY-MM, an ended month; defaults to period_start"""
 
     pob_ids: Optional[List[str]] = None
@@ -63,6 +64,7 @@ class RollforwardRequest(BaseModel):
             [
                 "accounts",
                 "contract_ids",
+                "currency",
                 "customer_ids",
                 "group_by",
                 "limit",

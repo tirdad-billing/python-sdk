@@ -29,6 +29,14 @@ if TYPE_CHECKING:
         AccountingPeriodResponseTypedDict,
     )
     from .accountingperiodstatus import AccountingPeriodStatus
+    from .activatecontractop import (
+        ActivateContractRequestRequest,
+        ActivateContractRequestRequestTypedDict,
+    )
+    from .activatecontractrequest import (
+        ActivateContractRequest,
+        ActivateContractRequestTypedDict,
+    )
     from .activatedraftsubscriptionrequest import (
         ActivateDraftSubscriptionRequest,
         ActivateDraftSubscriptionRequestTypedDict,
@@ -261,6 +269,18 @@ if TYPE_CHECKING:
         CancelSubscriptionScheduleRequestTypedDict,
     )
     from .carddetails import CardDetails, CardDetailsTypedDict
+    from .changecustomerbillingentityop import (
+        ChangeCustomerBillingEntityRequestRequest,
+        ChangeCustomerBillingEntityRequestRequestTypedDict,
+    )
+    from .changecustomerbillingentityrequest import (
+        ChangeCustomerBillingEntityRequest,
+        ChangeCustomerBillingEntityRequestTypedDict,
+    )
+    from .changecustomerbillingentityresponse import (
+        ChangeCustomerBillingEntityResponse,
+        ChangeCustomerBillingEntityResponseTypedDict,
+    )
     from .changedaddonassociation import (
         ChangedAddonAssociation,
         ChangedAddonAssociationTypedDict,
@@ -369,6 +389,24 @@ if TYPE_CHECKING:
         CommitmentUsageValue,
         CommitmentUsageValueTypedDict,
     )
+    from .completecontractdraftop import (
+        CompleteContractDraftRequest,
+        CompleteContractDraftRequestTypedDict,
+    )
+    from .completedraftrequest import (
+        CompleteDraftRequest,
+        CompleteDraftRequestTypedDict,
+    )
+    from .computeinvoiceop import (
+        ComputeInvoiceRequest,
+        ComputeInvoiceRequestTypedDict,
+        ComputeInvoiceResponseResponse,
+        ComputeInvoiceResponseResponseTypedDict,
+    )
+    from .computeinvoiceresponse import (
+        ComputeInvoiceResponse,
+        ComputeInvoiceResponseTypedDict,
+    )
     from .configurationdetails import (
         ConfigurationDetails,
         ConfigurationDetailsTypedDict,
@@ -382,7 +420,44 @@ if TYPE_CHECKING:
         ContractAssociationResponse,
         ContractAssociationResponseTypedDict,
     )
-    from .contractresponse import ContractResponse, ContractResponseTypedDict
+    from .contractdocument import ContractDocument, ContractDocumentTypedDict
+    from .contractextractionstatus import ContractExtractionStatus
+    from .contractproductcandidate import (
+        ContractProductCandidate,
+        ContractProductCandidateTypedDict,
+    )
+    from .contractproductmatch import (
+        ContractProductMatch,
+        ContractProductMatchTypedDict,
+    )
+    from .contractresponse import (
+        ContractResponse,
+        ContractResponseTypedDict,
+        Extraction,
+        ExtractionTypedDict,
+    )
+    from .contractreviewcheck import ContractReviewCheck, ContractReviewCheckTypedDict
+    from .contractreviewcustomer import (
+        ContractReviewCustomer,
+        ContractReviewCustomerChoice,
+        ContractReviewCustomerTypedDict,
+    )
+    from .contractreviewproduct import (
+        ContractReviewProduct,
+        ContractReviewProductChoice,
+        ContractReviewProductTypedDict,
+    )
+    from .contractreviewpromise import (
+        ContractReviewPromise,
+        ContractReviewPromiseTypedDict,
+        Kind,
+        Recognition,
+        ServiceDurationUnit,
+    )
+    from .contractreviewresponse import (
+        ContractReviewResponse,
+        ContractReviewResponseTypedDict,
+    )
     from .contractstatus import ContractStatus
     from .costanalyticitem import CostAnalyticItem, CostAnalyticItemTypedDict
     from .costpoint import CostPoint, CostPointTypedDict
@@ -440,6 +515,10 @@ if TYPE_CHECKING:
         CreateCommitmentRequest,
         CreateCommitmentRequestTypedDict,
     )
+    from .createcontractchargerequest import (
+        CreateContractChargeRequest,
+        CreateContractChargeRequestTypedDict,
+    )
     from .createcostsheetrequest import (
         CreateCostsheetRequest,
         CreateCostsheetRequestTypedDict,
@@ -460,6 +539,14 @@ if TYPE_CHECKING:
     from .createcreditnoterequest import (
         CreateCreditNoteRequest,
         CreateCreditNoteRequestTypedDict,
+    )
+    from .createcustomerdeletionrequest import (
+        CreateCustomerDeletionRequest,
+        CreateCustomerDeletionRequestTypedDict,
+    )
+    from .createcustomerdeletionrequestop import (
+        CreateCustomerDeletionRequestRequest,
+        CreateCustomerDeletionRequestRequestTypedDict,
     )
     from .createcustomerportalsessionop import (
         CreateCustomerPortalSessionRequest,
@@ -497,6 +584,7 @@ if TYPE_CHECKING:
         CreatePaymentRequestTypedDict,
     )
     from .createplanrequest import CreatePlanRequest, CreatePlanRequestTypedDict
+    from .createpobrequest import CreatePOBRequest, CreatePOBRequestTypedDict
     from .createpricerequest import CreatePriceRequest, CreatePriceRequestTypedDict
     from .createpricetier import CreatePriceTier, CreatePriceTierTypedDict
     from .createpriceunitrequest import (
@@ -580,6 +668,18 @@ if TYPE_CHECKING:
         CustomerContactPerson,
         CustomerContactPersonTypedDict,
     )
+    from .customerdeletioncategoryresponse import (
+        CustomerDeletionCategoryResponse,
+        CustomerDeletionCategoryResponseTypedDict,
+    )
+    from .customerdeletioncategorytype import CustomerDeletionCategoryType
+    from .customerdeletiondisposition import CustomerDeletionDisposition
+    from .customerdeletionrequestedvia import CustomerDeletionRequestedVia
+    from .customerdeletionrequestresponse import (
+        CustomerDeletionRequestResponse,
+        CustomerDeletionRequestResponseTypedDict,
+    )
+    from .customerdeletionstate import CustomerDeletionState
     from .customerentitlementsresponse import (
         CustomerEntitlementsResponse,
         CustomerEntitlementsResponseTypedDict,
@@ -607,6 +707,7 @@ if TYPE_CHECKING:
         CustomerUsageSummaryResponseTypedDict,
     )
     from .datatype import DataType
+    from .debitwalletop import DebitWalletRequest, DebitWalletRequestTypedDict
     from .debugtracker import DebugTracker, DebugTrackerTypedDict
     from .debugtrackerstatus import DebugTrackerStatus
     from .deleteaddonop import DeleteAddonRequest, DeleteAddonRequestTypedDict
@@ -644,10 +745,6 @@ if TYPE_CHECKING:
     from .deleteentitlementop import (
         DeleteEntitlementRequest,
         DeleteEntitlementRequestTypedDict,
-    )
-    from .deleteeventsop import (
-        DeleteEventsResponseResponse,
-        DeleteEventsResponseResponseTypedDict,
     )
     from .deleteeventsrequest import DeleteEventsRequest, DeleteEventsRequestTypedDict
     from .deleteeventsresponse import (
@@ -697,6 +794,10 @@ if TYPE_CHECKING:
     from .downloadtaskexportop import (
         DownloadTaskExportRequest,
         DownloadTaskExportRequestTypedDict,
+    )
+    from .draftandcomputesubscriptionop import (
+        DraftAndComputeSubscriptionRequest,
+        DraftAndComputeSubscriptionRequestTypedDict,
     )
     from .duration import Duration, DurationTypedDict
     from .durationunit import DurationUnit
@@ -752,6 +853,16 @@ if TYPE_CHECKING:
     from .errorcode import ErrorCode
     from .errorresponse import ErrorResponse, ErrorResponseTypedDict
     from .event import Event, EventTypedDict
+    from .eventdeletionrecheck import (
+        EventDeletionRecheck,
+        EventDeletionRecheckTypedDict,
+    )
+    from .eventdeletionstatus import EventDeletionStatus
+    from .eventdeletionstatusresponse import (
+        EventDeletionStatusResponse,
+        EventDeletionStatusResponseTypedDict,
+    )
+    from .eventdeletionstep import EventDeletionStep
     from .eventprocessingstatustype import EventProcessingStatusType
     from .executeinvoicemodifyop import (
         ExecuteInvoiceModifyRequestRequest,
@@ -778,9 +889,49 @@ if TYPE_CHECKING:
         ExecuteSubscriptionPlanChangeV2RequestTypedDict,
     )
     from .executiondetails import ExecutionDetails, ExecutionDetailsTypedDict
+    from .exportemailcapability import (
+        ExportEmailCapability,
+        ExportEmailCapabilityTypedDict,
+    )
+    from .exportemailconfig import ExportEmailConfig, ExportEmailConfigTypedDict
     from .exportmetadataentitytype import ExportMetadataEntityType
     from .exportmetadatafield import ExportMetadataField, ExportMetadataFieldTypedDict
+    from .exportorigin import ExportOrigin
+    from .exportrunwindow import ExportRunWindow, ExportRunWindowTypedDict
+    from .exportschedule import ExportSchedule, ExportScheduleTypedDict
+    from .exportsourceconfig import ExportSourceConfig, ExportSourceConfigTypedDict
     from .externaltaxdetails import ExternalTaxDetails, ExternalTaxDetailsTypedDict
+    from .extraction_billing import ExtractionBilling, ExtractionBillingTypedDict
+    from .extraction_box import ExtractionBox, ExtractionBoxTypedDict
+    from .extraction_charge import ExtractionCharge, ExtractionChargeTypedDict
+    from .extraction_commitment import (
+        ExtractionCommitment,
+        ExtractionCommitmentTypedDict,
+    )
+    from .extraction_contractterm import (
+        ExtractionContractTerm,
+        ExtractionContractTermTypedDict,
+    )
+    from .extraction_credit import ExtractionCredit, ExtractionCreditTypedDict
+    from .extraction_customer import ExtractionCustomer, ExtractionCustomerTypedDict
+    from .extraction_customermatch import (
+        ExtractionCustomerMatch,
+        ExtractionCustomerMatchTypedDict,
+    )
+    from .extraction_derived import ExtractionDerived, ExtractionDerivedTypedDict
+    from .extraction_document import ExtractionDocument, ExtractionDocumentTypedDict
+    from .extraction_invoiceschedule import (
+        ExtractionInvoiceSchedule,
+        ExtractionInvoiceScheduleTypedDict,
+    )
+    from .extraction_matchcandidate import (
+        ExtractionMatchCandidate,
+        ExtractionMatchCandidateTypedDict,
+    )
+    from .extraction_result import ExtractionResult, ExtractionResultTypedDict
+    from .extraction_term import ExtractionTerm, ExtractionTermTypedDict
+    from .extraction_tier import ExtractionTier, ExtractionTierTypedDict
+    from .extraction_tocheck import ExtractionToCheck, ExtractionToCheckTypedDict
     from .factstatus import FactStatus
     from .failurepoint import FailurePoint, FailurePointTypedDict
     from .failurepointtype import FailurePointType
@@ -856,6 +1007,10 @@ if TYPE_CHECKING:
     )
     from .getcommitmentop import GetCommitmentRequest, GetCommitmentRequestTypedDict
     from .getcontractop import GetContractRequest, GetContractRequestTypedDict
+    from .getcontractreviewop import (
+        GetContractReviewRequest,
+        GetContractReviewRequestTypedDict,
+    )
     from .getcostanalyticsrequest import (
         GetCostAnalyticsRequest,
         GetCostAnalyticsRequestTypedDict,
@@ -879,6 +1034,14 @@ if TYPE_CHECKING:
     from .getcustomerbyexternalidop import (
         GetCustomerByExternalIDRequest,
         GetCustomerByExternalIDRequestTypedDict,
+    )
+    from .getcustomerdeletionrequestbyexternalidop import (
+        GetCustomerDeletionRequestByExternalIDRequest,
+        GetCustomerDeletionRequestByExternalIDRequestTypedDict,
+    )
+    from .getcustomerdeletionrequestop import (
+        GetCustomerDeletionRequestRequest,
+        GetCustomerDeletionRequestRequestTypedDict,
     )
     from .getcustomerentitlementsbyexternalidop import (
         GetCustomerEntitlementsByExternalIDRequest,
@@ -917,6 +1080,10 @@ if TYPE_CHECKING:
     from .geteventbyidresponse import (
         GetEventByIDResponse,
         GetEventByIDResponseTypedDict,
+    )
+    from .geteventdeletionop import (
+        GetEventDeletionRequest,
+        GetEventDeletionRequestTypedDict,
     )
     from .geteventop import GetEventRequest, GetEventRequestTypedDict
     from .geteventsrequest import GetEventsRequest, GetEventsRequestTypedDict
@@ -971,6 +1138,10 @@ if TYPE_CHECKING:
     from .getreminderdraftop import (
         GetReminderDraftRequest,
         GetReminderDraftRequestTypedDict,
+    )
+    from .getrevenuerecognitionop import (
+        GetRevenueRecognitionRequest,
+        GetRevenueRecognitionRequestTypedDict,
     )
     from .getscheduledtaskop import (
         GetScheduledTaskRequest,
@@ -1153,6 +1324,18 @@ if TYPE_CHECKING:
     from .invoicestatus import InvoiceStatus
     from .invoicesyncsettings import InvoiceSyncSettings, InvoiceSyncSettingsTypedDict
     from .invoicetype import InvoiceType
+    from .invoicingschedulemonth import (
+        InvoicingScheduleMonth,
+        InvoicingScheduleMonthTypedDict,
+    )
+    from .invoicingschedulerequest import (
+        InvoicingScheduleRequest,
+        InvoicingScheduleRequestTypedDict,
+    )
+    from .invoicingscheduleresponse import (
+        InvoicingScheduleResponse,
+        InvoicingScheduleResponseTypedDict,
+    )
     from .journal_filter import (
         JournalFilter,
         JournalFilterOrder,
@@ -1163,6 +1346,7 @@ if TYPE_CHECKING:
         JournalEntryResponse,
         JournalEntryResponseTypedDict,
     )
+    from .journalentrystatus import JournalEntryStatus
     from .journaleventtype import JournalEventType
     from .journallineresponse import JournalLineResponse, JournalLineResponseTypedDict
     from .ledgeraccountkey import LedgerAccountKey
@@ -1268,6 +1452,14 @@ if TYPE_CHECKING:
         ListCreditGrantsResponse,
         ListCreditGrantsResponseTypedDict,
     )
+    from .listcustomerdeletionrequestsop import (
+        ListCustomerDeletionRequestsRequest,
+        ListCustomerDeletionRequestsRequestTypedDict,
+    )
+    from .listcustomerdeletionrequestsresponse import (
+        ListCustomerDeletionRequestsResponse,
+        ListCustomerDeletionRequestsResponseTypedDict,
+    )
     from .listcustomerpaymentintegrationsop import (
         ListCustomerPaymentIntegrationsRequest,
         ListCustomerPaymentIntegrationsRequestTypedDict,
@@ -1291,6 +1483,11 @@ if TYPE_CHECKING:
     from .listentityintegrationmappingsresponse import (
         ListEntityIntegrationMappingsResponse,
         ListEntityIntegrationMappingsResponseTypedDict,
+    )
+    from .listeventdeletionsop import (
+        ListEventDeletionsRequest,
+        ListEventDeletionsRequestTypedDict,
+        ListEventDeletionsStatus,
     )
     from .listfeaturesresponse import (
         ListFeaturesResponse,
@@ -1364,13 +1561,19 @@ if TYPE_CHECKING:
         ListRemindersResponse,
         ListRemindersResponseTypedDict,
     )
+    from .listresponse_dto_eventdeletionstatusresponse import (
+        ListResponseDtoEventDeletionStatusResponse,
+        ListResponseDtoEventDeletionStatusResponseTypedDict,
+    )
     from .listresponse_dto_walletresponse import (
         ListResponseDtoWalletResponse,
         ListResponseDtoWalletResponseTypedDict,
     )
     from .listscheduledtasksop import (
+        ExcludeOrigin,
         ListScheduledTasksRequest,
         ListScheduledTasksRequestTypedDict,
+        Origin,
     )
     from .listscheduledtasksresponse import (
         ListScheduledTasksResponse,
@@ -1424,6 +1627,10 @@ if TYPE_CHECKING:
     from .listworkflowsresponse import (
         ListWorkflowsResponse,
         ListWorkflowsResponseTypedDict,
+    )
+    from .manualbalancedebitrequest import (
+        ManualBalanceDebitRequest,
+        ManualBalanceDebitRequestTypedDict,
     )
     from .matchedmeter import MatchedMeter, MatchedMeterTypedDict
     from .matchedprice import MatchedPrice, MatchedPriceTypedDict
@@ -1504,10 +1711,6 @@ if TYPE_CHECKING:
     from .paymentresponse import PaymentResponse, PaymentResponseTypedDict
     from .paymentstatus import PaymentStatus
     from .paymenttermstype import PaymentTermsType
-    from .performanceobligationassociationresponse import (
-        PerformanceObligationAssociationResponse,
-        PerformanceObligationAssociationResponseTypedDict,
-    )
     from .performanceobligationresponse import (
         PerformanceObligationResponse,
         PerformanceObligationResponseTypedDict,
@@ -1617,6 +1820,10 @@ if TYPE_CHECKING:
         RecalculateInvoiceV2RequestTypedDict,
     )
     from .recognitionmethod import RecognitionMethod
+    from .recognizerevenuerequest import (
+        RecognizeRevenueRequest,
+        RecognizeRevenueRequestTypedDict,
+    )
     from .recurringpaymentstatus import RecurringPaymentStatus
     from .refunddestination import RefundDestination
     from .refundreason import RefundReason
@@ -1660,9 +1867,20 @@ if TYPE_CHECKING:
     )
     from .reportcategory import ReportCategory
     from .reportdimension import ReportDimension, ReportDimensionTypedDict
-    from .reportfilter import Op, ReportFilter, ReportFilterTypedDict
+    from .reportfilter import ReportFilter, ReportFilterOp, ReportFilterTypedDict
     from .reportingunit import ReportingUnit, ReportingUnitTypedDict
     from .reportkind import ReportKind
+    from .reportparamfilter import (
+        ReportParamFilter,
+        ReportParamFilterOp,
+        ReportParamFilterTypedDict,
+    )
+    from .reportparams import (
+        ReportParams,
+        ReportParamsGrain,
+        ReportParamsShape,
+        ReportParamsTypedDict,
+    )
     from .reportqueryrequest import (
         ReportQueryRequest,
         ReportQueryRequestCompare,
@@ -1686,6 +1904,10 @@ if TYPE_CHECKING:
         ResumeSubscriptionResponse,
         ResumeSubscriptionResponseTypedDict,
     )
+    from .retryeventdeletionop import (
+        RetryEventDeletionRequest,
+        RetryEventDeletionRequestTypedDict,
+    )
     from .retryrefundop import RetryRefundRequest, RetryRefundRequestTypedDict
     from .revenueallocationpolicy import RevenueAllocationPolicy
     from .revenueanalyticsrequest import (
@@ -1699,6 +1921,11 @@ if TYPE_CHECKING:
     from .revenueanalyticsrow import RevenueAnalyticsRow, RevenueAnalyticsRowTypedDict
     from .revenuebreakdown import RevenueBreakdown, RevenueBreakdownTypedDict
     from .revenuegranularity import RevenueGranularity
+    from .revenuerecognitionrunresponse import (
+        RevenueRecognitionRunResponse,
+        RevenueRecognitionRunResponseTypedDict,
+    )
+    from .revenuerecognitionrunstatus import RevenueRecognitionRunStatus
     from .revenuereportgroupby import RevenueReportGroupBy
     from .revrecentitytype import RevRecEntityType
     from .rollforwardrequest import RollforwardRequest, RollforwardRequestTypedDict
@@ -1712,6 +1939,16 @@ if TYPE_CHECKING:
     from .s3compressiontype import S3CompressionType
     from .s3encryptiontype import S3EncryptionType
     from .s3jobconfig import S3JobConfig, S3JobConfigTypedDict
+    from .savecontractreviewrequest import (
+        AddCharge,
+        SaveContractReviewRequest,
+        SaveContractReviewRequestTypedDict,
+    )
+    from .savecontractreviewstepop import (
+        SaveContractReviewStepRequest,
+        SaveContractReviewStepRequestTypedDict,
+        Step,
+    )
     from .savedpaymentmethod import SavedPaymentMethod, SavedPaymentMethodTypedDict
     from .savedpaymentmethodsresponse import (
         SavedPaymentMethodsResponse,
@@ -1720,6 +1957,10 @@ if TYPE_CHECKING:
     from .savedrecurringpaymentdetails import (
         SavedRecurringPaymentDetails,
         SavedRecurringPaymentDetailsTypedDict,
+    )
+    from .scheduledtaskcapabilitiesresponse import (
+        ScheduledTaskCapabilitiesResponse,
+        ScheduledTaskCapabilitiesResponseTypedDict,
     )
     from .scheduledtaskentitytype import ScheduledTaskEntityType
     from .scheduledtaskinterval import ScheduledTaskInterval
@@ -2032,6 +2273,10 @@ if TYPE_CHECKING:
         TriggerScheduledTaskRunRequest,
         TriggerScheduledTaskRunRequestTypedDict,
     )
+    from .triggersubscriptionworkflowresponse import (
+        TriggerSubscriptionWorkflowResponse,
+        TriggerSubscriptionWorkflowResponseTypedDict,
+    )
     from .updateaddonop import (
         UpdateAddonRequestRequest,
         UpdateAddonRequestRequestTypedDict,
@@ -2049,6 +2294,11 @@ if TYPE_CHECKING:
         UpdateAnalyticsViewRequest,
         UpdateAnalyticsViewRequestTypedDict,
     )
+    from .updateapikeyop import (
+        UpdateAPIKeyRequestRequest,
+        UpdateAPIKeyRequestRequestTypedDict,
+    )
+    from .updateapikeyrequest import UpdateAPIKeyRequest, UpdateAPIKeyRequestTypedDict
     from .updatebillingentityop import (
         UpdateBillingEntityRequestRequest,
         UpdateBillingEntityRequestRequestTypedDict,
@@ -2263,6 +2513,12 @@ if TYPE_CHECKING:
     )
     from .updatewalletrequest import UpdateWalletRequest, UpdateWalletRequestTypedDict
     from .upidetails import UPIDetails, UPIDetailsTypedDict
+    from .uploadcontractop import (
+        File,
+        FileTypedDict,
+        UploadContractRequest,
+        UploadContractRequestTypedDict,
+    )
     from .usageanalyticinstalment import (
         UsageAnalyticInstalment,
         UsageAnalyticInstalmentTypedDict,
@@ -2523,6 +2779,10 @@ __all__ = [
     "AccountingperiodFilter",
     "AccountingperiodFilterOrder",
     "AccountingperiodFilterTypedDict",
+    "ActivateContractRequest",
+    "ActivateContractRequestRequest",
+    "ActivateContractRequestRequestTypedDict",
+    "ActivateContractRequestTypedDict",
     "ActivateDraftSubscriptionRequest",
     "ActivateDraftSubscriptionRequestTypedDict",
     "ActivateSubscriptionRequest",
@@ -2547,6 +2807,7 @@ __all__ = [
     "AddAddonToSubscriptionRequestTypedDict",
     "AddAddonToSubscriptionResponse",
     "AddAddonToSubscriptionResponseTypedDict",
+    "AddCharge",
     "AddLineItemRequest",
     "AddLineItemRequestTypedDict",
     "AddPaymentMethodOptions",
@@ -2699,6 +2960,12 @@ __all__ = [
     "CancellationType",
     "CardDetails",
     "CardDetailsTypedDict",
+    "ChangeCustomerBillingEntityRequest",
+    "ChangeCustomerBillingEntityRequestRequest",
+    "ChangeCustomerBillingEntityRequestRequestTypedDict",
+    "ChangeCustomerBillingEntityRequestTypedDict",
+    "ChangeCustomerBillingEntityResponse",
+    "ChangeCustomerBillingEntityResponseTypedDict",
     "ChangedAddonAssociation",
     "ChangedAddonAssociationAction",
     "ChangedAddonAssociationTypedDict",
@@ -2783,17 +3050,46 @@ __all__ = [
     "CommitmentUsageBreakdownTypedDict",
     "CommitmentUsageValue",
     "CommitmentUsageValueTypedDict",
+    "CompleteContractDraftRequest",
+    "CompleteContractDraftRequestTypedDict",
+    "CompleteDraftRequest",
+    "CompleteDraftRequestTypedDict",
+    "ComputeInvoiceRequest",
+    "ComputeInvoiceRequestTypedDict",
+    "ComputeInvoiceResponse",
+    "ComputeInvoiceResponseResponse",
+    "ComputeInvoiceResponseResponseTypedDict",
+    "ComputeInvoiceResponseTypedDict",
     "ConfigValue",
     "ConfigValueTypedDict",
     "ConfigurationDetails",
     "ConfigurationDetailsTypedDict",
     "ContractAssociationResponse",
     "ContractAssociationResponseTypedDict",
+    "ContractDocument",
+    "ContractDocumentTypedDict",
+    "ContractExtractionStatus",
     "ContractFilter",
     "ContractFilterOrder",
     "ContractFilterTypedDict",
+    "ContractProductCandidate",
+    "ContractProductCandidateTypedDict",
+    "ContractProductMatch",
+    "ContractProductMatchTypedDict",
     "ContractResponse",
     "ContractResponseTypedDict",
+    "ContractReviewCheck",
+    "ContractReviewCheckTypedDict",
+    "ContractReviewCustomer",
+    "ContractReviewCustomerChoice",
+    "ContractReviewCustomerTypedDict",
+    "ContractReviewProduct",
+    "ContractReviewProductChoice",
+    "ContractReviewProductTypedDict",
+    "ContractReviewPromise",
+    "ContractReviewPromiseTypedDict",
+    "ContractReviewResponse",
+    "ContractReviewResponseTypedDict",
     "ContractStatus",
     "CostAnalyticItem",
     "CostAnalyticItemTypedDict",
@@ -2840,6 +3136,8 @@ __all__ = [
     "CreateCheckoutSessionRequestTypedDict",
     "CreateCommitmentRequest",
     "CreateCommitmentRequestTypedDict",
+    "CreateContractChargeRequest",
+    "CreateContractChargeRequestTypedDict",
     "CreateCostsheetRequest",
     "CreateCostsheetRequestTypedDict",
     "CreateCostsheetResponse",
@@ -2852,6 +3150,10 @@ __all__ = [
     "CreateCreditNoteLineItemRequestTypedDict",
     "CreateCreditNoteRequest",
     "CreateCreditNoteRequestTypedDict",
+    "CreateCustomerDeletionRequest",
+    "CreateCustomerDeletionRequestRequest",
+    "CreateCustomerDeletionRequestRequestTypedDict",
+    "CreateCustomerDeletionRequestTypedDict",
     "CreateCustomerPortalSessionRequest",
     "CreateCustomerPortalSessionRequestTypedDict",
     "CreateCustomerRequest",
@@ -2872,6 +3174,8 @@ __all__ = [
     "CreateInvoiceRequestTypedDict",
     "CreateMeterRequest",
     "CreateMeterRequestTypedDict",
+    "CreatePOBRequest",
+    "CreatePOBRequestTypedDict",
     "CreatePaymentRequest",
     "CreatePaymentRequestTypedDict",
     "CreatePlanRequest",
@@ -2941,6 +3245,14 @@ __all__ = [
     "Customer",
     "CustomerContactPerson",
     "CustomerContactPersonTypedDict",
+    "CustomerDeletionCategoryResponse",
+    "CustomerDeletionCategoryResponseTypedDict",
+    "CustomerDeletionCategoryType",
+    "CustomerDeletionDisposition",
+    "CustomerDeletionRequestResponse",
+    "CustomerDeletionRequestResponseTypedDict",
+    "CustomerDeletionRequestedVia",
+    "CustomerDeletionState",
     "CustomerEntitlementsResponse",
     "CustomerEntitlementsResponseTypedDict",
     "CustomerFilter",
@@ -2958,6 +3270,8 @@ __all__ = [
     "CustomerUsageSummaryResponse",
     "CustomerUsageSummaryResponseTypedDict",
     "DataType",
+    "DebitWalletRequest",
+    "DebitWalletRequestTypedDict",
     "DebugTracker",
     "DebugTrackerStatus",
     "DebugTrackerTypedDict",
@@ -2989,8 +3303,6 @@ __all__ = [
     "DeleteEventsRequest",
     "DeleteEventsRequestTypedDict",
     "DeleteEventsResponse",
-    "DeleteEventsResponseResponse",
-    "DeleteEventsResponseResponseTypedDict",
     "DeleteEventsResponseTypedDict",
     "DeleteFXRateRequest",
     "DeleteFXRateRequestTypedDict",
@@ -3028,6 +3340,8 @@ __all__ = [
     "Display",
     "DownloadTaskExportRequest",
     "DownloadTaskExportRequestTypedDict",
+    "DraftAndComputeSubscriptionRequest",
+    "DraftAndComputeSubscriptionRequestTypedDict",
     "Duration",
     "DurationTypedDict",
     "DurationUnit",
@@ -3079,8 +3393,15 @@ __all__ = [
     "ErrorResponse",
     "ErrorResponseTypedDict",
     "Event",
+    "EventDeletionRecheck",
+    "EventDeletionRecheckTypedDict",
+    "EventDeletionStatus",
+    "EventDeletionStatusResponse",
+    "EventDeletionStatusResponseTypedDict",
+    "EventDeletionStep",
     "EventProcessingStatusType",
     "EventTypedDict",
+    "ExcludeOrigin",
     "ExecuteInvoiceModifyRequest",
     "ExecuteInvoiceModifyRequestRequest",
     "ExecuteInvoiceModifyRequestRequestTypedDict",
@@ -3095,11 +3416,56 @@ __all__ = [
     "ExecuteSubscriptionPlanChangeV2RequestTypedDict",
     "ExecutionDetails",
     "ExecutionDetailsTypedDict",
+    "ExportEmailCapability",
+    "ExportEmailCapabilityTypedDict",
+    "ExportEmailConfig",
+    "ExportEmailConfigTypedDict",
     "ExportMetadataEntityType",
     "ExportMetadataField",
     "ExportMetadataFieldTypedDict",
+    "ExportOrigin",
+    "ExportRunWindow",
+    "ExportRunWindowTypedDict",
+    "ExportSchedule",
+    "ExportScheduleTypedDict",
+    "ExportSourceConfig",
+    "ExportSourceConfigTypedDict",
     "ExternalTaxDetails",
     "ExternalTaxDetailsTypedDict",
+    "Extraction",
+    "ExtractionBilling",
+    "ExtractionBillingTypedDict",
+    "ExtractionBox",
+    "ExtractionBoxTypedDict",
+    "ExtractionCharge",
+    "ExtractionChargeTypedDict",
+    "ExtractionCommitment",
+    "ExtractionCommitmentTypedDict",
+    "ExtractionContractTerm",
+    "ExtractionContractTermTypedDict",
+    "ExtractionCredit",
+    "ExtractionCreditTypedDict",
+    "ExtractionCustomer",
+    "ExtractionCustomerMatch",
+    "ExtractionCustomerMatchTypedDict",
+    "ExtractionCustomerTypedDict",
+    "ExtractionDerived",
+    "ExtractionDerivedTypedDict",
+    "ExtractionDocument",
+    "ExtractionDocumentTypedDict",
+    "ExtractionInvoiceSchedule",
+    "ExtractionInvoiceScheduleTypedDict",
+    "ExtractionMatchCandidate",
+    "ExtractionMatchCandidateTypedDict",
+    "ExtractionResult",
+    "ExtractionResultTypedDict",
+    "ExtractionTerm",
+    "ExtractionTermTypedDict",
+    "ExtractionTier",
+    "ExtractionTierTypedDict",
+    "ExtractionToCheck",
+    "ExtractionToCheckTypedDict",
+    "ExtractionTypedDict",
     "FXRateFilter",
     "FXRateFilterOrder",
     "FXRateFilterTypedDict",
@@ -3124,7 +3490,9 @@ __all__ = [
     "FeatureUsageInfoTypedDict",
     "FeatureUsageSummary",
     "FeatureUsageSummaryTypedDict",
+    "File",
     "FileType",
+    "FileTypedDict",
     "FilterCondition",
     "FilterConditionTypedDict",
     "FilterOperatorType",
@@ -3166,6 +3534,8 @@ __all__ = [
     "GetCommitmentRequestTypedDict",
     "GetContractRequest",
     "GetContractRequestTypedDict",
+    "GetContractReviewRequest",
+    "GetContractReviewRequestTypedDict",
     "GetCostAnalyticsRequest",
     "GetCostAnalyticsRequestTypedDict",
     "GetCostsheetRequest",
@@ -3184,6 +3554,10 @@ __all__ = [
     "GetCreditNoteRequestTypedDict",
     "GetCustomerByExternalIDRequest",
     "GetCustomerByExternalIDRequestTypedDict",
+    "GetCustomerDeletionRequestByExternalIDRequest",
+    "GetCustomerDeletionRequestByExternalIDRequestTypedDict",
+    "GetCustomerDeletionRequestRequest",
+    "GetCustomerDeletionRequestRequestTypedDict",
     "GetCustomerEntitlementsByExternalIDRequest",
     "GetCustomerEntitlementsByExternalIDRequestTypedDict",
     "GetCustomerEntitlementsRequest",
@@ -3206,6 +3580,8 @@ __all__ = [
     "GetEntityIntegrationMappingsRequestTypedDict",
     "GetEventByIDResponse",
     "GetEventByIDResponseTypedDict",
+    "GetEventDeletionRequest",
+    "GetEventDeletionRequestTypedDict",
     "GetEventRequest",
     "GetEventRequestTypedDict",
     "GetEventsRequest",
@@ -3254,6 +3630,8 @@ __all__ = [
     "GetRefundRequestTypedDict",
     "GetReminderDraftRequest",
     "GetReminderDraftRequestTypedDict",
+    "GetRevenueRecognitionRequest",
+    "GetRevenueRecognitionRequestTypedDict",
     "GetScheduledTaskRequest",
     "GetScheduledTaskRequestTypedDict",
     "GetSetupIntentProvider",
@@ -3392,15 +3770,23 @@ __all__ = [
     "InvoiceSyncSettings",
     "InvoiceSyncSettingsTypedDict",
     "InvoiceType",
+    "InvoicingScheduleMonth",
+    "InvoicingScheduleMonthTypedDict",
+    "InvoicingScheduleRequest",
+    "InvoicingScheduleRequestTypedDict",
+    "InvoicingScheduleResponse",
+    "InvoicingScheduleResponseTypedDict",
     "JournalDirection",
     "JournalEntryResponse",
     "JournalEntryResponseTypedDict",
+    "JournalEntryStatus",
     "JournalEventType",
     "JournalFilter",
     "JournalFilterOrder",
     "JournalFilterTypedDict",
     "JournalLineResponse",
     "JournalLineResponseTypedDict",
+    "Kind",
     "LedgerAccountKey",
     "LineItemChange",
     "LineItemChangeTypedDict",
@@ -3463,6 +3849,10 @@ __all__ = [
     "ListCreditGrantApplicationsResponseTypedDict",
     "ListCreditGrantsResponse",
     "ListCreditGrantsResponseTypedDict",
+    "ListCustomerDeletionRequestsRequest",
+    "ListCustomerDeletionRequestsRequestTypedDict",
+    "ListCustomerDeletionRequestsResponse",
+    "ListCustomerDeletionRequestsResponseTypedDict",
     "ListCustomerPaymentIntegrationsRequest",
     "ListCustomerPaymentIntegrationsRequestTypedDict",
     "ListCustomerPaymentMethodsRequest",
@@ -3475,6 +3865,9 @@ __all__ = [
     "ListEntitlementsResponseTypedDict",
     "ListEntityIntegrationMappingsResponse",
     "ListEntityIntegrationMappingsResponseTypedDict",
+    "ListEventDeletionsRequest",
+    "ListEventDeletionsRequestTypedDict",
+    "ListEventDeletionsStatus",
     "ListFXRatesResponse",
     "ListFXRatesResponseTypedDict",
     "ListFeaturesResponse",
@@ -3523,6 +3916,8 @@ __all__ = [
     "ListReminderDraftsRequestTypedDict",
     "ListRemindersResponse",
     "ListRemindersResponseTypedDict",
+    "ListResponseDtoEventDeletionStatusResponse",
+    "ListResponseDtoEventDeletionStatusResponseTypedDict",
     "ListResponseDtoWalletResponse",
     "ListResponseDtoWalletResponseTypedDict",
     "ListScheduledTasksRequest",
@@ -3562,6 +3957,8 @@ __all__ = [
     "ListWalletTransactionsResponseTypedDict",
     "ListWorkflowsResponse",
     "ListWorkflowsResponseTypedDict",
+    "ManualBalanceDebitRequest",
+    "ManualBalanceDebitRequestTypedDict",
     "MatchedMeter",
     "MatchedMeterTypedDict",
     "MatchedPrice",
@@ -3593,7 +3990,7 @@ __all__ = [
     "ModifySubscriptionType",
     "OnExistingEntityPolicy",
     "OnPendingSchedulePolicy",
-    "Op",
+    "Origin",
     "OutboundOptions",
     "OutboundOptionsTypedDict",
     "OverrideEntitlementRequest",
@@ -3633,8 +4030,6 @@ __all__ = [
     "PaymentResponseTypedDict",
     "PaymentStatus",
     "PaymentTermsType",
-    "PerformanceObligationAssociationResponse",
-    "PerformanceObligationAssociationResponseTypedDict",
     "PerformanceObligationResponse",
     "PerformanceObligationResponseTypedDict",
     "PerformanceObligationStatus",
@@ -3726,7 +4121,10 @@ __all__ = [
     "RecalculateInvoiceRequestTypedDict",
     "RecalculateInvoiceV2Request",
     "RecalculateInvoiceV2RequestTypedDict",
+    "Recognition",
     "RecognitionMethod",
+    "RecognizeRevenueRequest",
+    "RecognizeRevenueRequestTypedDict",
     "RecurringPaymentStatus",
     "RefundDestination",
     "RefundReason",
@@ -3765,8 +4163,16 @@ __all__ = [
     "ReportDimension",
     "ReportDimensionTypedDict",
     "ReportFilter",
+    "ReportFilterOp",
     "ReportFilterTypedDict",
     "ReportKind",
+    "ReportParamFilter",
+    "ReportParamFilterOp",
+    "ReportParamFilterTypedDict",
+    "ReportParams",
+    "ReportParamsGrain",
+    "ReportParamsShape",
+    "ReportParamsTypedDict",
     "ReportQueryRequest",
     "ReportQueryRequestCompare",
     "ReportQueryRequestGrain",
@@ -3785,6 +4191,8 @@ __all__ = [
     "ResumeSubscriptionRequestTypedDict",
     "ResumeSubscriptionResponse",
     "ResumeSubscriptionResponseTypedDict",
+    "RetryEventDeletionRequest",
+    "RetryEventDeletionRequestTypedDict",
     "RetryRefundRequest",
     "RetryRefundRequestTypedDict",
     "RevRecEntityType",
@@ -3798,6 +4206,9 @@ __all__ = [
     "RevenueBreakdown",
     "RevenueBreakdownTypedDict",
     "RevenueGranularity",
+    "RevenueRecognitionRunResponse",
+    "RevenueRecognitionRunResponseTypedDict",
+    "RevenueRecognitionRunStatus",
     "RevenueReportGroupBy",
     "RollforwardRequest",
     "RollforwardRequestTypedDict",
@@ -3812,6 +4223,10 @@ __all__ = [
     "S3EncryptionType",
     "S3JobConfig",
     "S3JobConfigTypedDict",
+    "SaveContractReviewRequest",
+    "SaveContractReviewRequestTypedDict",
+    "SaveContractReviewStepRequest",
+    "SaveContractReviewStepRequestTypedDict",
     "SavedPaymentMethod",
     "SavedPaymentMethodTypedDict",
     "SavedPaymentMethodsResponse",
@@ -3820,6 +4235,8 @@ __all__ = [
     "SavedRecurringPaymentDetailsTypedDict",
     "ScheduleStatus",
     "ScheduleType",
+    "ScheduledTaskCapabilitiesResponse",
+    "ScheduledTaskCapabilitiesResponseTypedDict",
     "ScheduledTaskEntityType",
     "ScheduledTaskInterval",
     "ScheduledTaskResponse",
@@ -3851,6 +4268,7 @@ __all__ = [
     "SendInvoiceEmailRequestRequest",
     "SendInvoiceEmailRequestRequestTypedDict",
     "SendInvoiceEmailRequestTypedDict",
+    "ServiceDurationUnit",
     "ServicePeriodCustomFields",
     "ServicePeriodCustomFieldsTypedDict",
     "SettingsOverride",
@@ -3866,6 +4284,7 @@ __all__ = [
     "State",
     "StateTypedDict",
     "Status",
+    "Step",
     "StorageExportConfig",
     "StorageExportConfigTypedDict",
     "StripePaymentGatewayOptions",
@@ -4040,9 +4459,15 @@ __all__ = [
     "TriggerInvoiceCommsWebhookRequestTypedDict",
     "TriggerScheduledTaskRunRequest",
     "TriggerScheduledTaskRunRequestTypedDict",
+    "TriggerSubscriptionWorkflowResponse",
+    "TriggerSubscriptionWorkflowResponseTypedDict",
     "Type",
     "UPIDetails",
     "UPIDetailsTypedDict",
+    "UpdateAPIKeyRequest",
+    "UpdateAPIKeyRequestRequest",
+    "UpdateAPIKeyRequestRequestTypedDict",
+    "UpdateAPIKeyRequestTypedDict",
     "UpdateAddonRequest",
     "UpdateAddonRequestRequest",
     "UpdateAddonRequestRequestTypedDict",
@@ -4173,6 +4598,8 @@ __all__ = [
     "UpdateWalletRequestRequest",
     "UpdateWalletRequestRequestTypedDict",
     "UpdateWalletRequestTypedDict",
+    "UploadContractRequest",
+    "UploadContractRequestTypedDict",
     "UsageAnalyticInstalment",
     "UsageAnalyticInstalmentTypedDict",
     "UsageAnalyticItem",
@@ -4360,6 +4787,10 @@ _dynamic_imports: dict[str, str] = {
     "AccountingPeriodResponse": ".accountingperiodresponse",
     "AccountingPeriodResponseTypedDict": ".accountingperiodresponse",
     "AccountingPeriodStatus": ".accountingperiodstatus",
+    "ActivateContractRequestRequest": ".activatecontractop",
+    "ActivateContractRequestRequestTypedDict": ".activatecontractop",
+    "ActivateContractRequest": ".activatecontractrequest",
+    "ActivateContractRequestTypedDict": ".activatecontractrequest",
     "ActivateDraftSubscriptionRequest": ".activatedraftsubscriptionrequest",
     "ActivateDraftSubscriptionRequestTypedDict": ".activatedraftsubscriptionrequest",
     "ActivateSubscriptionRequest": ".activatesubscriptionop",
@@ -4543,6 +4974,12 @@ _dynamic_imports: dict[str, str] = {
     "CancelSubscriptionScheduleRequestTypedDict": ".cancelsubscriptionscheduleop",
     "CardDetails": ".carddetails",
     "CardDetailsTypedDict": ".carddetails",
+    "ChangeCustomerBillingEntityRequestRequest": ".changecustomerbillingentityop",
+    "ChangeCustomerBillingEntityRequestRequestTypedDict": ".changecustomerbillingentityop",
+    "ChangeCustomerBillingEntityRequest": ".changecustomerbillingentityrequest",
+    "ChangeCustomerBillingEntityRequestTypedDict": ".changecustomerbillingentityrequest",
+    "ChangeCustomerBillingEntityResponse": ".changecustomerbillingentityresponse",
+    "ChangeCustomerBillingEntityResponseTypedDict": ".changecustomerbillingentityresponse",
     "ChangedAddonAssociation": ".changedaddonassociation",
     "ChangedAddonAssociationTypedDict": ".changedaddonassociation",
     "ChangedAddonAssociationAction": ".changedaddonassociationaction",
@@ -4625,6 +5062,16 @@ _dynamic_imports: dict[str, str] = {
     "CommitmentUsageBreakdownTypedDict": ".commitmentusagebreakdown",
     "CommitmentUsageValue": ".commitmentusagevalue",
     "CommitmentUsageValueTypedDict": ".commitmentusagevalue",
+    "CompleteContractDraftRequest": ".completecontractdraftop",
+    "CompleteContractDraftRequestTypedDict": ".completecontractdraftop",
+    "CompleteDraftRequest": ".completedraftrequest",
+    "CompleteDraftRequestTypedDict": ".completedraftrequest",
+    "ComputeInvoiceRequest": ".computeinvoiceop",
+    "ComputeInvoiceRequestTypedDict": ".computeinvoiceop",
+    "ComputeInvoiceResponseResponse": ".computeinvoiceop",
+    "ComputeInvoiceResponseResponseTypedDict": ".computeinvoiceop",
+    "ComputeInvoiceResponse": ".computeinvoiceresponse",
+    "ComputeInvoiceResponseTypedDict": ".computeinvoiceresponse",
     "ConfigurationDetails": ".configurationdetails",
     "ConfigurationDetailsTypedDict": ".configurationdetails",
     "ContractFilter": ".contract_filter",
@@ -4632,8 +5079,32 @@ _dynamic_imports: dict[str, str] = {
     "ContractFilterTypedDict": ".contract_filter",
     "ContractAssociationResponse": ".contractassociationresponse",
     "ContractAssociationResponseTypedDict": ".contractassociationresponse",
+    "ContractDocument": ".contractdocument",
+    "ContractDocumentTypedDict": ".contractdocument",
+    "ContractExtractionStatus": ".contractextractionstatus",
+    "ContractProductCandidate": ".contractproductcandidate",
+    "ContractProductCandidateTypedDict": ".contractproductcandidate",
+    "ContractProductMatch": ".contractproductmatch",
+    "ContractProductMatchTypedDict": ".contractproductmatch",
     "ContractResponse": ".contractresponse",
     "ContractResponseTypedDict": ".contractresponse",
+    "Extraction": ".contractresponse",
+    "ExtractionTypedDict": ".contractresponse",
+    "ContractReviewCheck": ".contractreviewcheck",
+    "ContractReviewCheckTypedDict": ".contractreviewcheck",
+    "ContractReviewCustomer": ".contractreviewcustomer",
+    "ContractReviewCustomerChoice": ".contractreviewcustomer",
+    "ContractReviewCustomerTypedDict": ".contractreviewcustomer",
+    "ContractReviewProduct": ".contractreviewproduct",
+    "ContractReviewProductChoice": ".contractreviewproduct",
+    "ContractReviewProductTypedDict": ".contractreviewproduct",
+    "ContractReviewPromise": ".contractreviewpromise",
+    "ContractReviewPromiseTypedDict": ".contractreviewpromise",
+    "Kind": ".contractreviewpromise",
+    "Recognition": ".contractreviewpromise",
+    "ServiceDurationUnit": ".contractreviewpromise",
+    "ContractReviewResponse": ".contractreviewresponse",
+    "ContractReviewResponseTypedDict": ".contractreviewresponse",
     "ContractStatus": ".contractstatus",
     "CostAnalyticItem": ".costanalyticitem",
     "CostAnalyticItemTypedDict": ".costanalyticitem",
@@ -4680,6 +5151,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateCheckoutSessionRequestTypedDict": ".createcheckoutsessionrequest",
     "CreateCommitmentRequest": ".createcommitmentrequest",
     "CreateCommitmentRequestTypedDict": ".createcommitmentrequest",
+    "CreateContractChargeRequest": ".createcontractchargerequest",
+    "CreateContractChargeRequestTypedDict": ".createcontractchargerequest",
     "CreateCostsheetRequest": ".createcostsheetrequest",
     "CreateCostsheetRequestTypedDict": ".createcostsheetrequest",
     "CreateCostsheetResponse": ".createcostsheetresponse",
@@ -4692,6 +5165,10 @@ _dynamic_imports: dict[str, str] = {
     "CreateCreditNoteLineItemRequestTypedDict": ".createcreditnotelineitemrequest",
     "CreateCreditNoteRequest": ".createcreditnoterequest",
     "CreateCreditNoteRequestTypedDict": ".createcreditnoterequest",
+    "CreateCustomerDeletionRequest": ".createcustomerdeletionrequest",
+    "CreateCustomerDeletionRequestTypedDict": ".createcustomerdeletionrequest",
+    "CreateCustomerDeletionRequestRequest": ".createcustomerdeletionrequestop",
+    "CreateCustomerDeletionRequestRequestTypedDict": ".createcustomerdeletionrequestop",
     "CreateCustomerPortalSessionRequest": ".createcustomerportalsessionop",
     "CreateCustomerPortalSessionRequestTypedDict": ".createcustomerportalsessionop",
     "CreateCustomerRequest": ".createcustomerrequest",
@@ -4716,6 +5193,8 @@ _dynamic_imports: dict[str, str] = {
     "CreatePaymentRequestTypedDict": ".createpaymentrequest",
     "CreatePlanRequest": ".createplanrequest",
     "CreatePlanRequestTypedDict": ".createplanrequest",
+    "CreatePOBRequest": ".createpobrequest",
+    "CreatePOBRequestTypedDict": ".createpobrequest",
     "CreatePriceRequest": ".createpricerequest",
     "CreatePriceRequestTypedDict": ".createpricerequest",
     "CreatePriceTier": ".createpricetier",
@@ -4782,6 +5261,14 @@ _dynamic_imports: dict[str, str] = {
     "CustomerTypedDict": ".customer",
     "CustomerContactPerson": ".customer_contactperson",
     "CustomerContactPersonTypedDict": ".customer_contactperson",
+    "CustomerDeletionCategoryResponse": ".customerdeletioncategoryresponse",
+    "CustomerDeletionCategoryResponseTypedDict": ".customerdeletioncategoryresponse",
+    "CustomerDeletionCategoryType": ".customerdeletioncategorytype",
+    "CustomerDeletionDisposition": ".customerdeletiondisposition",
+    "CustomerDeletionRequestedVia": ".customerdeletionrequestedvia",
+    "CustomerDeletionRequestResponse": ".customerdeletionrequestresponse",
+    "CustomerDeletionRequestResponseTypedDict": ".customerdeletionrequestresponse",
+    "CustomerDeletionState": ".customerdeletionstate",
     "CustomerEntitlementsResponse": ".customerentitlementsresponse",
     "CustomerEntitlementsResponseTypedDict": ".customerentitlementsresponse",
     "CustomerFilter": ".customerfilter",
@@ -4798,6 +5285,8 @@ _dynamic_imports: dict[str, str] = {
     "CustomerUsageSummaryResponse": ".customerusagesummaryresponse",
     "CustomerUsageSummaryResponseTypedDict": ".customerusagesummaryresponse",
     "DataType": ".datatype",
+    "DebitWalletRequest": ".debitwalletop",
+    "DebitWalletRequestTypedDict": ".debitwalletop",
     "DebugTracker": ".debugtracker",
     "DebugTrackerTypedDict": ".debugtracker",
     "DebugTrackerStatus": ".debugtrackerstatus",
@@ -4825,8 +5314,6 @@ _dynamic_imports: dict[str, str] = {
     "DeleteCustomerRequestTypedDict": ".deletecustomerop",
     "DeleteEntitlementRequest": ".deleteentitlementop",
     "DeleteEntitlementRequestTypedDict": ".deleteentitlementop",
-    "DeleteEventsResponseResponse": ".deleteeventsop",
-    "DeleteEventsResponseResponseTypedDict": ".deleteeventsop",
     "DeleteEventsRequest": ".deleteeventsrequest",
     "DeleteEventsRequestTypedDict": ".deleteeventsrequest",
     "DeleteEventsResponse": ".deleteeventsresponse",
@@ -4865,6 +5352,8 @@ _dynamic_imports: dict[str, str] = {
     "DelinkIntegrationMappingRequestTypedDict": ".delinkintegrationmappingrequest",
     "DownloadTaskExportRequest": ".downloadtaskexportop",
     "DownloadTaskExportRequestTypedDict": ".downloadtaskexportop",
+    "DraftAndComputeSubscriptionRequest": ".draftandcomputesubscriptionop",
+    "DraftAndComputeSubscriptionRequestTypedDict": ".draftandcomputesubscriptionop",
     "Duration": ".duration",
     "DurationTypedDict": ".duration",
     "DurationUnit": ".durationunit",
@@ -4915,6 +5404,12 @@ _dynamic_imports: dict[str, str] = {
     "ErrorResponseTypedDict": ".errorresponse",
     "Event": ".event",
     "EventTypedDict": ".event",
+    "EventDeletionRecheck": ".eventdeletionrecheck",
+    "EventDeletionRecheckTypedDict": ".eventdeletionrecheck",
+    "EventDeletionStatus": ".eventdeletionstatus",
+    "EventDeletionStatusResponse": ".eventdeletionstatusresponse",
+    "EventDeletionStatusResponseTypedDict": ".eventdeletionstatusresponse",
+    "EventDeletionStep": ".eventdeletionstep",
     "EventProcessingStatusType": ".eventprocessingstatustype",
     "ExecuteInvoiceModifyRequestRequest": ".executeinvoicemodifyop",
     "ExecuteInvoiceModifyRequestRequestTypedDict": ".executeinvoicemodifyop",
@@ -4930,11 +5425,54 @@ _dynamic_imports: dict[str, str] = {
     "ExecuteSubscriptionPlanChangeV2RequestTypedDict": ".executesubscriptionplanchangev2op",
     "ExecutionDetails": ".executiondetails",
     "ExecutionDetailsTypedDict": ".executiondetails",
+    "ExportEmailCapability": ".exportemailcapability",
+    "ExportEmailCapabilityTypedDict": ".exportemailcapability",
+    "ExportEmailConfig": ".exportemailconfig",
+    "ExportEmailConfigTypedDict": ".exportemailconfig",
     "ExportMetadataEntityType": ".exportmetadataentitytype",
     "ExportMetadataField": ".exportmetadatafield",
     "ExportMetadataFieldTypedDict": ".exportmetadatafield",
+    "ExportOrigin": ".exportorigin",
+    "ExportRunWindow": ".exportrunwindow",
+    "ExportRunWindowTypedDict": ".exportrunwindow",
+    "ExportSchedule": ".exportschedule",
+    "ExportScheduleTypedDict": ".exportschedule",
+    "ExportSourceConfig": ".exportsourceconfig",
+    "ExportSourceConfigTypedDict": ".exportsourceconfig",
     "ExternalTaxDetails": ".externaltaxdetails",
     "ExternalTaxDetailsTypedDict": ".externaltaxdetails",
+    "ExtractionBilling": ".extraction_billing",
+    "ExtractionBillingTypedDict": ".extraction_billing",
+    "ExtractionBox": ".extraction_box",
+    "ExtractionBoxTypedDict": ".extraction_box",
+    "ExtractionCharge": ".extraction_charge",
+    "ExtractionChargeTypedDict": ".extraction_charge",
+    "ExtractionCommitment": ".extraction_commitment",
+    "ExtractionCommitmentTypedDict": ".extraction_commitment",
+    "ExtractionContractTerm": ".extraction_contractterm",
+    "ExtractionContractTermTypedDict": ".extraction_contractterm",
+    "ExtractionCredit": ".extraction_credit",
+    "ExtractionCreditTypedDict": ".extraction_credit",
+    "ExtractionCustomer": ".extraction_customer",
+    "ExtractionCustomerTypedDict": ".extraction_customer",
+    "ExtractionCustomerMatch": ".extraction_customermatch",
+    "ExtractionCustomerMatchTypedDict": ".extraction_customermatch",
+    "ExtractionDerived": ".extraction_derived",
+    "ExtractionDerivedTypedDict": ".extraction_derived",
+    "ExtractionDocument": ".extraction_document",
+    "ExtractionDocumentTypedDict": ".extraction_document",
+    "ExtractionInvoiceSchedule": ".extraction_invoiceschedule",
+    "ExtractionInvoiceScheduleTypedDict": ".extraction_invoiceschedule",
+    "ExtractionMatchCandidate": ".extraction_matchcandidate",
+    "ExtractionMatchCandidateTypedDict": ".extraction_matchcandidate",
+    "ExtractionResult": ".extraction_result",
+    "ExtractionResultTypedDict": ".extraction_result",
+    "ExtractionTerm": ".extraction_term",
+    "ExtractionTermTypedDict": ".extraction_term",
+    "ExtractionTier": ".extraction_tier",
+    "ExtractionTierTypedDict": ".extraction_tier",
+    "ExtractionToCheck": ".extraction_tocheck",
+    "ExtractionToCheckTypedDict": ".extraction_tocheck",
     "FactStatus": ".factstatus",
     "FailurePoint": ".failurepoint",
     "FailurePointTypedDict": ".failurepoint",
@@ -5001,6 +5539,8 @@ _dynamic_imports: dict[str, str] = {
     "GetCommitmentRequestTypedDict": ".getcommitmentop",
     "GetContractRequest": ".getcontractop",
     "GetContractRequestTypedDict": ".getcontractop",
+    "GetContractReviewRequest": ".getcontractreviewop",
+    "GetContractReviewRequestTypedDict": ".getcontractreviewop",
     "GetCostAnalyticsRequest": ".getcostanalyticsrequest",
     "GetCostAnalyticsRequestTypedDict": ".getcostanalyticsrequest",
     "GetCostsheetRequest": ".getcostsheetop",
@@ -5019,6 +5559,10 @@ _dynamic_imports: dict[str, str] = {
     "GetCreditNoteRequestTypedDict": ".getcreditnoteop",
     "GetCustomerByExternalIDRequest": ".getcustomerbyexternalidop",
     "GetCustomerByExternalIDRequestTypedDict": ".getcustomerbyexternalidop",
+    "GetCustomerDeletionRequestByExternalIDRequest": ".getcustomerdeletionrequestbyexternalidop",
+    "GetCustomerDeletionRequestByExternalIDRequestTypedDict": ".getcustomerdeletionrequestbyexternalidop",
+    "GetCustomerDeletionRequestRequest": ".getcustomerdeletionrequestop",
+    "GetCustomerDeletionRequestRequestTypedDict": ".getcustomerdeletionrequestop",
     "GetCustomerEntitlementsByExternalIDRequest": ".getcustomerentitlementsbyexternalidop",
     "GetCustomerEntitlementsByExternalIDRequestTypedDict": ".getcustomerentitlementsbyexternalidop",
     "GetCustomerEntitlementsRequest": ".getcustomerentitlementsop",
@@ -5041,6 +5585,8 @@ _dynamic_imports: dict[str, str] = {
     "GetEntityIntegrationMappingsRequestTypedDict": ".getentityintegrationmappingsop",
     "GetEventByIDResponse": ".geteventbyidresponse",
     "GetEventByIDResponseTypedDict": ".geteventbyidresponse",
+    "GetEventDeletionRequest": ".geteventdeletionop",
+    "GetEventDeletionRequestTypedDict": ".geteventdeletionop",
     "GetEventRequest": ".geteventop",
     "GetEventRequestTypedDict": ".geteventop",
     "GetEventsRequest": ".geteventsrequest",
@@ -5089,6 +5635,8 @@ _dynamic_imports: dict[str, str] = {
     "GetRefundRequestTypedDict": ".getrefundop",
     "GetReminderDraftRequest": ".getreminderdraftop",
     "GetReminderDraftRequestTypedDict": ".getreminderdraftop",
+    "GetRevenueRecognitionRequest": ".getrevenuerecognitionop",
+    "GetRevenueRecognitionRequestTypedDict": ".getrevenuerecognitionop",
     "GetScheduledTaskRequest": ".getscheduledtaskop",
     "GetScheduledTaskRequestTypedDict": ".getscheduledtaskop",
     "GetSetupIntentProvider": ".getsetupintentop",
@@ -5227,12 +5775,19 @@ _dynamic_imports: dict[str, str] = {
     "InvoiceSyncSettings": ".invoicesyncsettings",
     "InvoiceSyncSettingsTypedDict": ".invoicesyncsettings",
     "InvoiceType": ".invoicetype",
+    "InvoicingScheduleMonth": ".invoicingschedulemonth",
+    "InvoicingScheduleMonthTypedDict": ".invoicingschedulemonth",
+    "InvoicingScheduleRequest": ".invoicingschedulerequest",
+    "InvoicingScheduleRequestTypedDict": ".invoicingschedulerequest",
+    "InvoicingScheduleResponse": ".invoicingscheduleresponse",
+    "InvoicingScheduleResponseTypedDict": ".invoicingscheduleresponse",
     "JournalFilter": ".journal_filter",
     "JournalFilterOrder": ".journal_filter",
     "JournalFilterTypedDict": ".journal_filter",
     "JournalDirection": ".journaldirection",
     "JournalEntryResponse": ".journalentryresponse",
     "JournalEntryResponseTypedDict": ".journalentryresponse",
+    "JournalEntryStatus": ".journalentrystatus",
     "JournalEventType": ".journaleventtype",
     "JournalLineResponse": ".journallineresponse",
     "JournalLineResponseTypedDict": ".journallineresponse",
@@ -5298,6 +5853,10 @@ _dynamic_imports: dict[str, str] = {
     "ListCreditGrantApplicationsResponseTypedDict": ".listcreditgrantapplicationsresponse",
     "ListCreditGrantsResponse": ".listcreditgrantsresponse",
     "ListCreditGrantsResponseTypedDict": ".listcreditgrantsresponse",
+    "ListCustomerDeletionRequestsRequest": ".listcustomerdeletionrequestsop",
+    "ListCustomerDeletionRequestsRequestTypedDict": ".listcustomerdeletionrequestsop",
+    "ListCustomerDeletionRequestsResponse": ".listcustomerdeletionrequestsresponse",
+    "ListCustomerDeletionRequestsResponseTypedDict": ".listcustomerdeletionrequestsresponse",
     "ListCustomerPaymentIntegrationsRequest": ".listcustomerpaymentintegrationsop",
     "ListCustomerPaymentIntegrationsRequestTypedDict": ".listcustomerpaymentintegrationsop",
     "ListCustomerPaymentMethodsRequest": ".listcustomerpaymentmethodsop",
@@ -5310,6 +5869,9 @@ _dynamic_imports: dict[str, str] = {
     "ListEntitlementsResponseTypedDict": ".listentitlementsresponse",
     "ListEntityIntegrationMappingsResponse": ".listentityintegrationmappingsresponse",
     "ListEntityIntegrationMappingsResponseTypedDict": ".listentityintegrationmappingsresponse",
+    "ListEventDeletionsRequest": ".listeventdeletionsop",
+    "ListEventDeletionsRequestTypedDict": ".listeventdeletionsop",
+    "ListEventDeletionsStatus": ".listeventdeletionsop",
     "ListFeaturesResponse": ".listfeaturesresponse",
     "ListFeaturesResponseTypedDict": ".listfeaturesresponse",
     "ListFXRatesResponse": ".listfxratesresponse",
@@ -5358,10 +5920,14 @@ _dynamic_imports: dict[str, str] = {
     "ListReminderDraftsRequestTypedDict": ".listreminderdraftsop",
     "ListRemindersResponse": ".listremindersresponse",
     "ListRemindersResponseTypedDict": ".listremindersresponse",
+    "ListResponseDtoEventDeletionStatusResponse": ".listresponse_dto_eventdeletionstatusresponse",
+    "ListResponseDtoEventDeletionStatusResponseTypedDict": ".listresponse_dto_eventdeletionstatusresponse",
     "ListResponseDtoWalletResponse": ".listresponse_dto_walletresponse",
     "ListResponseDtoWalletResponseTypedDict": ".listresponse_dto_walletresponse",
+    "ExcludeOrigin": ".listscheduledtasksop",
     "ListScheduledTasksRequest": ".listscheduledtasksop",
     "ListScheduledTasksRequestTypedDict": ".listscheduledtasksop",
+    "Origin": ".listscheduledtasksop",
     "ListScheduledTasksResponse": ".listscheduledtasksresponse",
     "ListScheduledTasksResponseTypedDict": ".listscheduledtasksresponse",
     "ListSecretsResponse": ".listsecretsresponse",
@@ -5397,6 +5963,8 @@ _dynamic_imports: dict[str, str] = {
     "ListWalletTransactionsResponseTypedDict": ".listwallettransactionsresponse",
     "ListWorkflowsResponse": ".listworkflowsresponse",
     "ListWorkflowsResponseTypedDict": ".listworkflowsresponse",
+    "ManualBalanceDebitRequest": ".manualbalancedebitrequest",
+    "ManualBalanceDebitRequestTypedDict": ".manualbalancedebitrequest",
     "MatchedMeter": ".matchedmeter",
     "MatchedMeterTypedDict": ".matchedmeter",
     "MatchedPrice": ".matchedprice",
@@ -5467,8 +6035,6 @@ _dynamic_imports: dict[str, str] = {
     "PaymentResponseTypedDict": ".paymentresponse",
     "PaymentStatus": ".paymentstatus",
     "PaymentTermsType": ".paymenttermstype",
-    "PerformanceObligationAssociationResponse": ".performanceobligationassociationresponse",
-    "PerformanceObligationAssociationResponseTypedDict": ".performanceobligationassociationresponse",
     "PerformanceObligationResponse": ".performanceobligationresponse",
     "PerformanceObligationResponseTypedDict": ".performanceobligationresponse",
     "PerformanceObligationStatus": ".performanceobligationstatus",
@@ -5557,6 +6123,8 @@ _dynamic_imports: dict[str, str] = {
     "RecalculateInvoiceV2Request": ".recalculateinvoicev2op",
     "RecalculateInvoiceV2RequestTypedDict": ".recalculateinvoicev2op",
     "RecognitionMethod": ".recognitionmethod",
+    "RecognizeRevenueRequest": ".recognizerevenuerequest",
+    "RecognizeRevenueRequestTypedDict": ".recognizerevenuerequest",
     "RecurringPaymentStatus": ".recurringpaymentstatus",
     "RefundDestination": ".refunddestination",
     "RefundReason": ".refundreason",
@@ -5595,12 +6163,19 @@ _dynamic_imports: dict[str, str] = {
     "ReportCategory": ".reportcategory",
     "ReportDimension": ".reportdimension",
     "ReportDimensionTypedDict": ".reportdimension",
-    "Op": ".reportfilter",
     "ReportFilter": ".reportfilter",
+    "ReportFilterOp": ".reportfilter",
     "ReportFilterTypedDict": ".reportfilter",
     "ReportingUnit": ".reportingunit",
     "ReportingUnitTypedDict": ".reportingunit",
     "ReportKind": ".reportkind",
+    "ReportParamFilter": ".reportparamfilter",
+    "ReportParamFilterOp": ".reportparamfilter",
+    "ReportParamFilterTypedDict": ".reportparamfilter",
+    "ReportParams": ".reportparams",
+    "ReportParamsGrain": ".reportparams",
+    "ReportParamsShape": ".reportparams",
+    "ReportParamsTypedDict": ".reportparams",
     "ReportQueryRequest": ".reportqueryrequest",
     "ReportQueryRequestCompare": ".reportqueryrequest",
     "ReportQueryRequestGrain": ".reportqueryrequest",
@@ -5618,6 +6193,8 @@ _dynamic_imports: dict[str, str] = {
     "ResumeSubscriptionRequestTypedDict": ".resumesubscriptionrequest",
     "ResumeSubscriptionResponse": ".resumesubscriptionresponse",
     "ResumeSubscriptionResponseTypedDict": ".resumesubscriptionresponse",
+    "RetryEventDeletionRequest": ".retryeventdeletionop",
+    "RetryEventDeletionRequestTypedDict": ".retryeventdeletionop",
     "RetryRefundRequest": ".retryrefundop",
     "RetryRefundRequestTypedDict": ".retryrefundop",
     "RevenueAllocationPolicy": ".revenueallocationpolicy",
@@ -5630,6 +6207,9 @@ _dynamic_imports: dict[str, str] = {
     "RevenueBreakdown": ".revenuebreakdown",
     "RevenueBreakdownTypedDict": ".revenuebreakdown",
     "RevenueGranularity": ".revenuegranularity",
+    "RevenueRecognitionRunResponse": ".revenuerecognitionrunresponse",
+    "RevenueRecognitionRunResponseTypedDict": ".revenuerecognitionrunresponse",
+    "RevenueRecognitionRunStatus": ".revenuerecognitionrunstatus",
     "RevenueReportGroupBy": ".revenuereportgroupby",
     "RevRecEntityType": ".revrecentitytype",
     "RollforwardRequest": ".rollforwardrequest",
@@ -5645,12 +6225,20 @@ _dynamic_imports: dict[str, str] = {
     "S3EncryptionType": ".s3encryptiontype",
     "S3JobConfig": ".s3jobconfig",
     "S3JobConfigTypedDict": ".s3jobconfig",
+    "AddCharge": ".savecontractreviewrequest",
+    "SaveContractReviewRequest": ".savecontractreviewrequest",
+    "SaveContractReviewRequestTypedDict": ".savecontractreviewrequest",
+    "SaveContractReviewStepRequest": ".savecontractreviewstepop",
+    "SaveContractReviewStepRequestTypedDict": ".savecontractreviewstepop",
+    "Step": ".savecontractreviewstepop",
     "SavedPaymentMethod": ".savedpaymentmethod",
     "SavedPaymentMethodTypedDict": ".savedpaymentmethod",
     "SavedPaymentMethodsResponse": ".savedpaymentmethodsresponse",
     "SavedPaymentMethodsResponseTypedDict": ".savedpaymentmethodsresponse",
     "SavedRecurringPaymentDetails": ".savedrecurringpaymentdetails",
     "SavedRecurringPaymentDetailsTypedDict": ".savedrecurringpaymentdetails",
+    "ScheduledTaskCapabilitiesResponse": ".scheduledtaskcapabilitiesresponse",
+    "ScheduledTaskCapabilitiesResponseTypedDict": ".scheduledtaskcapabilitiesresponse",
     "ScheduledTaskEntityType": ".scheduledtaskentitytype",
     "ScheduledTaskInterval": ".scheduledtaskinterval",
     "ScheduledTaskResponse": ".scheduledtaskresponse",
@@ -5867,6 +6455,8 @@ _dynamic_imports: dict[str, str] = {
     "TriggerInvoiceCommsWebhookRequestTypedDict": ".triggerinvoicecommswebhookop",
     "TriggerScheduledTaskRunRequest": ".triggerscheduledtaskrunop",
     "TriggerScheduledTaskRunRequestTypedDict": ".triggerscheduledtaskrunop",
+    "TriggerSubscriptionWorkflowResponse": ".triggersubscriptionworkflowresponse",
+    "TriggerSubscriptionWorkflowResponseTypedDict": ".triggersubscriptionworkflowresponse",
     "UpdateAddonRequestRequest": ".updateaddonop",
     "UpdateAddonRequestRequestTypedDict": ".updateaddonop",
     "UpdateAddonRequest": ".updateaddonrequest",
@@ -5877,6 +6467,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateAlertSettingsRequestTypedDict": ".updatealertsettingsrequest",
     "UpdateAnalyticsViewRequest": ".updateanalyticsviewop",
     "UpdateAnalyticsViewRequestTypedDict": ".updateanalyticsviewop",
+    "UpdateAPIKeyRequestRequest": ".updateapikeyop",
+    "UpdateAPIKeyRequestRequestTypedDict": ".updateapikeyop",
+    "UpdateAPIKeyRequest": ".updateapikeyrequest",
+    "UpdateAPIKeyRequestTypedDict": ".updateapikeyrequest",
     "UpdateBillingEntityRequestRequest": ".updatebillingentityop",
     "UpdateBillingEntityRequestRequestTypedDict": ".updatebillingentityop",
     "UpdateBillingEntityRequest": ".updatebillingentityrequest",
@@ -5999,6 +6593,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateWalletRequestTypedDict": ".updatewalletrequest",
     "UPIDetails": ".upidetails",
     "UPIDetailsTypedDict": ".upidetails",
+    "File": ".uploadcontractop",
+    "FileTypedDict": ".uploadcontractop",
+    "UploadContractRequest": ".uploadcontractop",
+    "UploadContractRequestTypedDict": ".uploadcontractop",
     "UsageAnalyticInstalment": ".usageanalyticinstalment",
     "UsageAnalyticInstalmentTypedDict": ".usageanalyticinstalment",
     "UsageAnalyticItem": ".usageanalyticitem",

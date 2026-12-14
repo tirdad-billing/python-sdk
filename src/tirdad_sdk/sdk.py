@@ -50,6 +50,7 @@ if TYPE_CHECKING:
     from tirdad_sdk.products import Products
     from tirdad_sdk.rbac import Rbac
     from tirdad_sdk.refunds import Refunds
+    from tirdad_sdk.revenue_recognition import RevenueRecognition
     from tirdad_sdk.revenue_reports import RevenueReports
     from tirdad_sdk.scheduled_tasks import ScheduledTasks
     from tirdad_sdk.secrets import Secrets
@@ -103,6 +104,7 @@ class Tirdad(BaseSDK):
     products: "Products"
     rbac: "Rbac"
     refunds: "Refunds"
+    revenue_recognition: "RevenueRecognition"
     revenue_reports: "RevenueReports"
     scheduled_tasks: "ScheduledTasks"
     secrets: "Secrets"
@@ -155,6 +157,7 @@ class Tirdad(BaseSDK):
         "products": ("tirdad_sdk.products", "Products"),
         "rbac": ("tirdad_sdk.rbac", "Rbac"),
         "refunds": ("tirdad_sdk.refunds", "Refunds"),
+        "revenue_recognition": ("tirdad_sdk.revenue_recognition", "RevenueRecognition"),
         "revenue_reports": ("tirdad_sdk.revenue_reports", "RevenueReports"),
         "scheduled_tasks": ("tirdad_sdk.scheduled_tasks", "ScheduledTasks"),
         "secrets": ("tirdad_sdk.secrets", "Secrets"),

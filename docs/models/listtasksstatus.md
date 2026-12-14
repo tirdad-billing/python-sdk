@@ -13,3 +13,4 @@ value: ListTasksStatus = "published"
 - `"published"`
 - `"deleted"`
 - `"archived"`
+- `"suppressed"`

@@ -18,6 +18,7 @@ ListBillingEntitiesStatus = Literal[
     "published",
     "deleted",
     "archived",
+    "suppressed",
 ]
 
 

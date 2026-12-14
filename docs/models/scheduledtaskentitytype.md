@@ -22,3 +22,6 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"credit_usage"`
 - `"usage_analytics"`
 - `"revenue_facts"`
+- `"report"`
+- `"analytics_view"`
+- `"customers"`

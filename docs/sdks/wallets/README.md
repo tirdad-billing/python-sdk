@@ -12,6 +12,7 @@
 * [get_wallet](#get_wallet) - Get wallet
 * [update_wallet](#update_wallet) - Update a wallet
 * [get_wallet_balance](#get_wallet_balance) - Get wallet balance
+* [debit_wallet](#debit_wallet) - Debit wallet
 * [terminate_wallet](#terminate_wallet) - Terminate a wallet
 * [top_up_wallet](#top_up_wallet) - Top up wallet
 * [get_wallet_transactions](#get_wallet_transactions) - Get wallet transactions
@@ -392,6 +393,53 @@ with Tirdad(
 | Error Type                       | Status Code                      | Content Type                     |
 | -------------------------------- | -------------------------------- | -------------------------------- |
 | models.errors.ErrorResponse      | 400, 404                         | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## debit_wallet
+
+Use when taking credits out of a customer's wallet for something they did (e.g. a credit-based product charging credits per export or search). Debits the given number of credits from an active wallet; a wallet that is not active returns an error. transaction_reason must be MANUAL_BALANCE_DEBIT. Send a non-empty idempotency_key that is unique per debit: reusing a non-empty key returns a 409 and debits nothing. Keys are shared by every wallet transaction in the environment, including top-ups and other wallets, so a 409 alone does not prove that this debit went through before. An empty key is accepted but gives no protection, so a retry with it debits again.
+The debit is not refused when the balance is too low. Read the balance first (GET /wallets/{id}/balance/real-time) and block the action when real_time_credit_balance does not cover the debit. Do not rely on a response where is_cached_fallback is true: that balance can be older than the latest debits. Even a fresh check is not atomic: two debits at the same time can both pass it and take the balance below zero.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="debitWallet" method="post" path="/wallets/{id}/debit" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.wallets.debit_wallet(id="<id>", credits="<value>", idempotency_key="<value>", transaction_reason="MANUAL_BALANCE_DEBIT")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Wallet ID                                                           |
+| `credits`                                                           | *str*                                                               | :heavy_check_mark:                                                  | credits is the number of credits to debit from the wallet           |
+| `idempotency_key`                                                   | *str*                                                               | :heavy_check_mark:                                                  | idempotency_key is a unique key for the transaction                 |
+| `transaction_reason`                                                | [models.TransactionReason](../../models/transactionreason.md)       | :heavy_check_mark:                                                  | N/A                                                                 |
+| `description`                                                       | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | description to add any specific details about the transaction       |
+| `metadata`                                                          | Dict[str, *str*]                                                    | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.WalletResponse](../../models/walletresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 404, 409                    | application/json                 |
 | models.errors.ErrorResponse      | 500                              | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 

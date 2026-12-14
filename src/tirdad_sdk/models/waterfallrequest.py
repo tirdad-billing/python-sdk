@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 from .revenuereportgroupby import RevenueReportGroupBy
-from datetime import datetime
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
 from typing import List, Optional
@@ -10,14 +9,15 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class WaterfallRequestTypedDict(TypedDict):
-    currency: str
-    period_end: datetime
+    period_end: str
     r"""YYYY-MM, at most 36 months from period_start"""
-    period_start: datetime
+    period_start: str
     r"""YYYY-MM"""
     as_of: NotRequired[str]
     r"""report date: pending and scheduled split here; defaults to now"""
     contract_ids: NotRequired[List[str]]
+    currency: NotRequired[str]
+    r"""defaults to the currency with the most entries"""
     customer_ids: NotRequired[List[str]]
     details: NotRequired[bool]
     r"""month-end deferred and unbilled balances"""
@@ -26,21 +26,24 @@ class WaterfallRequestTypedDict(TypedDict):
     r"""rows per page; totals are never paged"""
     offset: NotRequired[int]
     pob_ids: NotRequired[List[str]]
+    subscription_ids: NotRequired[List[str]]
+    r"""SubscriptionIDs keeps what the subscriptions' invoices and credit notes posted; contract revenue is not by subscription."""
 
 
 class WaterfallRequest(BaseModel):
-    currency: str
-
-    period_end: datetime
+    period_end: str
     r"""YYYY-MM, at most 36 months from period_start"""
 
-    period_start: datetime
+    period_start: str
     r"""YYYY-MM"""
 
     as_of: Optional[str] = None
     r"""report date: pending and scheduled split here; defaults to now"""
 
     contract_ids: Optional[List[str]] = None
+
+    currency: Optional[str] = None
+    r"""defaults to the currency with the most entries"""
 
     customer_ids: Optional[List[str]] = None
 
@@ -56,18 +59,23 @@ class WaterfallRequest(BaseModel):
 
     pob_ids: Optional[List[str]] = None
 
+    subscription_ids: Optional[List[str]] = None
+    r"""SubscriptionIDs keeps what the subscriptions' invoices and credit notes posted; contract revenue is not by subscription."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
             [
                 "as_of",
                 "contract_ids",
+                "currency",
                 "customer_ids",
                 "details",
                 "group_by",
                 "limit",
                 "offset",
                 "pob_ids",
+                "subscription_ids",
             ]
         )
         serialized = handler(self)

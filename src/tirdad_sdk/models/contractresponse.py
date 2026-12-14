@@ -5,6 +5,8 @@ from .contractassociationresponse import (
     ContractAssociationResponse,
     ContractAssociationResponseTypedDict,
 )
+from .contractdocument import ContractDocument, ContractDocumentTypedDict
+from .contractextractionstatus import ContractExtractionStatus
 from .contractstatus import ContractStatus
 from .status import Status
 from datetime import datetime
@@ -14,15 +16,34 @@ from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
+class ExtractionTypedDict(TypedDict):
+    pass
+
+
+class Extraction(BaseModel):
+    pass
+
+
 class ContractResponseTypedDict(TypedDict):
     associations: NotRequired[List[ContractAssociationResponseTypedDict]]
     contract_status: NotRequired[ContractStatus]
+    contract_value: NotRequired[str]
     created_at: NotRequired[datetime]
     currency: NotRequired[str]
     customer_id: NotRequired[str]
+    document: NotRequired[ContractDocumentTypedDict]
+    document_title: NotRequired[str]
+    r"""DocumentTitle is the title printed on the contract's main document, as read."""
     ended_at: NotRequired[datetime]
+    environment_id: NotRequired[str]
+    extraction: NotRequired[ExtractionTypedDict]
+    extraction_error: NotRequired[str]
+    extraction_status: NotRequired[ContractExtractionStatus]
     id: NotRequired[str]
+    name: NotRequired[str]
+    r"""Name is the contract's name: the reviewer's, else \"Customer · Contract type · Start month\"."""
     status: NotRequired[Status]
+    tenant_id: NotRequired[str]
     term_end: NotRequired[datetime]
     term_start: NotRequired[datetime]
     updated_at: NotRequired[datetime]
@@ -33,17 +54,37 @@ class ContractResponse(BaseModel):
 
     contract_status: Optional[ContractStatus] = None
 
+    contract_value: Optional[str] = None
+
     created_at: Optional[datetime] = None
 
     currency: Optional[str] = None
 
     customer_id: Optional[str] = None
 
+    document: Optional[ContractDocument] = None
+
+    document_title: Optional[str] = None
+    r"""DocumentTitle is the title printed on the contract's main document, as read."""
+
     ended_at: Optional[datetime] = None
+
+    environment_id: Optional[str] = None
+
+    extraction: Optional[Extraction] = None
+
+    extraction_error: Optional[str] = None
+
+    extraction_status: Optional[ContractExtractionStatus] = None
 
     id: Optional[str] = None
 
+    name: Optional[str] = None
+    r"""Name is the contract's name: the reviewer's, else \"Customer · Contract type · Start month\"."""
+
     status: Optional[Status] = None
+
+    tenant_id: Optional[str] = None
 
     term_end: Optional[datetime] = None
 
@@ -57,12 +98,21 @@ class ContractResponse(BaseModel):
             [
                 "associations",
                 "contract_status",
+                "contract_value",
                 "created_at",
                 "currency",
                 "customer_id",
+                "document",
+                "document_title",
                 "ended_at",
+                "environment_id",
+                "extraction",
+                "extraction_error",
+                "extraction_status",
                 "id",
+                "name",
                 "status",
+                "tenant_id",
                 "term_end",
                 "term_start",
                 "updated_at",

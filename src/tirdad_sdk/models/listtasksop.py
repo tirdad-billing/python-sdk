@@ -26,6 +26,7 @@ ListTasksStatus = Literal[
     "published",
     "deleted",
     "archived",
+    "suppressed",
 ]
 
 

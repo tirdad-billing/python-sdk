@@ -27,3 +27,10 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"credit_topups"`
 - `"net_billing"`
 - `"active_customers"`
+- `"checkout_sessions"`
+- `"checkout_conversion_rate"`
+- `"payments"`
+- `"payment_volume"`
+- `"payments_collected"`
+- `"payment_failures"`
+- `"refunds"`

@@ -5,13 +5,14 @@ from .secrettype import SecretType
 from datetime import datetime
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
 class CreateAPIKeyRequestTypedDict(TypedDict):
     name: str
     type: SecretType
+    allowed_cidrs: NotRequired[List[str]]
     expires_at: NotRequired[datetime]
     service_account_id: NotRequired[str]
 
@@ -21,13 +22,15 @@ class CreateAPIKeyRequest(BaseModel):
 
     type: SecretType
 
+    allowed_cidrs: Optional[List[str]] = None
+
     expires_at: Optional[datetime] = None
 
     service_account_id: Optional[str] = None
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["expires_at", "service_account_id"])
+        optional_fields = set(["allowed_cidrs", "expires_at", "service_account_id"])
         serialized = handler(self)
         m = {}
 

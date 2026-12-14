@@ -9,7 +9,7 @@
 
 ## query_journal_entry
 
-Use when listing journal entries by period, event type, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
+Use when listing journal entries by period, event type, entry status, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
 
 ### Example Usage
 
@@ -38,6 +38,7 @@ with Tirdad(
 | `contract_ids`                                                            | List[*str*]                                                               | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `customer_ids`                                                            | List[*str*]                                                               | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `end_time`                                                                | [date](https://docs.python.org/3/library/datetime.html#date-objects)      | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `entry_statuses`                                                          | List[[models.JournalEntryStatus](../../models/journalentrystatus.md)]     | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `event_types`                                                             | List[[models.JournalEventType](../../models/journaleventtype.md)]         | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `expand`                                                                  | *Optional[str]*                                                           | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `filters`                                                                 | List[[models.FilterCondition](../../models/filtercondition.md)]           | :heavy_minus_sign:                                                        | N/A                                                                       |
@@ -51,6 +52,7 @@ with Tirdad(
 | `source_entity_type`                                                      | [Optional[models.RevRecEntityType]](../../models/revrecentitytype.md)     | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `start_time`                                                              | [date](https://docs.python.org/3/library/datetime.html#date-objects)      | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `status`                                                                  | [Optional[models.Status]](../../models/status.md)                         | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `subscription_ids`                                                        | List[*str*]                                                               | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `retries`                                                                 | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)          | :heavy_minus_sign:                                                        | Configuration to override the default retry behavior of the client.       |
 
 ### Response

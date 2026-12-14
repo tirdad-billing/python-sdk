@@ -35,7 +35,7 @@ class UpdateCustomerRequestTypedDict(TypedDict):
     billing_currency: NotRequired[str]
     r"""billing_currency updates the invoicing currency; send \"\" to clear it back to the charge currency"""
     billing_entity_id: NotRequired[str]
-    r"""billing_entity_id cannot be changed; sending it is rejected"""
+    r"""billing_entity_id cannot be changed here; sending it is rejected. Use POST /customers/{id}/billing-entity"""
     contact: NotRequired[str]
     r"""contact is the updated contact number for the customer (e.g. phone)"""
     contact_persons: NotRequired[List[CustomerContactPersonTypedDict]]
@@ -83,7 +83,7 @@ class UpdateCustomerRequest(BaseModel):
     r"""billing_currency updates the invoicing currency; send \"\" to clear it back to the charge currency"""
 
     billing_entity_id: Optional[str] = None
-    r"""billing_entity_id cannot be changed; sending it is rejected"""
+    r"""billing_entity_id cannot be changed here; sending it is rejected. Use POST /customers/{id}/billing-entity"""
 
     contact: Optional[str] = None
     r"""contact is the updated contact number for the customer (e.g. phone)"""

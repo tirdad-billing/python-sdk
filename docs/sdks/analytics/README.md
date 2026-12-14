@@ -32,7 +32,7 @@ with Tirdad(
 
     res = tirdad.analytics.query_analytics(definition={
         "metrics": [
-            "event_count",
+            "events_volume",
         ],
         "shape": "scalar",
     })
@@ -264,7 +264,7 @@ with Tirdad(
 
     res = tirdad.analytics.create_analytics_view(definition={
         "metrics": [
-            "credit_topups",
+            "payments",
         ],
         "shape": "scalar",
     }, name="<value>")

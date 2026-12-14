@@ -7,7 +7,7 @@ from typing import List, Literal, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-Op = Literal[
+ReportFilterOp = Literal[
     "eq",
     "in",
 ]
@@ -15,14 +15,14 @@ Op = Literal[
 
 class ReportFilterTypedDict(TypedDict):
     field: NotRequired[str]
-    op: NotRequired[Op]
+    op: NotRequired[ReportFilterOp]
     value: NotRequired[List[str]]
 
 
 class ReportFilter(BaseModel):
     field: Optional[str] = None
 
-    op: Optional[Op] = None
+    op: Optional[ReportFilterOp] = None
 
     value: Optional[List[str]] = None
 

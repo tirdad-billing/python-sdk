@@ -1,0 +1,12 @@
+# ExtractionInvoiceSchedule
+
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `amount_per_invoice`                                                               | *Optional[str]*                                                                    | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `charge_index`                                                                     | *Optional[int]*                                                                    | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `charge_name`                                                                      | *Optional[str]*                                                                    | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `dates`                                                                            | List[*str*]                                                                        | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `total_amount`                                                                     | *Optional[str]*                                                                    | :heavy_minus_sign:                                                                 | TotalAmount is what the charge bills over the whole term, rounded to the currency. |

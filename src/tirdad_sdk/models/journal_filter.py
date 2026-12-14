@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .filtercondition import FilterCondition, FilterConditionTypedDict
+from .journalentrystatus import JournalEntryStatus
 from .journaleventtype import JournalEventType
 from .ledgeraccountkey import LedgerAccountKey
 from .revrecentitytype import RevRecEntityType
@@ -26,6 +27,7 @@ class JournalFilterTypedDict(TypedDict):
     contract_ids: NotRequired[List[str]]
     customer_ids: NotRequired[List[str]]
     end_time: NotRequired[datetime]
+    entry_statuses: NotRequired[List[JournalEntryStatus]]
     event_types: NotRequired[List[JournalEventType]]
     expand: NotRequired[str]
     filters: NotRequired[List[FilterConditionTypedDict]]
@@ -39,6 +41,7 @@ class JournalFilterTypedDict(TypedDict):
     source_entity_type: NotRequired[RevRecEntityType]
     start_time: NotRequired[datetime]
     status: NotRequired[Status]
+    subscription_ids: NotRequired[List[str]]
 
 
 class JournalFilter(BaseModel):
@@ -51,6 +54,8 @@ class JournalFilter(BaseModel):
     customer_ids: Optional[List[str]] = None
 
     end_time: Optional[datetime] = None
+
+    entry_statuses: Optional[List[JournalEntryStatus]] = None
 
     event_types: Optional[List[JournalEventType]] = None
 
@@ -78,6 +83,8 @@ class JournalFilter(BaseModel):
 
     status: Optional[Status] = None
 
+    subscription_ids: Optional[List[str]] = None
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
@@ -87,6 +94,7 @@ class JournalFilter(BaseModel):
                 "contract_ids",
                 "customer_ids",
                 "end_time",
+                "entry_statuses",
                 "event_types",
                 "expand",
                 "filters",
@@ -100,6 +108,7 @@ class JournalFilter(BaseModel):
                 "source_entity_type",
                 "start_time",
                 "status",
+                "subscription_ids",
             ]
         )
         serialized = handler(self)

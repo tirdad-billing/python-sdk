@@ -10,6 +10,7 @@ ReportValueType = Union[
         "money",
         "count",
         "days",
+        "percent",
     ],
     UnrecognizedStr,
 ]

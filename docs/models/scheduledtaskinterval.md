@@ -6,7 +6,7 @@
 from tirdad_sdk.models import ScheduledTaskInterval
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: ScheduledTaskInterval = "15MIN"
+value: ScheduledTaskInterval = "hourly"
 ```
 
 
@@ -14,8 +14,8 @@ value: ScheduledTaskInterval = "15MIN"
 
 This is an open enum. Unrecognized values will not fail type checks.
 
-- `"15MIN"`
-- `"30MIN"`
-- `"custom"`
 - `"hourly"`
 - `"daily"`
+- `"weekly"`
+- `"monthly"`
+- `"manual"`

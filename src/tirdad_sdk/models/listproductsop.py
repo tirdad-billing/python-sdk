@@ -18,6 +18,7 @@ ListProductsStatus = Literal[
     "published",
     "deleted",
     "archived",
+    "suppressed",
 ]
 
 

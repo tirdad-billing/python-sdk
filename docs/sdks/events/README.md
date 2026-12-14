@@ -7,7 +7,10 @@
 * [ingest_event](#ingest_event) - Ingest event
 * [get_usage_analytics](#get_usage_analytics) - Get usage analytics
 * [ingest_events_bulk](#ingest_events_bulk) - Bulk ingest events
+* [list_event_deletions](#list_event_deletions) - List event deletions
 * [delete_events](#delete_events) - Delete events
+* [get_event_deletion](#get_event_deletion) - Get event deletion status
+* [retry_event_deletion](#retry_event_deletion) - Retry event deletion
 * [get_event](#get_event) - Get event
 * [list_raw_events](#list_raw_events) - List raw events
 * [get_usage_statistics](#get_usage_statistics) - Get usage statistics
@@ -160,9 +163,56 @@ with Tirdad(
 | models.errors.ErrorResponse      | 500, 503                         | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 
+## list_event_deletions
+
+Lists event deletion requests of the current environment, newest first, one item per request. A bulk request across several customers is one item.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="listEventDeletions" method="get" path="/events/delete" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.events.list_event_deletions()
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                             | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `status`                                                                              | [Optional[models.ListEventDeletionsStatus]](../../models/listeventdeletionsstatus.md) | :heavy_minus_sign:                                                                    | Filter by status                                                                      |
+| `external_customer_id`                                                                | *Optional[str]*                                                                       | :heavy_minus_sign:                                                                    | Requests that include this customer                                                   |
+| `feature_ids`                                                                         | List[*str*]                                                                           | :heavy_minus_sign:                                                                    | Requests scoped to any of these features (max 100)                                    |
+| `start_time`                                                                          | *Optional[str]*                                                                       | :heavy_minus_sign:                                                                    | Requests started at or after this time (RFC3339)                                      |
+| `end_time`                                                                            | *Optional[str]*                                                                       | :heavy_minus_sign:                                                                    | Requests started before this time (RFC3339)                                           |
+| `limit`                                                                               | *Optional[int]*                                                                       | :heavy_minus_sign:                                                                    | Page size (default 50, max 100)                                                       |
+| `offset`                                                                              | *Optional[int]*                                                                       | :heavy_minus_sign:                                                                    | Page offset                                                                           |
+| `retries`                                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                      | :heavy_minus_sign:                                                                    | Configuration to override the default retry behavior of the client.                   |
+
+### Response
+
+**[models.ListResponseDtoEventDeletionStatusResponse](../../models/listresponsedtoeventdeletionstatusresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 403                         | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
 ## delete_events
 
-Hard-deletes ingested events and the meter usage they produced for the named customers and period, optionally narrowed by feature or by exact event id. Refused when anything in scope has already been invoiced. Irreversible.
+Hard-deletes ingested events and the meter usage they produced for the named customers and period, optionally narrowed by feature or by exact event id. Irreversible. The deletion is asynchronous: a 202 only means the request was accepted and queued, and a schedule that runs every 30 minutes picks it up; pickup can take longer behind other requests. Poll GET /events/delete/{request_id} for the outcome. Synchronous refusals are an invalid request, a marketplace customer, an already invoiced period, a manually edited draft invoice in the period, a deletion already in progress, and replicated ClickHouse. A request with more than 1,000,000 events (TOO_MANY_EVENTS) or an event shared with a meter outside the request (MULTIPLE_METERS_PER_EVENT) is accepted, then surfaces as FAILED with a failure_reason.
 
 ### Example Usage
 
@@ -200,13 +250,95 @@ with Tirdad(
 
 ### Response
 
-**[models.DeleteEventsResponseResponse](../../models/deleteeventsresponseresponse.md)**
+**[models.DeleteEventsResponse](../../models/deleteeventsresponse.md)**
 
 ### Errors
 
 | Error Type                       | Status Code                      | Content Type                     |
 | -------------------------------- | -------------------------------- | -------------------------------- |
 | models.errors.ErrorResponse      | 400, 403, 409                    | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## get_event_deletion
+
+Returns the progress of an event deletion request. A new request stays DELETING at step WAITING until a scheduled run picks it up. Runs start every 30 minutes; pickup can take longer behind other requests. A FAILED request carries a failure_reason: TOO_MANY_EVENTS or MULTIPLE_METERS_PER_EVENT. A DELETING request with a last_error is skipped by the schedule until it is retried.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getEventDeletion" method="get" path="/events/delete/{request_id}" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.events.get_event_deletion(request_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `request_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | Deletion request id                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.EventDeletionStatusResponse](../../models/eventdeletionstatusresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 403, 404                         | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## retry_event_deletion
+
+Requeues a deletion request that is still deleting and recorded a failure (last_error). It clears the failure; a later scheduled run picks it up. A request without a recorded failure is already queued for the next scheduled run; poll GET /events/delete/{request_id} for status. A Phase 1 request that predates retry support is refused with 400; it is closed automatically after an hour, then resubmit the deletion.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="retryEventDeletion" method="post" path="/events/delete/{request_id}/retry" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.events.retry_event_deletion(request_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `request_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | Deletion request id                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.DeleteEventsResponse](../../models/deleteeventsresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 403, 404, 409               | application/json                 |
 | models.errors.ErrorResponse      | 500                              | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 

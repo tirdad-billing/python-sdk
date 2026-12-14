@@ -15,6 +15,7 @@
 * [get_subscription_schedule](#get_subscription_schedule) - Get subscription schedule
 * [cancel_subscription_schedule](#cancel_subscription_schedule) - Cancel subscription schedule
 * [query_subscription](#query_subscription) - Query subscriptions
+* [draft_and_compute_subscription](#draft_and_compute_subscription) - Draft and compute subscription invoice
 * [get_subscription_usage](#get_subscription_usage) - Get usage by subscription
 * [get_subscription](#get_subscription) - Get subscription
 * [update_subscription](#update_subscription) - Update subscription
@@ -609,6 +610,48 @@ with Tirdad(
 ### Response
 
 **[models.ListSubscriptionsResponse](../../models/listsubscriptionsresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400                              | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## draft_and_compute_subscription
+
+Use when a subscription's invoice for its current billing period should be created and computed now, without waiting for the period-end run. Starts an asynchronous workflow that creates the draft invoice for the current period (idempotent: calling it again does not create a second draft for the same period) and then computes it. The invoice is not finalized and no payment is attempted.
+The response is 202 with workflow_id, run_id and message, not the invoice: it confirms only that the workflow started. Look the invoice up afterwards by subscription to see the result.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="draftAndComputeSubscription" method="post" path="/subscriptions/temporal/{subscription_id}/draft-and-compute" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.subscriptions.draft_and_compute_subscription(subscription_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `subscription_id`                                                   | *str*                                                               | :heavy_check_mark:                                                  | Subscription ID                                                     |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.TriggerSubscriptionWorkflowResponse](../../models/triggersubscriptionworkflowresponse.md)**
 
 ### Errors
 

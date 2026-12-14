@@ -10,6 +10,10 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class RollforwardResponseTypedDict(TypedDict):
+    currencies: NotRequired[List[str]]
+    r"""every currency with entries, most entries first"""
+    currency: NotRequired[str]
+    r"""the currency reported"""
     items: NotRequired[List[RollforwardRowTypedDict]]
     r"""per period, account and group; empty without group_by"""
     pagination: NotRequired[PaginationResponseTypedDict]
@@ -18,6 +22,12 @@ class RollforwardResponseTypedDict(TypedDict):
 
 
 class RollforwardResponse(BaseModel):
+    currencies: Optional[List[str]] = None
+    r"""every currency with entries, most entries first"""
+
+    currency: Optional[str] = None
+    r"""the currency reported"""
+
     items: Optional[List[RollforwardRow]] = None
     r"""per period, account and group; empty without group_by"""
 
@@ -28,7 +38,9 @@ class RollforwardResponse(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["items", "pagination", "totals"])
+        optional_fields = set(
+            ["currencies", "currency", "items", "pagination", "totals"]
+        )
         serialized = handler(self)
         m = {}
 

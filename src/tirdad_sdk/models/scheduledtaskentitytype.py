@@ -15,6 +15,9 @@ ScheduledTaskEntityType = Union[
         "credit_usage",
         "usage_analytics",
         "revenue_facts",
+        "report",
+        "analytics_view",
+        "customers",
     ],
     UnrecognizedStr,
 ]

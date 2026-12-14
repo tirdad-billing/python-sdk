@@ -8,18 +8,15 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class DeleteEventsResponseTypedDict(TypedDict):
-    deleted_events: NotRequired[int]
-    deleted_meter_usage_rows: NotRequired[int]
+    request_id: NotRequired[str]
 
 
 class DeleteEventsResponse(BaseModel):
-    deleted_events: Optional[int] = None
-
-    deleted_meter_usage_rows: Optional[int] = None
+    request_id: Optional[str] = None
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["deleted_events", "deleted_meter_usage_rows"])
+        optional_fields = set(["request_id"])
         serialized = handler(self)
         m = {}
 

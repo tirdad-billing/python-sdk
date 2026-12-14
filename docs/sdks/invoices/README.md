@@ -12,6 +12,7 @@
 * [get_invoice](#get_invoice) - Get invoice
 * [update_invoice](#update_invoice) - Update invoice
 * [trigger_invoice_comms_webhook](#trigger_invoice_comms_webhook) - Trigger invoice communication webhook
+* [compute_invoice](#compute_invoice) - Compute invoice
 * [send_invoice_email](#send_invoice_email) - Email invoice to customer
 * [list_invoice_emails](#list_invoice_emails) - List invoice emails
 * [finalize_invoice](#finalize_invoice) - Finalize invoice
@@ -425,6 +426,49 @@ with Tirdad(
 ### Response
 
 **[models.SuccessResponse](../../models/successresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 404                         | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## compute_invoice
+
+Use when a draft or skipped invoice needs its line items, discounts and totals brought up to date (e.g. after usage or subscription changes, before finalizing). Only draft or skipped invoices can be computed; any other status returns a validation error. Only subscription invoices are recomputed from current usage and prices: a one-off or credit invoice keeps its existing line items and amounts, and the compute still reports success. The invoice is not finalized and no payment is attempted. When a renewal invoice ends up skipped, the compute also tries to release the new period's held credit grants. This is best effort: if the release fails, the error is logged, the compute still succeeds and the grants can stay pending, so a successful compute does not confirm that they were applied.
+By default the compute runs asynchronously: the response is 202 with workflow_id, run_id and message, and it confirms only that the workflow started, so fetch the invoice afterwards to see the result. Pass sync=true to compute within the request and get 200 with the invoice and a skipped flag.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="computeInvoice" method="post" path="/invoices/{id}/compute" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.invoices.compute_invoice(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                               | Type                                                                                    | Required                                                                                | Description                                                                             |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `id`                                                                                    | *str*                                                                                   | :heavy_check_mark:                                                                      | Invoice ID                                                                              |
+| `sync`                                                                                  | *Optional[bool]*                                                                        | :heavy_minus_sign:                                                                      | Compute within the request and return the invoice (default: false, runs asynchronously) |
+| `retries`                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                        | :heavy_minus_sign:                                                                      | Configuration to override the default retry behavior of the client.                     |
+
+### Response
+
+**[models.ComputeInvoiceResponseResponse](../../models/computeinvoiceresponseresponse.md)**
 
 ### Errors
 

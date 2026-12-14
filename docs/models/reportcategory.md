@@ -19,3 +19,4 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"customers"`
 - `"credits"`
 - `"usage"`
+- `"payments"`

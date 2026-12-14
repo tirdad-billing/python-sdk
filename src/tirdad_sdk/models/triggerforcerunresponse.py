@@ -14,6 +14,7 @@ class TriggerForceRunResponseTypedDict(TypedDict):
     mode: NotRequired[str]
     r"""\"custom\" or \"automatic\" """
     start_time: NotRequired[datetime]
+    r"""Omitted when the run computes its own window."""
     workflow_id: NotRequired[str]
 
 
@@ -26,6 +27,7 @@ class TriggerForceRunResponse(BaseModel):
     r"""\"custom\" or \"automatic\" """
 
     start_time: Optional[datetime] = None
+    r"""Omitted when the run computes its own window."""
 
     workflow_id: Optional[str] = None
 

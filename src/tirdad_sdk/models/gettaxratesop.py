@@ -25,6 +25,7 @@ GetTaxRatesStatus = Literal[
     "published",
     "deleted",
     "archived",
+    "suppressed",
 ]
 
 

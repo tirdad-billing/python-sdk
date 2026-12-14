@@ -13,3 +13,4 @@ value: GetWalletTransactionsStatus = "published"
 - `"published"`
 - `"deleted"`
 - `"archived"`
+- `"suppressed"`

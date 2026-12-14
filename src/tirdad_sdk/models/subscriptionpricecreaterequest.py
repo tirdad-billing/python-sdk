@@ -39,6 +39,7 @@ class SubscriptionPriceCreateRequestTypedDict(TypedDict):
     meter_id: NotRequired[str]
     min_quantity: NotRequired[int]
     price_unit_config: NotRequired[PriceUnitConfigTypedDict]
+    product_id: NotRequired[str]
     start_date: NotRequired[datetime]
     tier_mode: NotRequired[BillingTier]
     tiers: NotRequired[List[CreatePriceTierTypedDict]]
@@ -81,6 +82,8 @@ class SubscriptionPriceCreateRequest(BaseModel):
 
     price_unit_config: Optional[PriceUnitConfig] = None
 
+    product_id: Optional[str] = None
+
     start_date: Optional[datetime] = None
 
     tier_mode: Optional[BillingTier] = None
@@ -107,6 +110,7 @@ class SubscriptionPriceCreateRequest(BaseModel):
                 "meter_id",
                 "min_quantity",
                 "price_unit_config",
+                "product_id",
                 "start_date",
                 "tier_mode",
                 "tiers",

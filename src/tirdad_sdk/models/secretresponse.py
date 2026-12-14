@@ -13,6 +13,7 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class SecretResponseTypedDict(TypedDict):
+    allowed_cidrs: NotRequired[List[str]]
     created_at: NotRequired[datetime]
     display_id: NotRequired[str]
     expires_at: NotRequired[datetime]
@@ -33,6 +34,8 @@ class SecretResponseTypedDict(TypedDict):
 
 
 class SecretResponse(BaseModel):
+    allowed_cidrs: Optional[List[str]] = None
+
     created_at: Optional[datetime] = None
 
     display_id: Optional[str] = None
@@ -68,6 +71,7 @@ class SecretResponse(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "allowed_cidrs",
                 "created_at",
                 "display_id",
                 "expires_at",

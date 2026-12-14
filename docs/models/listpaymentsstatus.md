@@ -13,3 +13,4 @@ value: ListPaymentsStatus = "published"
 - `"published"`
 - `"deleted"`
 - `"archived"`
+- `"suppressed"`

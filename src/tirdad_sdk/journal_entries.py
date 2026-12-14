@@ -18,6 +18,7 @@ class JournalEntries(BaseSDK):
         contract_ids: Optional[Iterable[str]] = None,
         customer_ids: Optional[Iterable[str]] = None,
         end_time: Optional[datetime] = None,
+        entry_statuses: Optional[Iterable[models.JournalEntryStatus]] = None,
         event_types: Optional[Iterable[models.JournalEventType]] = None,
         expand: Optional[str] = None,
         filters: Optional[
@@ -40,6 +41,7 @@ class JournalEntries(BaseSDK):
         source_entity_type: Optional[models.RevRecEntityType] = None,
         start_time: Optional[datetime] = None,
         status: Optional[models.Status] = None,
+        subscription_ids: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -47,13 +49,14 @@ class JournalEntries(BaseSDK):
     ) -> models.ListJournalEntriesResponse:
         r"""Query journal entries
 
-        Use when listing journal entries by period, event type, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
+        Use when listing journal entries by period, event type, entry status, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
 
         :param accounting_period_ids:
         :param accounts:
         :param contract_ids:
         :param customer_ids:
         :param end_time:
+        :param entry_statuses:
         :param event_types:
         :param expand:
         :param filters:
@@ -67,6 +70,7 @@ class JournalEntries(BaseSDK):
         :param source_entity_type:
         :param start_time:
         :param status:
+        :param subscription_ids:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -90,6 +94,9 @@ class JournalEntries(BaseSDK):
             contract_ids=utils.unmarshal(contract_ids, Optional[List[str]]),
             customer_ids=utils.unmarshal(customer_ids, Optional[List[str]]),
             end_time=end_time,
+            entry_statuses=utils.unmarshal(
+                entry_statuses, Optional[List[models.JournalEntryStatus]]
+            ),
             event_types=utils.unmarshal(
                 event_types, Optional[List[models.JournalEventType]]
             ),
@@ -107,6 +114,7 @@ class JournalEntries(BaseSDK):
             source_entity_type=source_entity_type,
             start_time=start_time,
             status=status,
+            subscription_ids=utils.unmarshal(subscription_ids, Optional[List[str]]),
         )
 
         req = self._build_request(
@@ -186,6 +194,7 @@ class JournalEntries(BaseSDK):
         contract_ids: Optional[Iterable[str]] = None,
         customer_ids: Optional[Iterable[str]] = None,
         end_time: Optional[datetime] = None,
+        entry_statuses: Optional[Iterable[models.JournalEntryStatus]] = None,
         event_types: Optional[Iterable[models.JournalEventType]] = None,
         expand: Optional[str] = None,
         filters: Optional[
@@ -208,6 +217,7 @@ class JournalEntries(BaseSDK):
         source_entity_type: Optional[models.RevRecEntityType] = None,
         start_time: Optional[datetime] = None,
         status: Optional[models.Status] = None,
+        subscription_ids: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -215,13 +225,14 @@ class JournalEntries(BaseSDK):
     ) -> models.ListJournalEntriesResponse:
         r"""Query journal entries
 
-        Use when listing journal entries by period, event type, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
+        Use when listing journal entries by period, event type, entry status, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
 
         :param accounting_period_ids:
         :param accounts:
         :param contract_ids:
         :param customer_ids:
         :param end_time:
+        :param entry_statuses:
         :param event_types:
         :param expand:
         :param filters:
@@ -235,6 +246,7 @@ class JournalEntries(BaseSDK):
         :param source_entity_type:
         :param start_time:
         :param status:
+        :param subscription_ids:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -258,6 +270,9 @@ class JournalEntries(BaseSDK):
             contract_ids=utils.unmarshal(contract_ids, Optional[List[str]]),
             customer_ids=utils.unmarshal(customer_ids, Optional[List[str]]),
             end_time=end_time,
+            entry_statuses=utils.unmarshal(
+                entry_statuses, Optional[List[models.JournalEntryStatus]]
+            ),
             event_types=utils.unmarshal(
                 event_types, Optional[List[models.JournalEventType]]
             ),
@@ -275,6 +290,7 @@ class JournalEntries(BaseSDK):
             source_entity_type=source_entity_type,
             start_time=start_time,
             status=status,
+            subscription_ids=utils.unmarshal(subscription_ids, Optional[List[str]]),
         )
 
         req = self._build_request_async(

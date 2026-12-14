@@ -19,6 +19,7 @@ GetWalletTransactionsStatus = Literal[
     "published",
     "deleted",
     "archived",
+    "suppressed",
 ]
 
 

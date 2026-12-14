@@ -6,7 +6,9 @@
 
 * [update_customer](#update_customer) - Update customer
 * [create_customer](#create_customer) - Create customer
+* [list_customer_deletion_requests](#list_customer_deletion_requests) - List customer deletion requests
 * [get_customer_by_external_id](#get_customer_by_external_id) - Get customer by external ID
+* [get_customer_deletion_request_by_external_id](#get_customer_deletion_request_by_external_id) - Get customer deletion request by external ID
 * [get_customer_entitlements_by_external_id](#get_customer_entitlements_by_external_id) - Get customer entitlements by external ID
 * [get_subscriptions_for_customer](#get_subscriptions_for_customer) - Get subscriptions for customer by external ID
 * [create_customer_portal_session](#create_customer_portal_session) - Create customer portal session
@@ -14,6 +16,9 @@
 * [get_customer_usage_summary](#get_customer_usage_summary) - Get customer usage summary
 * [get_customer](#get_customer) - Get customer
 * [delete_customer](#delete_customer) - Delete customer
+* [change_customer_billing_entity](#change_customer_billing_entity) - Change customer billing entity
+* [get_customer_deletion_request](#get_customer_deletion_request) - Get customer deletion request
+* [create_customer_deletion_request](#create_customer_deletion_request) - Create customer deletion request
 * [get_customer_entitlements](#get_customer_entitlements) - Get customer entitlements
 * [get_customer_upcoming_grants](#get_customer_upcoming_grants) - Get upcoming credit grant applications
 * [list_customer_payment_integrations](#list_customer_payment_integrations) - List customer payment integrations
@@ -54,7 +59,7 @@ with Tirdad(
 | `address_postal_code`                                                                                       | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | address_postal_code is the updated postal code with maximum 20 characters                                   |
 | `address_state`                                                                                             | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | address_state is the updated state, province, or region name with maximum 100 characters                    |
 | `billing_currency`                                                                                          | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | billing_currency updates the invoicing currency; send "" to clear it back to the charge currency            |
-| `billing_entity_id`                                                                                         | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | billing_entity_id cannot be changed; sending it is rejected                                                 |
+| `billing_entity_id`                                                                                         | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | billing_entity_id cannot be changed here; sending it is rejected. Use POST /customers/{id}/billing-entity   |
 | `contact`                                                                                                   | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | contact is the updated contact number for the customer (e.g. phone)                                         |
 | `contact_persons`                                                                                           | List[[models.CustomerContactPerson](../../models/customercontactperson.md)]                                 | :heavy_minus_sign:                                                                                          | contact_persons replaces the customer's contact persons when provided; at most one may be primary           |
 | `email`                                                                                                     | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | email is the updated email address and must be a valid email format if provided                             |
@@ -140,6 +145,55 @@ with Tirdad(
 | models.errors.ErrorResponse      | 500                              | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 
+## list_customer_deletion_requests
+
+Use when reviewing deletion requests across customers, including suppressed customers. Requires Super Admin access; service-account credentials are rejected. Lists the current environment only.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="listCustomerDeletionRequests" method="get" path="/customers/deletion-requests" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.customers.list_customer_deletion_requests()
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `states`                                                            | List[*str*]                                                         | :heavy_minus_sign:                                                  | Filter by deletion state                                            |
+| `customer_ids`                                                      | List[*str*]                                                         | :heavy_minus_sign:                                                  | Filter by customer IDs                                              |
+| `subject_ref`                                                       | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Filter by subject reference                                         |
+| `start_time`                                                        | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Requested at or after (RFC3339)                                     |
+| `end_time`                                                          | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Requested at or before (RFC3339)                                    |
+| `limit`                                                             | *Optional[int]*                                                     | :heavy_minus_sign:                                                  | Page size                                                           |
+| `offset`                                                            | *Optional[int]*                                                     | :heavy_minus_sign:                                                  | Page offset                                                         |
+| `sort`                                                              | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Sort field: created_at, updated_at, requested_at, state             |
+| `order`                                                             | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Sort order: asc or desc                                             |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ListCustomerDeletionRequestsResponse](../../models/listcustomerdeletionrequestsresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400                              | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
 ## get_customer_by_external_id
 
 Use when resolving a customer by your app's id (e.g. from your user table). Ideal for integrations that key by external id.
@@ -172,6 +226,47 @@ with Tirdad(
 ### Response
 
 **[models.CustomerResponse](../../models/customerresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 404                         | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## get_customer_deletion_request_by_external_id
+
+Use when checking the open deletion request of a customer by your own customer id. Requires Super Admin access; service-account credentials are rejected.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getCustomerDeletionRequestByExternalID" method="get" path="/customers/external/{external_id}/deletion-request" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.customers.get_customer_deletion_request_by_external_id(external_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `external_id`                                                       | *str*                                                               | :heavy_check_mark:                                                  | Customer external ID                                                |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.CustomerDeletionRequestResponse](../../models/customerdeletionrequestresponse.md)**
 
 ### Errors
 
@@ -481,6 +576,132 @@ with Tirdad(
 | Error Type                       | Status Code                      | Content Type                     |
 | -------------------------------- | -------------------------------- | -------------------------------- |
 | models.errors.ErrorResponse      | 400                              | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## change_customer_billing_entity
+
+Use when a customer was created under the wrong billing entity. Moves the customer, its grouped-invoicing children and their draft invoices to the given entity; finalized, voided and skipped invoices keep their entity. A customer billed through a parent is rejected; move the parent instead. Requires billing entities to be enabled.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="changeCustomerBillingEntity" method="post" path="/customers/{id}/billing-entity" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.customers.change_customer_billing_entity(id="<id>", billing_entity_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                               | Type                                                                                                                                    | Required                                                                                                                                | Description                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                                                                                                                    | *str*                                                                                                                                   | :heavy_check_mark:                                                                                                                      | Customer ID                                                                                                                             |
+| `billing_entity_id`                                                                                                                     | *str*                                                                                                                                   | :heavy_check_mark:                                                                                                                      | billing_entity_id is the billing entity that bills the customer from now on                                                             |
+| `reassign_tax_rates`                                                                                                                    | *Optional[bool]*                                                                                                                        | :heavy_minus_sign:                                                                                                                      | reassign_tax_rates replaces the customer's tax rates with the new entity's auto-apply default rates; existing rates are kept when false |
+| `retries`                                                                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                        | :heavy_minus_sign:                                                                                                                      | Configuration to override the default retry behavior of the client.                                                                     |
+
+### Response
+
+**[models.ChangeCustomerBillingEntityResponse](../../models/changecustomerbillingentityresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 404                         | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## get_customer_deletion_request
+
+Use when checking the open deletion request of a customer. Requires Super Admin access; service-account credentials are rejected.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getCustomerDeletionRequest" method="get" path="/customers/{id}/deletion-request" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.customers.get_customer_deletion_request(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Customer ID                                                         |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.CustomerDeletionRequestResponse](../../models/customerdeletionrequestresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 404                         | application/json                 |
+| models.errors.ErrorResponse      | 500                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
+## create_customer_deletion_request
+
+Use when a customer asks to be deleted. Requires Super Admin access; service-account credentials are rejected. Records the request and suppresses the customer, which becomes unreadable; repeat calls return the existing open request.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="createCustomerDeletionRequest" method="post" path="/customers/{id}/deletion-request" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.customers.create_customer_deletion_request(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                     | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `id`                                                                                          | *str*                                                                                         | :heavy_check_mark:                                                                            | Customer ID                                                                                   |
+| `requested_via`                                                                               | [Optional[models.CustomerDeletionRequestedVia]](../../models/customerdeletionrequestedvia.md) | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `retries`                                                                                     | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                              | :heavy_minus_sign:                                                                            | Configuration to override the default retry behavior of the client.                           |
+
+### Response
+
+**[models.CustomerDeletionRequestResponse](../../models/customerdeletionrequestresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 404                         | application/json                 |
 | models.errors.ErrorResponse      | 500                              | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 

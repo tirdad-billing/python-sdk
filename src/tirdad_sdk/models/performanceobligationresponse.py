@@ -2,28 +2,27 @@
 
 from __future__ import annotations
 from .amortizationmethod import AmortizationMethod
-from .performanceobligationassociationresponse import (
-    PerformanceObligationAssociationResponse,
-    PerformanceObligationAssociationResponseTypedDict,
-)
 from .performanceobligationstatus import PerformanceObligationStatus
 from .recognitionmethod import RecognitionMethod
 from .status import Status
 from datetime import datetime
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
-from typing import List, Optional
+from typing import Optional
 from typing_extensions import NotRequired, TypedDict
 
 
 class PerformanceObligationResponseTypedDict(TypedDict):
+    allocated_amount: NotRequired[str]
     amortization_method: NotRequired[AmortizationMethod]
-    associations: NotRequired[List[PerformanceObligationAssociationResponseTypedDict]]
     contract_id: NotRequired[str]
     created_at: NotRequired[datetime]
+    earned_to_date: NotRequired[str]
+    r"""EarnedToDate is the revenue its posted (draft and finalized) journal entries recognized; previews are left out."""
     id: NotRequired[str]
     name: NotRequired[str]
     pob_status: NotRequired[PerformanceObligationStatus]
+    product_id: NotRequired[str]
     recognition_method: NotRequired[RecognitionMethod]
     service_end: NotRequired[datetime]
     service_start: NotRequired[datetime]
@@ -32,19 +31,24 @@ class PerformanceObligationResponseTypedDict(TypedDict):
 
 
 class PerformanceObligationResponse(BaseModel):
-    amortization_method: Optional[AmortizationMethod] = None
+    allocated_amount: Optional[str] = None
 
-    associations: Optional[List[PerformanceObligationAssociationResponse]] = None
+    amortization_method: Optional[AmortizationMethod] = None
 
     contract_id: Optional[str] = None
 
     created_at: Optional[datetime] = None
+
+    earned_to_date: Optional[str] = None
+    r"""EarnedToDate is the revenue its posted (draft and finalized) journal entries recognized; previews are left out."""
 
     id: Optional[str] = None
 
     name: Optional[str] = None
 
     pob_status: Optional[PerformanceObligationStatus] = None
+
+    product_id: Optional[str] = None
 
     recognition_method: Optional[RecognitionMethod] = None
 
@@ -60,13 +64,15 @@ class PerformanceObligationResponse(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "allocated_amount",
                 "amortization_method",
-                "associations",
                 "contract_id",
                 "created_at",
+                "earned_to_date",
                 "id",
                 "name",
                 "pob_status",
+                "product_id",
                 "recognition_method",
                 "service_end",
                 "service_start",

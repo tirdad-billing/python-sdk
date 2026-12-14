@@ -10,6 +10,7 @@ Status = Union[
         "published",
         "deleted",
         "archived",
+        "suppressed",
     ],
     UnrecognizedStr,
 ]

@@ -6,7 +6,7 @@ from tirdad_sdk import models, utils
 from tirdad_sdk._hooks import HookContext
 from tirdad_sdk.types import OptionalNullable, UNSET
 from tirdad_sdk.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, Mapping, Optional
+from typing import Any, Iterable, List, Mapping, Optional
 
 
 class Secrets(BaseSDK):
@@ -225,6 +225,7 @@ class Secrets(BaseSDK):
         *,
         name: str,
         type_: models.SecretType,
+        allowed_cidrs: Optional[Iterable[str]] = None,
         expires_at: Optional[datetime] = None,
         service_account_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -238,6 +239,7 @@ class Secrets(BaseSDK):
 
         :param name:
         :param type:
+        :param allowed_cidrs:
         :param expires_at:
         :param service_account_id:
         :param retries: Override the default retry configuration for this method
@@ -256,6 +258,7 @@ class Secrets(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.CreateAPIKeyRequest(
+            allowed_cidrs=utils.unmarshal(allowed_cidrs, Optional[List[str]]),
             expires_at=expires_at,
             name=name,
             service_account_id=service_account_id,
@@ -336,6 +339,7 @@ class Secrets(BaseSDK):
         *,
         name: str,
         type_: models.SecretType,
+        allowed_cidrs: Optional[Iterable[str]] = None,
         expires_at: Optional[datetime] = None,
         service_account_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -349,6 +353,7 @@ class Secrets(BaseSDK):
 
         :param name:
         :param type:
+        :param allowed_cidrs:
         :param expires_at:
         :param service_account_id:
         :param retries: Override the default retry configuration for this method
@@ -367,6 +372,7 @@ class Secrets(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.CreateAPIKeyRequest(
+            allowed_cidrs=utils.unmarshal(allowed_cidrs, Optional[List[str]]),
             expires_at=expires_at,
             name=name,
             service_account_id=service_account_id,
@@ -618,6 +624,220 @@ class Secrets(BaseSDK):
         if utils.match_response(http_res, "204", "*"):
             return
         if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.errors.ErrorResponseData, http_res
+            )
+            raise models.errors.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                models.errors.ErrorResponseData, http_res
+            )
+            raise models.errors.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.errors.TirdadDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise models.errors.TirdadDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+
+        raise models.errors.TirdadDefaultError("Unexpected response received", http_res)
+
+    def update_api_key(
+        self,
+        *,
+        id: str,
+        allowed_cidrs: Iterable[str],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.SecretResponse:
+        r"""Update an API key's allowed IPs
+
+        Use when changing which source IPs may use a private API key. Replaces the whole list; an empty list allows all IPs. Changes take up to 2 minutes to apply.
+
+        :param id: API key ID
+        :param allowed_cidrs:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateAPIKeyRequestRequest(
+            id=id,
+            body=models.UpdateAPIKeyRequest(
+                allowed_cidrs=utils.unmarshal(allowed_cidrs, List[str]),
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/secrets/api/keys/{id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.UpdateAPIKeyRequest
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateApiKey",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Secrets"],
+                extensions={"x-codegen-request-body-name": "request"},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.SecretResponse, http_res)
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(
+                models.errors.ErrorResponseData, http_res
+            )
+            raise models.errors.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                models.errors.ErrorResponseData, http_res
+            )
+            raise models.errors.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.errors.TirdadDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise models.errors.TirdadDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+
+        raise models.errors.TirdadDefaultError("Unexpected response received", http_res)
+
+    async def update_api_key_async(
+        self,
+        *,
+        id: str,
+        allowed_cidrs: Iterable[str],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.SecretResponse:
+        r"""Update an API key's allowed IPs
+
+        Use when changing which source IPs may use a private API key. Replaces the whole list; an empty list allows all IPs. Changes take up to 2 minutes to apply.
+
+        :param id: API key ID
+        :param allowed_cidrs:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateAPIKeyRequestRequest(
+            id=id,
+            body=models.UpdateAPIKeyRequest(
+                allowed_cidrs=utils.unmarshal(allowed_cidrs, List[str]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/secrets/api/keys/{id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.UpdateAPIKeyRequest
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateApiKey",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Secrets"],
+                extensions={"x-codegen-request-body-name": "request"},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.SecretResponse, http_res)
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(
                 models.errors.ErrorResponseData, http_res
             )

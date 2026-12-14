@@ -12,6 +12,7 @@ ReportCategory = Union[
         "customers",
         "credits",
         "usage",
+        "payments",
     ],
     UnrecognizedStr,
 ]

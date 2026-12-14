@@ -11,6 +11,10 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class WaterfallResponseTypedDict(TypedDict):
+    currencies: NotRequired[List[str]]
+    r"""every currency with entries, most entries first"""
+    currency: NotRequired[str]
+    r"""the currency reported"""
     items: NotRequired[List[WaterfallRowTypedDict]]
     pagination: NotRequired[PaginationResponseTypedDict]
     totals: NotRequired[List[WaterfallCellTypedDict]]
@@ -18,6 +22,12 @@ class WaterfallResponseTypedDict(TypedDict):
 
 
 class WaterfallResponse(BaseModel):
+    currencies: Optional[List[str]] = None
+    r"""every currency with entries, most entries first"""
+
+    currency: Optional[str] = None
+    r"""the currency reported"""
+
     items: Optional[List[WaterfallRow]] = None
 
     pagination: Optional[PaginationResponse] = None
@@ -27,7 +37,9 @@ class WaterfallResponse(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["items", "pagination", "totals"])
+        optional_fields = set(
+            ["currencies", "currency", "items", "pagination", "totals"]
+        )
         serialized = handler(self)
         m = {}
 

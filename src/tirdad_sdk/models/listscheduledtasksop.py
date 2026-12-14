@@ -4,8 +4,22 @@ from __future__ import annotations
 from pydantic import model_serializer
 from tirdad_sdk.types import BaseModel, UNSET_SENTINEL
 from tirdad_sdk.utils import FieldMetadata, QueryParamMetadata
-from typing import Optional
+from typing import Literal, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+Origin = Literal[
+    "console",
+    "customers_page",
+]
+r"""Only exports created from this origin"""
+
+
+ExcludeOrigin = Literal[
+    "console",
+    "customers_page",
+]
+r"""Hide exports created from this origin"""
 
 
 class ListScheduledTasksRequestTypedDict(TypedDict):
@@ -21,6 +35,10 @@ class ListScheduledTasksRequestTypedDict(TypedDict):
     r"""Filter by interval"""
     enabled: NotRequired[bool]
     r"""Filter by enabled status"""
+    origin: NotRequired[Origin]
+    r"""Only exports created from this origin"""
+    exclude_origin: NotRequired[ExcludeOrigin]
+    r"""Hide exports created from this origin"""
 
 
 class ListScheduledTasksRequest(BaseModel):
@@ -60,10 +78,31 @@ class ListScheduledTasksRequest(BaseModel):
     ] = None
     r"""Filter by enabled status"""
 
+    origin: Annotated[
+        Optional[Origin],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Only exports created from this origin"""
+
+    exclude_origin: Annotated[
+        Optional[ExcludeOrigin],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Hide exports created from this origin"""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["limit", "offset", "connection_id", "entity_type", "interval", "enabled"]
+            [
+                "limit",
+                "offset",
+                "connection_id",
+                "entity_type",
+                "interval",
+                "enabled",
+                "origin",
+                "exclude_origin",
+            ]
         )
         serialized = handler(self)
         m = {}

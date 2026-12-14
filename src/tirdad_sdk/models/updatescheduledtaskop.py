@@ -14,7 +14,7 @@ class UpdateScheduledTaskRequestRequestTypedDict(TypedDict):
     id: str
     r"""Scheduled Task ID"""
     body: UpdateScheduledTaskRequestTypedDict
-    r"""Update request (enabled: true/false to pause/resume)"""
+    r"""Update request (enabled, name, schedule)"""
 
 
 class UpdateScheduledTaskRequestRequest(BaseModel):
@@ -27,4 +27,4 @@ class UpdateScheduledTaskRequestRequest(BaseModel):
         UpdateScheduledTaskRequest,
         FieldMetadata(request=RequestMetadata(media_type="application/json")),
     ]
-    r"""Update request (enabled: true/false to pause/resume)"""
+    r"""Update request (enabled, name, schedule)"""
