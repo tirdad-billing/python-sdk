@@ -15,6 +15,8 @@ SystemEntityType = Union[
         "payment",
         "credit_note",
         "refund",
+        "bank_transaction",
+        "alias",
         "wallet",
         "entitlement",
         "checkout_session",

@@ -8,6 +8,10 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class MeterFilterTypedDict(TypedDict):
+    exclude: NotRequired[bool]
+    r"""Exclude skips this meter when the property matches any listed value.
+    Missing properties pass exclusions. By default, every filter must match.
+    """
     key: NotRequired[str]
     r"""Key is the key for the filter from $event.properties
     Currently we support only first level keys in the properties and not nested keys
@@ -19,6 +23,11 @@ class MeterFilterTypedDict(TypedDict):
 
 
 class MeterFilter(BaseModel):
+    exclude: Optional[bool] = None
+    r"""Exclude skips this meter when the property matches any listed value.
+    Missing properties pass exclusions. By default, every filter must match.
+    """
+
     key: Optional[str] = None
     r"""Key is the key for the filter from $event.properties
     Currently we support only first level keys in the properties and not nested keys
@@ -31,7 +40,7 @@ class MeterFilter(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["key", "values"])
+        optional_fields = set(["exclude", "key", "values"])
         serialized = handler(self)
         m = {}
 

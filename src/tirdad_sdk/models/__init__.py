@@ -175,7 +175,50 @@ if TYPE_CHECKING:
         AzureMarketplaceAgreement,
         AzureMarketplaceAgreementTypedDict,
     )
+    from .bankaccountsource import BankAccountSource
     from .bankdetails import BankDetails, BankDetailsTypedDict
+    from .banktransaction_automatch import (
+        BanktransactionAutoMatch,
+        BanktransactionAutoMatchTypedDict,
+    )
+    from .banktransaction_detectedbankaccount import (
+        BanktransactionDetectedBankAccount,
+        BanktransactionDetectedBankAccountTypedDict,
+    )
+    from .banktransaction_matchtally import (
+        BanktransactionMatchTally,
+        BanktransactionMatchTallyTypedDict,
+    )
+    from .banktransaction_statementfile import (
+        BanktransactionStatementFile,
+        BanktransactionStatementFileTypedDict,
+    )
+    from .banktransaction_statementrow import (
+        BanktransactionStatementRow,
+        BanktransactionStatementRowTypedDict,
+    )
+    from .banktransaction_summary import (
+        BanktransactionSummary,
+        BanktransactionSummaryTypedDict,
+    )
+    from .banktransactionreasonrequest import (
+        BankTransactionReasonRequest,
+        BankTransactionReasonRequestTypedDict,
+    )
+    from .banktransactionresponse import (
+        BankTransactionResponse,
+        BankTransactionResponseTypedDict,
+    )
+    from .banktransactionsource import BankTransactionSource
+    from .banktransactionsplit import (
+        BankTransactionSplit,
+        BankTransactionSplitTypedDict,
+    )
+    from .banktransactionsplitline import (
+        BankTransactionSplitLine,
+        BankTransactionSplitLineTypedDict,
+    )
+    from .banktransactionstatus import BankTransactionStatus
     from .billingaddress import BillingAddress, BillingAddressTypedDict
     from .billingcadence import BillingCadence
     from .billingcycle import BillingCycle
@@ -389,6 +432,12 @@ if TYPE_CHECKING:
         CommitmentUsageValue,
         CommitmentUsageValueTypedDict,
     )
+    from .commitstatementimportop import (
+        CommitStatementImportFile,
+        CommitStatementImportFileTypedDict,
+        CommitStatementImportRequest,
+        CommitStatementImportRequestTypedDict,
+    )
     from .completecontractdraftop import (
         CompleteContractDraftRequest,
         CompleteContractDraftRequestTypedDict,
@@ -410,6 +459,14 @@ if TYPE_CHECKING:
     from .configurationdetails import (
         ConfigurationDetails,
         ConfigurationDetailsTypedDict,
+    )
+    from .confirmbanktransactionop import (
+        ConfirmBankTransactionRequestRequest,
+        ConfirmBankTransactionRequestRequestTypedDict,
+    )
+    from .confirmbanktransactionrequest import (
+        ConfirmBankTransactionRequest,
+        ConfirmBankTransactionRequestTypedDict,
     )
     from .contract_filter import (
         ContractFilter,
@@ -963,6 +1020,7 @@ if TYPE_CHECKING:
         GCPMarketplaceAgreement,
         GCPMarketplaceAgreementTypedDict,
     )
+    from .gcpmetricvaluetype import GCPMetricValueType
     from .getactivityop import GetActivityRequest, GetActivityRequestTypedDict
     from .getaddonbylookupkeyop import (
         GetAddonByLookupKeyRequest,
@@ -984,6 +1042,10 @@ if TYPE_CHECKING:
     from .getanalyticsviewop import (
         GetAnalyticsViewRequest,
         GetAnalyticsViewRequestTypedDict,
+    )
+    from .getbanktransactionop import (
+        GetBankTransactionRequest,
+        GetBankTransactionRequestTypedDict,
     )
     from .getbillingentityop import (
         GetBillingEntityRequest,
@@ -1152,6 +1214,10 @@ if TYPE_CHECKING:
         GetSetupIntentRequest,
         GetSetupIntentRequestTypedDict,
     )
+    from .getstatementimportprogressop import (
+        GetStatementImportProgressRequest,
+        GetStatementImportProgressRequestTypedDict,
+    )
     from .getsubscriptionaddonassociationsop import (
         GetSubscriptionAddonAssociationsRequest,
         GetSubscriptionAddonAssociationsRequestTypedDict,
@@ -1256,6 +1322,10 @@ if TYPE_CHECKING:
     from .groupentitytype import GroupEntityType
     from .groupfilter import GroupFilter, GroupFilterOrder, GroupFilterTypedDict
     from .groupresponse import GroupResponse, GroupResponseTypedDict
+    from .ignorebanktransactionop import (
+        IgnoreBankTransactionRequest,
+        IgnoreBankTransactionRequestTypedDict,
+    )
     from .improvementdirection import ImprovementDirection
     from .inflightcharge import InFlightCharge, InFlightChargeTypedDict
     from .ingesteventrequest import IngestEventRequest, IngestEventRequestTypedDict
@@ -1405,6 +1475,10 @@ if TYPE_CHECKING:
         ListAnalyticsViewsRequestTypedDict,
     )
     from .listapikeysop import ListAPIKeysRequest, ListAPIKeysRequestTypedDict
+    from .listbanktransactionsresponse import (
+        ListBankTransactionsResponse,
+        ListBankTransactionsResponseTypedDict,
+    )
     from .listbillingentitiesop import (
         ListBillingEntitiesOrder,
         ListBillingEntitiesRequest,
@@ -1580,6 +1654,14 @@ if TYPE_CHECKING:
         ListScheduledTasksResponseTypedDict,
     )
     from .listsecretsresponse import ListSecretsResponse, ListSecretsResponseTypedDict
+    from .liststatementimportsop import (
+        ListStatementImportsRequest,
+        ListStatementImportsRequestTypedDict,
+    )
+    from .liststatementimportsresponse import (
+        ListStatementImportsResponse,
+        ListStatementImportsResponseTypedDict,
+    )
     from .listsubscriptionlineitemsresponse import (
         ListSubscriptionLineItemsResponse,
         ListSubscriptionLineItemsResponseTypedDict,
@@ -1614,6 +1696,15 @@ if TYPE_CHECKING:
         ListTaxRatesResponse,
         ListTaxRatesResponseTypedDict,
     )
+    from .listtransactionsop import (
+        Classification,
+        ListTransactionsOrder,
+        ListTransactionsRequest,
+        ListTransactionsRequestTypedDict,
+        ListTransactionsStatus,
+        ReconciliationStatus,
+        View,
+    )
     from .listusagerecordsresponse import (
         ListUsageRecordsResponse,
         ListUsageRecordsResponseTypedDict,
@@ -1632,6 +1723,7 @@ if TYPE_CHECKING:
         ManualBalanceDebitRequest,
         ManualBalanceDebitRequestTypedDict,
     )
+    from .matchclassification import MatchClassification
     from .matchedmeter import MatchedMeter, MatchedMeterTypedDict
     from .matchedprice import MatchedPrice, MatchedPriceTypedDict
     from .matchedsubscriptionlineitem import (
@@ -1745,6 +1837,12 @@ if TYPE_CHECKING:
         PreviewCommitmentBillingTermsRequest,
         PreviewCommitmentBillingTermsRequestTypedDict,
     )
+    from .previewstatementimportop import (
+        PreviewStatementImportFile,
+        PreviewStatementImportFileTypedDict,
+        PreviewStatementImportRequest,
+        PreviewStatementImportRequestTypedDict,
+    )
     from .previewsubscriptionchangeop import (
         PreviewSubscriptionChangeRequest,
         PreviewSubscriptionChangeRequestTypedDict,
@@ -1846,6 +1944,10 @@ if TYPE_CHECKING:
     from .removeaddonref import RemoveAddonRef, RemoveAddonRefTypedDict
     from .removeaddonrequest import RemoveAddonRequest, RemoveAddonRequestTypedDict
     from .removeuserop import RemoveUserRequest, RemoveUserRequestTypedDict
+    from .reopenbanktransactionop import (
+        ReopenBankTransactionRequest,
+        ReopenBankTransactionRequestTypedDict,
+    )
     from .replacebillingtermsrequest import (
         ReplaceBillingTermsRequest,
         ReplaceBillingTermsRequestTypedDict,
@@ -2021,6 +2123,16 @@ if TYPE_CHECKING:
     from .sortcondition import SortCondition, SortConditionTypedDict
     from .sortdirection import SortDirection
     from .sourceusageitem import SourceUsageItem, SourceUsageItemTypedDict
+    from .statementdateorder import StatementDateOrder
+    from .statementimportprogressresponse import (
+        StatementImportProgressResponse,
+        StatementImportProgressResponseTypedDict,
+    )
+    from .statementimportresponse import (
+        StatementImportResponse,
+        StatementImportResponseTypedDict,
+    )
+    from .statementrowstatus import StatementRowStatus
     from .status import Status
     from .storageexportconfig import StorageExportConfig, StorageExportConfigTypedDict
     from .stripepaymentgatewayoptions import (
@@ -2183,6 +2295,32 @@ if TYPE_CHECKING:
         SubscriptionUsageByMetersResponseTypedDict,
     )
     from .successresponse import SuccessResponse, SuccessResponseTypedDict
+    from .suggestion_customercandidate import (
+        SuggestionCustomerCandidate,
+        SuggestionCustomerCandidateTypedDict,
+    )
+    from .suggestion_customersuggestion import (
+        SuggestionCustomerSuggestion,
+        SuggestionCustomerSuggestionTypedDict,
+    )
+    from .suggestion_invoicecandidate import (
+        SuggestionInvoiceCandidate,
+        SuggestionInvoiceCandidateTypedDict,
+    )
+    from .suggestion_invoicesuggestion import (
+        SuggestionInvoiceSuggestion,
+        SuggestionInvoiceSuggestionTypedDict,
+    )
+    from .suggestion_suggestion import (
+        SuggestionSuggestion,
+        SuggestionSuggestionTypedDict,
+    )
+    from .suggestion_suggestionevidence import (
+        SuggestionSuggestionEvidence,
+        SuggestionSuggestionEvidenceTypedDict,
+    )
+    from .suggestionsource import SuggestionSource
+    from .suggestiontype import SuggestionType
     from .syncaddonpricesop import (
         SyncAddonPricesRequest,
         SyncAddonPricesRequestTypedDict,
@@ -2514,8 +2652,8 @@ if TYPE_CHECKING:
     from .updatewalletrequest import UpdateWalletRequest, UpdateWalletRequestTypedDict
     from .upidetails import UPIDetails, UPIDetailsTypedDict
     from .uploadcontractop import (
-        File,
-        FileTypedDict,
+        UploadContractFile,
+        UploadContractFileTypedDict,
         UploadContractRequest,
         UploadContractRequestTypedDict,
     )
@@ -2889,8 +3027,31 @@ __all__ = [
     "AutoTopupTypedDict",
     "AzureMarketplaceAgreement",
     "AzureMarketplaceAgreementTypedDict",
+    "BankAccountSource",
     "BankDetails",
     "BankDetailsTypedDict",
+    "BankTransactionReasonRequest",
+    "BankTransactionReasonRequestTypedDict",
+    "BankTransactionResponse",
+    "BankTransactionResponseTypedDict",
+    "BankTransactionSource",
+    "BankTransactionSplit",
+    "BankTransactionSplitLine",
+    "BankTransactionSplitLineTypedDict",
+    "BankTransactionSplitTypedDict",
+    "BankTransactionStatus",
+    "BanktransactionAutoMatch",
+    "BanktransactionAutoMatchTypedDict",
+    "BanktransactionDetectedBankAccount",
+    "BanktransactionDetectedBankAccountTypedDict",
+    "BanktransactionMatchTally",
+    "BanktransactionMatchTallyTypedDict",
+    "BanktransactionStatementFile",
+    "BanktransactionStatementFileTypedDict",
+    "BanktransactionStatementRow",
+    "BanktransactionStatementRowTypedDict",
+    "BanktransactionSummary",
+    "BanktransactionSummaryTypedDict",
     "BillingAddress",
     "BillingAddressTypedDict",
     "BillingCadence",
@@ -2999,6 +3160,7 @@ __all__ = [
     "CheckoutSessionResponse",
     "CheckoutSessionResponseTypedDict",
     "CheckoutStatus",
+    "Classification",
     "CloneEnvironmentRequest",
     "CloneEnvironmentRequestRequest",
     "CloneEnvironmentRequestRequestTypedDict",
@@ -3027,6 +3189,10 @@ __all__ = [
     "CollectionsRangeTypedDict",
     "ColumnRole",
     "ColumnType",
+    "CommitStatementImportFile",
+    "CommitStatementImportFileTypedDict",
+    "CommitStatementImportRequest",
+    "CommitStatementImportRequestTypedDict",
     "CommitmentBucketRequest",
     "CommitmentBucketRequestTypedDict",
     "CommitmentCollectionMethod",
@@ -3064,6 +3230,10 @@ __all__ = [
     "ConfigValueTypedDict",
     "ConfigurationDetails",
     "ConfigurationDetailsTypedDict",
+    "ConfirmBankTransactionRequest",
+    "ConfirmBankTransactionRequestRequest",
+    "ConfirmBankTransactionRequestRequestTypedDict",
+    "ConfirmBankTransactionRequestTypedDict",
     "ContractAssociationResponse",
     "ContractAssociationResponseTypedDict",
     "ContractDocument",
@@ -3490,9 +3660,7 @@ __all__ = [
     "FeatureUsageInfoTypedDict",
     "FeatureUsageSummary",
     "FeatureUsageSummaryTypedDict",
-    "File",
     "FileType",
-    "FileTypedDict",
     "FilterCondition",
     "FilterConditionTypedDict",
     "FilterOperatorType",
@@ -3506,6 +3674,7 @@ __all__ = [
     "FxConversionTypedDict",
     "GCPMarketplaceAgreement",
     "GCPMarketplaceAgreementTypedDict",
+    "GCPMetricValueType",
     "GetActivityRequest",
     "GetActivityRequestTypedDict",
     "GetAddonByLookupKeyRequest",
@@ -3520,6 +3689,8 @@ __all__ = [
     "GetAlertSettingsRequestTypedDict",
     "GetAnalyticsViewRequest",
     "GetAnalyticsViewRequestTypedDict",
+    "GetBankTransactionRequest",
+    "GetBankTransactionRequestTypedDict",
     "GetBillingEntityRequest",
     "GetBillingEntityRequestTypedDict",
     "GetCheckoutSessionRequest",
@@ -3637,6 +3808,8 @@ __all__ = [
     "GetSetupIntentProvider",
     "GetSetupIntentRequest",
     "GetSetupIntentRequestTypedDict",
+    "GetStatementImportProgressRequest",
+    "GetStatementImportProgressRequestTypedDict",
     "GetSubscriptionAddonAssociationsRequest",
     "GetSubscriptionAddonAssociationsRequestTypedDict",
     "GetSubscriptionEntitlementsRequest",
@@ -3713,6 +3886,8 @@ __all__ = [
     "GroupedInvoicingChangeTypedDict",
     "GroupedInvoicingChildRequest",
     "GroupedInvoicingChildRequestTypedDict",
+    "IgnoreBankTransactionRequest",
+    "IgnoreBankTransactionRequestTypedDict",
     "ImprovementDirection",
     "InFlightCharge",
     "InFlightChargeTypedDict",
@@ -3823,6 +3998,8 @@ __all__ = [
     "ListAllSubscriptionSchedulesScheduleType",
     "ListAnalyticsViewsRequest",
     "ListAnalyticsViewsRequestTypedDict",
+    "ListBankTransactionsResponse",
+    "ListBankTransactionsResponseTypedDict",
     "ListBillingEntitiesOrder",
     "ListBillingEntitiesRequest",
     "ListBillingEntitiesRequestTypedDict",
@@ -3926,6 +4103,10 @@ __all__ = [
     "ListScheduledTasksResponseTypedDict",
     "ListSecretsResponse",
     "ListSecretsResponseTypedDict",
+    "ListStatementImportsRequest",
+    "ListStatementImportsRequestTypedDict",
+    "ListStatementImportsResponse",
+    "ListStatementImportsResponseTypedDict",
     "ListSubscriptionLineItemsResponse",
     "ListSubscriptionLineItemsResponseTypedDict",
     "ListSubscriptionSchedulesRequest",
@@ -3947,6 +4128,10 @@ __all__ = [
     "ListTaxAssociationsResponseTypedDict",
     "ListTaxRatesResponse",
     "ListTaxRatesResponseTypedDict",
+    "ListTransactionsOrder",
+    "ListTransactionsRequest",
+    "ListTransactionsRequestTypedDict",
+    "ListTransactionsStatus",
     "ListUsageRecordsResponse",
     "ListUsageRecordsResponseTypedDict",
     "ListUsersResponse",
@@ -3959,6 +4144,7 @@ __all__ = [
     "ListWorkflowsResponseTypedDict",
     "ManualBalanceDebitRequest",
     "ManualBalanceDebitRequestTypedDict",
+    "MatchClassification",
     "MatchedMeter",
     "MatchedMeterTypedDict",
     "MatchedPrice",
@@ -4059,6 +4245,10 @@ __all__ = [
     "PortalSessionResponseTypedDict",
     "PreviewCommitmentBillingTermsRequest",
     "PreviewCommitmentBillingTermsRequestTypedDict",
+    "PreviewStatementImportFile",
+    "PreviewStatementImportFileTypedDict",
+    "PreviewStatementImportRequest",
+    "PreviewStatementImportRequestTypedDict",
     "PreviewSubscriptionChangeRequest",
     "PreviewSubscriptionChangeRequestTypedDict",
     "PreviewSubscriptionModifyRequest",
@@ -4125,6 +4315,7 @@ __all__ = [
     "RecognitionMethod",
     "RecognizeRevenueRequest",
     "RecognizeRevenueRequestTypedDict",
+    "ReconciliationStatus",
     "RecurringPaymentStatus",
     "RefundDestination",
     "RefundReason",
@@ -4149,6 +4340,8 @@ __all__ = [
     "RemoveAddonRequestTypedDict",
     "RemoveUserRequest",
     "RemoveUserRequestTypedDict",
+    "ReopenBankTransactionRequest",
+    "ReopenBankTransactionRequestTypedDict",
     "ReplaceBillingTermsRequest",
     "ReplaceBillingTermsRequestTypedDict",
     "ReplaceCommitmentBillingTermsRequest",
@@ -4283,6 +4476,12 @@ __all__ = [
     "SourceUsageItemTypedDict",
     "State",
     "StateTypedDict",
+    "StatementDateOrder",
+    "StatementImportProgressResponse",
+    "StatementImportProgressResponseTypedDict",
+    "StatementImportResponse",
+    "StatementImportResponseTypedDict",
+    "StatementRowStatus",
     "Status",
     "Step",
     "StorageExportConfig",
@@ -4381,6 +4580,20 @@ __all__ = [
     "SubscriptionUsageByMetersResponseTypedDict",
     "SuccessResponse",
     "SuccessResponseTypedDict",
+    "SuggestionCustomerCandidate",
+    "SuggestionCustomerCandidateTypedDict",
+    "SuggestionCustomerSuggestion",
+    "SuggestionCustomerSuggestionTypedDict",
+    "SuggestionInvoiceCandidate",
+    "SuggestionInvoiceCandidateTypedDict",
+    "SuggestionInvoiceSuggestion",
+    "SuggestionInvoiceSuggestionTypedDict",
+    "SuggestionSource",
+    "SuggestionSuggestion",
+    "SuggestionSuggestionEvidence",
+    "SuggestionSuggestionEvidenceTypedDict",
+    "SuggestionSuggestionTypedDict",
+    "SuggestionType",
     "SyncAddonPricesRequest",
     "SyncAddonPricesRequestTypedDict",
     "SyncConfig",
@@ -4598,6 +4811,8 @@ __all__ = [
     "UpdateWalletRequestRequest",
     "UpdateWalletRequestRequestTypedDict",
     "UpdateWalletRequestTypedDict",
+    "UploadContractFile",
+    "UploadContractFileTypedDict",
     "UploadContractRequest",
     "UploadContractRequestTypedDict",
     "UsageAnalyticInstalment",
@@ -4626,6 +4841,7 @@ __all__ = [
     "Value",
     "ValueTypedDict",
     "VariableType",
+    "View",
     "ViewQueryRequest",
     "ViewQueryRequestTypedDict",
     "ViewResponse",
@@ -4903,8 +5119,31 @@ _dynamic_imports: dict[str, str] = {
     "AWSMarketplaceSyncConfigTypedDict": ".awsmarketplacesyncconfig",
     "AzureMarketplaceAgreement": ".azuremarketplaceagreement",
     "AzureMarketplaceAgreementTypedDict": ".azuremarketplaceagreement",
+    "BankAccountSource": ".bankaccountsource",
     "BankDetails": ".bankdetails",
     "BankDetailsTypedDict": ".bankdetails",
+    "BanktransactionAutoMatch": ".banktransaction_automatch",
+    "BanktransactionAutoMatchTypedDict": ".banktransaction_automatch",
+    "BanktransactionDetectedBankAccount": ".banktransaction_detectedbankaccount",
+    "BanktransactionDetectedBankAccountTypedDict": ".banktransaction_detectedbankaccount",
+    "BanktransactionMatchTally": ".banktransaction_matchtally",
+    "BanktransactionMatchTallyTypedDict": ".banktransaction_matchtally",
+    "BanktransactionStatementFile": ".banktransaction_statementfile",
+    "BanktransactionStatementFileTypedDict": ".banktransaction_statementfile",
+    "BanktransactionStatementRow": ".banktransaction_statementrow",
+    "BanktransactionStatementRowTypedDict": ".banktransaction_statementrow",
+    "BanktransactionSummary": ".banktransaction_summary",
+    "BanktransactionSummaryTypedDict": ".banktransaction_summary",
+    "BankTransactionReasonRequest": ".banktransactionreasonrequest",
+    "BankTransactionReasonRequestTypedDict": ".banktransactionreasonrequest",
+    "BankTransactionResponse": ".banktransactionresponse",
+    "BankTransactionResponseTypedDict": ".banktransactionresponse",
+    "BankTransactionSource": ".banktransactionsource",
+    "BankTransactionSplit": ".banktransactionsplit",
+    "BankTransactionSplitTypedDict": ".banktransactionsplit",
+    "BankTransactionSplitLine": ".banktransactionsplitline",
+    "BankTransactionSplitLineTypedDict": ".banktransactionsplitline",
+    "BankTransactionStatus": ".banktransactionstatus",
     "BillingAddress": ".billingaddress",
     "BillingAddressTypedDict": ".billingaddress",
     "BillingCadence": ".billingcadence",
@@ -5062,6 +5301,10 @@ _dynamic_imports: dict[str, str] = {
     "CommitmentUsageBreakdownTypedDict": ".commitmentusagebreakdown",
     "CommitmentUsageValue": ".commitmentusagevalue",
     "CommitmentUsageValueTypedDict": ".commitmentusagevalue",
+    "CommitStatementImportFile": ".commitstatementimportop",
+    "CommitStatementImportFileTypedDict": ".commitstatementimportop",
+    "CommitStatementImportRequest": ".commitstatementimportop",
+    "CommitStatementImportRequestTypedDict": ".commitstatementimportop",
     "CompleteContractDraftRequest": ".completecontractdraftop",
     "CompleteContractDraftRequestTypedDict": ".completecontractdraftop",
     "CompleteDraftRequest": ".completedraftrequest",
@@ -5074,6 +5317,10 @@ _dynamic_imports: dict[str, str] = {
     "ComputeInvoiceResponseTypedDict": ".computeinvoiceresponse",
     "ConfigurationDetails": ".configurationdetails",
     "ConfigurationDetailsTypedDict": ".configurationdetails",
+    "ConfirmBankTransactionRequestRequest": ".confirmbanktransactionop",
+    "ConfirmBankTransactionRequestRequestTypedDict": ".confirmbanktransactionop",
+    "ConfirmBankTransactionRequest": ".confirmbanktransactionrequest",
+    "ConfirmBankTransactionRequestTypedDict": ".confirmbanktransactionrequest",
     "ContractFilter": ".contract_filter",
     "ContractFilterOrder": ".contract_filter",
     "ContractFilterTypedDict": ".contract_filter",
@@ -5511,6 +5758,7 @@ _dynamic_imports: dict[str, str] = {
     "FXRateSource": ".fxratesource",
     "GCPMarketplaceAgreement": ".gcpmarketplaceagreement",
     "GCPMarketplaceAgreementTypedDict": ".gcpmarketplaceagreement",
+    "GCPMetricValueType": ".gcpmetricvaluetype",
     "GetActivityRequest": ".getactivityop",
     "GetActivityRequestTypedDict": ".getactivityop",
     "GetAddonByLookupKeyRequest": ".getaddonbylookupkeyop",
@@ -5525,6 +5773,8 @@ _dynamic_imports: dict[str, str] = {
     "GetAlertSettingsRequestTypedDict": ".getalertsettingsop",
     "GetAnalyticsViewRequest": ".getanalyticsviewop",
     "GetAnalyticsViewRequestTypedDict": ".getanalyticsviewop",
+    "GetBankTransactionRequest": ".getbanktransactionop",
+    "GetBankTransactionRequestTypedDict": ".getbanktransactionop",
     "GetBillingEntityRequest": ".getbillingentityop",
     "GetBillingEntityRequestTypedDict": ".getbillingentityop",
     "GetCheckoutSessionRequest": ".getcheckoutsessionop",
@@ -5642,6 +5892,8 @@ _dynamic_imports: dict[str, str] = {
     "GetSetupIntentProvider": ".getsetupintentop",
     "GetSetupIntentRequest": ".getsetupintentop",
     "GetSetupIntentRequestTypedDict": ".getsetupintentop",
+    "GetStatementImportProgressRequest": ".getstatementimportprogressop",
+    "GetStatementImportProgressRequestTypedDict": ".getstatementimportprogressop",
     "GetSubscriptionAddonAssociationsRequest": ".getsubscriptionaddonassociationsop",
     "GetSubscriptionAddonAssociationsRequestTypedDict": ".getsubscriptionaddonassociationsop",
     "GetSubscriptionEntitlementsRequest": ".getsubscriptionentitlementsop",
@@ -5720,6 +5972,8 @@ _dynamic_imports: dict[str, str] = {
     "GroupFilterTypedDict": ".groupfilter",
     "GroupResponse": ".groupresponse",
     "GroupResponseTypedDict": ".groupresponse",
+    "IgnoreBankTransactionRequest": ".ignorebanktransactionop",
+    "IgnoreBankTransactionRequestTypedDict": ".ignorebanktransactionop",
     "ImprovementDirection": ".improvementdirection",
     "InFlightCharge": ".inflightcharge",
     "InFlightChargeTypedDict": ".inflightcharge",
@@ -5827,6 +6081,8 @@ _dynamic_imports: dict[str, str] = {
     "ListAnalyticsViewsRequestTypedDict": ".listanalyticsviewsop",
     "ListAPIKeysRequest": ".listapikeysop",
     "ListAPIKeysRequestTypedDict": ".listapikeysop",
+    "ListBankTransactionsResponse": ".listbanktransactionsresponse",
+    "ListBankTransactionsResponseTypedDict": ".listbanktransactionsresponse",
     "ListBillingEntitiesOrder": ".listbillingentitiesop",
     "ListBillingEntitiesRequest": ".listbillingentitiesop",
     "ListBillingEntitiesRequestTypedDict": ".listbillingentitiesop",
@@ -5932,6 +6188,10 @@ _dynamic_imports: dict[str, str] = {
     "ListScheduledTasksResponseTypedDict": ".listscheduledtasksresponse",
     "ListSecretsResponse": ".listsecretsresponse",
     "ListSecretsResponseTypedDict": ".listsecretsresponse",
+    "ListStatementImportsRequest": ".liststatementimportsop",
+    "ListStatementImportsRequestTypedDict": ".liststatementimportsop",
+    "ListStatementImportsResponse": ".liststatementimportsresponse",
+    "ListStatementImportsResponseTypedDict": ".liststatementimportsresponse",
     "ListSubscriptionLineItemsResponse": ".listsubscriptionlineitemsresponse",
     "ListSubscriptionLineItemsResponseTypedDict": ".listsubscriptionlineitemsresponse",
     "ListSubscriptionSchedulesRequest": ".listsubscriptionschedulesop",
@@ -5953,6 +6213,13 @@ _dynamic_imports: dict[str, str] = {
     "ListTaxAssociationsResponseTypedDict": ".listtaxassociationsresponse",
     "ListTaxRatesResponse": ".listtaxratesresponse",
     "ListTaxRatesResponseTypedDict": ".listtaxratesresponse",
+    "Classification": ".listtransactionsop",
+    "ListTransactionsOrder": ".listtransactionsop",
+    "ListTransactionsRequest": ".listtransactionsop",
+    "ListTransactionsRequestTypedDict": ".listtransactionsop",
+    "ListTransactionsStatus": ".listtransactionsop",
+    "ReconciliationStatus": ".listtransactionsop",
+    "View": ".listtransactionsop",
     "ListUsageRecordsResponse": ".listusagerecordsresponse",
     "ListUsageRecordsResponseTypedDict": ".listusagerecordsresponse",
     "ListUsersResponse": ".listusersresponse",
@@ -5965,6 +6232,7 @@ _dynamic_imports: dict[str, str] = {
     "ListWorkflowsResponseTypedDict": ".listworkflowsresponse",
     "ManualBalanceDebitRequest": ".manualbalancedebitrequest",
     "ManualBalanceDebitRequestTypedDict": ".manualbalancedebitrequest",
+    "MatchClassification": ".matchclassification",
     "MatchedMeter": ".matchedmeter",
     "MatchedMeterTypedDict": ".matchedmeter",
     "MatchedPrice": ".matchedprice",
@@ -6062,6 +6330,10 @@ _dynamic_imports: dict[str, str] = {
     "PortalSessionResponseTypedDict": ".portalsessionresponse",
     "PreviewCommitmentBillingTermsRequest": ".previewcommitmentbillingtermsop",
     "PreviewCommitmentBillingTermsRequestTypedDict": ".previewcommitmentbillingtermsop",
+    "PreviewStatementImportFile": ".previewstatementimportop",
+    "PreviewStatementImportFileTypedDict": ".previewstatementimportop",
+    "PreviewStatementImportRequest": ".previewstatementimportop",
+    "PreviewStatementImportRequestTypedDict": ".previewstatementimportop",
     "PreviewSubscriptionChangeRequest": ".previewsubscriptionchangeop",
     "PreviewSubscriptionChangeRequestTypedDict": ".previewsubscriptionchangeop",
     "PreviewSubscriptionModifyRequest": ".previewsubscriptionmodifyop",
@@ -6149,6 +6421,8 @@ _dynamic_imports: dict[str, str] = {
     "RemoveAddonRequestTypedDict": ".removeaddonrequest",
     "RemoveUserRequest": ".removeuserop",
     "RemoveUserRequestTypedDict": ".removeuserop",
+    "ReopenBankTransactionRequest": ".reopenbanktransactionop",
+    "ReopenBankTransactionRequestTypedDict": ".reopenbanktransactionop",
     "ReplaceBillingTermsRequest": ".replacebillingtermsrequest",
     "ReplaceBillingTermsRequestTypedDict": ".replacebillingtermsrequest",
     "ReplaceCommitmentBillingTermsRequest": ".replacecommitmentbillingtermsop",
@@ -6283,6 +6557,12 @@ _dynamic_imports: dict[str, str] = {
     "SortDirection": ".sortdirection",
     "SourceUsageItem": ".sourceusageitem",
     "SourceUsageItemTypedDict": ".sourceusageitem",
+    "StatementDateOrder": ".statementdateorder",
+    "StatementImportProgressResponse": ".statementimportprogressresponse",
+    "StatementImportProgressResponseTypedDict": ".statementimportprogressresponse",
+    "StatementImportResponse": ".statementimportresponse",
+    "StatementImportResponseTypedDict": ".statementimportresponse",
+    "StatementRowStatus": ".statementrowstatus",
     "Status": ".status",
     "StorageExportConfig": ".storageexportconfig",
     "StorageExportConfigTypedDict": ".storageexportconfig",
@@ -6377,6 +6657,20 @@ _dynamic_imports: dict[str, str] = {
     "SubscriptionUsageByMetersResponseTypedDict": ".subscriptionusagebymetersresponse",
     "SuccessResponse": ".successresponse",
     "SuccessResponseTypedDict": ".successresponse",
+    "SuggestionCustomerCandidate": ".suggestion_customercandidate",
+    "SuggestionCustomerCandidateTypedDict": ".suggestion_customercandidate",
+    "SuggestionCustomerSuggestion": ".suggestion_customersuggestion",
+    "SuggestionCustomerSuggestionTypedDict": ".suggestion_customersuggestion",
+    "SuggestionInvoiceCandidate": ".suggestion_invoicecandidate",
+    "SuggestionInvoiceCandidateTypedDict": ".suggestion_invoicecandidate",
+    "SuggestionInvoiceSuggestion": ".suggestion_invoicesuggestion",
+    "SuggestionInvoiceSuggestionTypedDict": ".suggestion_invoicesuggestion",
+    "SuggestionSuggestion": ".suggestion_suggestion",
+    "SuggestionSuggestionTypedDict": ".suggestion_suggestion",
+    "SuggestionSuggestionEvidence": ".suggestion_suggestionevidence",
+    "SuggestionSuggestionEvidenceTypedDict": ".suggestion_suggestionevidence",
+    "SuggestionSource": ".suggestionsource",
+    "SuggestionType": ".suggestiontype",
     "SyncAddonPricesRequest": ".syncaddonpricesop",
     "SyncAddonPricesRequestTypedDict": ".syncaddonpricesop",
     "SyncConfig": ".syncconfig",
@@ -6593,8 +6887,8 @@ _dynamic_imports: dict[str, str] = {
     "UpdateWalletRequestTypedDict": ".updatewalletrequest",
     "UPIDetails": ".upidetails",
     "UPIDetailsTypedDict": ".upidetails",
-    "File": ".uploadcontractop",
-    "FileTypedDict": ".uploadcontractop",
+    "UploadContractFile": ".uploadcontractop",
+    "UploadContractFileTypedDict": ".uploadcontractop",
     "UploadContractRequest": ".uploadcontractop",
     "UploadContractRequestTypedDict": ".uploadcontractop",
     "UsageAnalyticInstalment": ".usageanalyticinstalment",

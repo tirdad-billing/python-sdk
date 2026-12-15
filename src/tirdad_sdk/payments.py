@@ -13,6 +13,7 @@ class Payments(BaseSDK):
     def list_payments(
         self,
         *,
+        bank_transaction_id: Optional[str] = None,
         currency: Optional[str] = None,
         destination_id: Optional[str] = None,
         destination_ids: Optional[Iterable[str]] = None,
@@ -41,6 +42,7 @@ class Payments(BaseSDK):
 
         Use when listing or searching payments (e.g. reconciliation UI or customer payment history). Returns a paginated list; supports filtering by customer, invoice, status.
 
+        :param bank_transaction_id: BankTransactionID keeps the payments a confirmed bank statement line wrote.
         :param currency:
         :param destination_id:
         :param destination_ids:
@@ -76,6 +78,7 @@ class Payments(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ListPaymentsRequest(
+            bank_transaction_id=bank_transaction_id,
             currency=currency,
             destination_id=destination_id,
             destination_ids=utils.unmarshal(destination_ids, Optional[List[str]]),
@@ -166,6 +169,7 @@ class Payments(BaseSDK):
     async def list_payments_async(
         self,
         *,
+        bank_transaction_id: Optional[str] = None,
         currency: Optional[str] = None,
         destination_id: Optional[str] = None,
         destination_ids: Optional[Iterable[str]] = None,
@@ -194,6 +198,7 @@ class Payments(BaseSDK):
 
         Use when listing or searching payments (e.g. reconciliation UI or customer payment history). Returns a paginated list; supports filtering by customer, invoice, status.
 
+        :param bank_transaction_id: BankTransactionID keeps the payments a confirmed bank statement line wrote.
         :param currency:
         :param destination_id:
         :param destination_ids:
@@ -229,6 +234,7 @@ class Payments(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ListPaymentsRequest(
+            bank_transaction_id=bank_transaction_id,
             currency=currency,
             destination_id=destination_id,
             destination_ids=utils.unmarshal(destination_ids, Optional[List[str]]),

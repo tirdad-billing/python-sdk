@@ -17,6 +17,8 @@ class GetEventsRequestTypedDict(TypedDict):
     r"""Event ID is the idempotency key for the event"""
     event_name: NotRequired[str]
     r"""Event name / Unique identifier for the event in your system"""
+    excluded_property_filters: NotRequired[Dict[str, List[str]]]
+    r"""Skip events matching any listed value on any of these properties. Missing properties pass."""
     external_customer_id: NotRequired[str]
     r"""Customer ID in your system that was sent with the event"""
     iter_first_key: NotRequired[str]
@@ -52,6 +54,9 @@ class GetEventsRequest(BaseModel):
 
     event_name: Optional[str] = None
     r"""Event name / Unique identifier for the event in your system"""
+
+    excluded_property_filters: Optional[Dict[str, List[str]]] = None
+    r"""Skip events matching any listed value on any of these properties. Missing properties pass."""
 
     external_customer_id: Optional[str] = None
     r"""Customer ID in your system that was sent with the event"""
@@ -92,6 +97,7 @@ class GetEventsRequest(BaseModel):
                 "end_time",
                 "event_id",
                 "event_name",
+                "excluded_property_filters",
                 "external_customer_id",
                 "iter_first_key",
                 "iter_last_key",

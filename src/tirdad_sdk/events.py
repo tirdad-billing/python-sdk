@@ -1860,6 +1860,7 @@ class Events(BaseSDK):
         end_time: Optional[datetime] = None,
         event_id: Optional[str] = None,
         event_name: Optional[str] = None,
+        excluded_property_filters: Optional[Mapping[str, Iterable[str]]] = None,
         external_customer_id: Optional[str] = None,
         iter_first_key: Optional[str] = None,
         iter_last_key: Optional[str] = None,
@@ -1883,6 +1884,7 @@ class Events(BaseSDK):
             Defaults to now if not provided
         :param event_id: Event ID is the idempotency key for the event
         :param event_name: Event name / Unique identifier for the event in your system
+        :param excluded_property_filters: Skip events matching any listed value on any of these properties. Missing properties pass.
         :param external_customer_id: Customer ID in your system that was sent with the event
         :param iter_first_key: First key to iterate over the events
         :param iter_last_key: Last key to iterate over the events
@@ -1913,6 +1915,9 @@ class Events(BaseSDK):
             end_time=end_time,
             event_id=event_id,
             event_name=event_name,
+            excluded_property_filters=utils.unmarshal(
+                excluded_property_filters, Optional[Dict[str, List[str]]]
+            ),
             external_customer_id=external_customer_id,
             iter_first_key=iter_first_key,
             iter_last_key=iter_last_key,
@@ -2005,6 +2010,7 @@ class Events(BaseSDK):
         end_time: Optional[datetime] = None,
         event_id: Optional[str] = None,
         event_name: Optional[str] = None,
+        excluded_property_filters: Optional[Mapping[str, Iterable[str]]] = None,
         external_customer_id: Optional[str] = None,
         iter_first_key: Optional[str] = None,
         iter_last_key: Optional[str] = None,
@@ -2028,6 +2034,7 @@ class Events(BaseSDK):
             Defaults to now if not provided
         :param event_id: Event ID is the idempotency key for the event
         :param event_name: Event name / Unique identifier for the event in your system
+        :param excluded_property_filters: Skip events matching any listed value on any of these properties. Missing properties pass.
         :param external_customer_id: Customer ID in your system that was sent with the event
         :param iter_first_key: First key to iterate over the events
         :param iter_last_key: Last key to iterate over the events
@@ -2058,6 +2065,9 @@ class Events(BaseSDK):
             end_time=end_time,
             event_id=event_id,
             event_name=event_name,
+            excluded_property_filters=utils.unmarshal(
+                excluded_property_filters, Optional[Dict[str, List[str]]]
+            ),
             external_customer_id=external_customer_id,
             iter_first_key=iter_first_key,
             iter_last_key=iter_last_key,

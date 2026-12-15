@@ -10,13 +10,13 @@ from typing import IO, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-class FileTypedDict(TypedDict):
+class UploadContractFileTypedDict(TypedDict):
     file_name: str
     content: Union[bytes, IO[bytes], io.IOBase]
     content_type: NotRequired[str]
 
 
-class File(BaseModel):
+class UploadContractFile(BaseModel):
     file_name: Annotated[
         str, pydantic.Field(alias="fileName"), FieldMetadata(multipart=True)
     ]
@@ -51,10 +51,12 @@ class File(BaseModel):
 
 
 class UploadContractRequestTypedDict(TypedDict):
-    file: FileTypedDict
+    file: UploadContractFileTypedDict
     r"""Contract file (PDF, PNG or JPG, up to 20 MB)"""
 
 
 class UploadContractRequest(BaseModel):
-    file: Annotated[File, FieldMetadata(multipart=MultipartFormMetadata(file=True))]
+    file: Annotated[
+        UploadContractFile, FieldMetadata(multipart=MultipartFormMetadata(file=True))
+    ]
     r"""Contract file (PDF, PNG or JPG, up to 20 MB)"""

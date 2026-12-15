@@ -95,7 +95,7 @@ with Tirdad(
 
 | Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `file`                                                              | [models.File](../../models/file.md)                                 | :heavy_check_mark:                                                  | Contract file (PDF, PNG or JPG, up to 20 MB)                        |
+| `file`                                                              | [models.UploadContractFile](../../models/uploadcontractfile.md)     | :heavy_check_mark:                                                  | Contract file (PDF, PNG or JPG, up to 20 MB)                        |
 | `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response

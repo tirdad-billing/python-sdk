@@ -1,0 +1,10 @@
+# SuggestionSuggestion
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `customer`                                                                                 | [Optional[models.SuggestionCustomerSuggestion]](../models/suggestioncustomersuggestion.md) | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `invoice`                                                                                  | [Optional[models.SuggestionInvoiceSuggestion]](../models/suggestioninvoicesuggestion.md)   | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `type`                                                                                     | [Optional[models.SuggestionType]](../models/suggestiontype.md)                             | :heavy_minus_sign:                                                                         | N/A                                                                                        |

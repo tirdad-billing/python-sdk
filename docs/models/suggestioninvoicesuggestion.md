@@ -1,0 +1,10 @@
+# SuggestionInvoiceSuggestion
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `evidence`                                                                                 | [Optional[models.SuggestionSuggestionEvidence]](../models/suggestionsuggestionevidence.md) | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `invoices`                                                                                 | List[[models.SuggestionInvoiceCandidate](../models/suggestioninvoicecandidate.md)]         | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `unapplied_amount`                                                                         | *Optional[str]*                                                                            | :heavy_minus_sign:                                                                         | N/A                                                                                        |

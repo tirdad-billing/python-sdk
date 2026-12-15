@@ -22,6 +22,8 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"payment"`
 - `"credit_note"`
 - `"refund"`
+- `"bank_transaction"`
+- `"alias"`
 - `"wallet"`
 - `"entitlement"`
 - `"checkout_session"`

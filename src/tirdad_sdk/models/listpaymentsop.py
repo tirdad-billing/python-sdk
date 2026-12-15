@@ -23,6 +23,8 @@ ListPaymentsStatus = Literal[
 
 
 class ListPaymentsRequestTypedDict(TypedDict):
+    bank_transaction_id: NotRequired[str]
+    r"""BankTransactionID keeps the payments a confirmed bank statement line wrote."""
     currency: NotRequired[str]
     destination_id: NotRequired[str]
     destination_ids: NotRequired[List[str]]
@@ -47,6 +49,12 @@ class ListPaymentsRequestTypedDict(TypedDict):
 
 
 class ListPaymentsRequest(BaseModel):
+    bank_transaction_id: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""BankTransactionID keeps the payments a confirmed bank statement line wrote."""
+
     currency: Annotated[
         Optional[str],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
@@ -148,6 +156,7 @@ class ListPaymentsRequest(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "bank_transaction_id",
                 "currency",
                 "destination_id",
                 "destination_ids",

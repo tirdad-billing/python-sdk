@@ -60,6 +60,7 @@ if TYPE_CHECKING:
     from tirdad_sdk.tax_associations import TaxAssociations
     from tirdad_sdk.tax_rates import TaxRates
     from tirdad_sdk.tenants import Tenants
+    from tirdad_sdk.transactions import Transactions
     from tirdad_sdk.usage_records import UsageRecords
     from tirdad_sdk.users import Users
     from tirdad_sdk.wallets import Wallets
@@ -114,6 +115,7 @@ class Tirdad(BaseSDK):
     tax_associations: "TaxAssociations"
     tax_rates: "TaxRates"
     tenants: "Tenants"
+    transactions: "Transactions"
     usage_records: "UsageRecords"
     users: "Users"
     wallets: "Wallets"
@@ -167,6 +169,7 @@ class Tirdad(BaseSDK):
         "tax_associations": ("tirdad_sdk.tax_associations", "TaxAssociations"),
         "tax_rates": ("tirdad_sdk.tax_rates", "TaxRates"),
         "tenants": ("tirdad_sdk.tenants", "Tenants"),
+        "transactions": ("tirdad_sdk.transactions", "Transactions"),
         "usage_records": ("tirdad_sdk.usage_records", "UsageRecords"),
         "users": ("tirdad_sdk.users", "Users"),
         "wallets": ("tirdad_sdk.wallets", "Wallets"),
