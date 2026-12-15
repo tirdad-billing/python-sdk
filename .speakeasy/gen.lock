@@ -1,17 +1,17 @@
 lockVersion: 2.0.0
-id: 3a5fb1bc-3085-4a29-9158-dd683bb2e359
+id: cc6bcce8-99b3-4039-a635-ee9821a70fe7
 management:
-  docChecksum: f1c56cfca99f448484b175893fa06baf
+  docChecksum: 184479681346912c8dbcc625f8ad0c36
   docVersion: "1.0"
   speakeasyVersion: 1.802.0
   generationVersion: 2.948.4
-  releaseVersion: 2.1.58
-  configChecksum: 3e9a6a021c4899215de6f0844e0b48e0
+  releaseVersion: 2.1.59
+  configChecksum: d0940b8c84add30144440624a95221b3
   published: true
 persistentEdits:
-  generation_id: b1e8f8d8-57b9-413b-8557-38a45057f3bd
-  pristine_commit_hash: 2a60e58c86a11323537254c610f3282ee5f73674
-  pristine_tree_hash: 429e9bdc4a69681f866928d678fdc299fb923acd
+  generation_id: fe8bb017-d72a-42fc-b547-a77de2201e45
+  pristine_commit_hash: 86f57796e317bc39b18e82a4635c009b44937293
+  pristine_tree_hash: 0401709b0944e3d568e5f0a523928eea3f34dfd1
 features:
   python:
     additionalDependencies: 1.1.0
@@ -5054,8 +5054,8 @@ trackedFiles:
     pristine_git_object: f9fc07660260ab51ce5b7de8ef41c1e48897a3db
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:9d794280bdb32e4dae2c7a65eabd0059a767d827
-    pristine_git_object: cfe6010b03bdac545d41d7fe510f337fb14dea85
+    last_write_checksum: sha1:82d663f5aee8f4f325dcd83c0746c8ef82f611b8
+    pristine_git_object: 102873de023c7b5ddfdad77f0f2850e0b9d897b7
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:adc9b741c12ad1591ab4870eabe20f0d0a86cd1a
@@ -5078,8 +5078,8 @@ trackedFiles:
     pristine_git_object: 25287402d8a523280da352f25ab6fd511e50f499
   src/tirdad_sdk/_version.py:
     id: 55a4ad0b1139
-    last_write_checksum: sha1:3d85553bf4d6c69c0dbbcf99414056638d0827dc
-    pristine_git_object: 8be61807d9579b7036cd36a46eea0b56c8a582e0
+    last_write_checksum: sha1:ec457fa0ba0e90e2401c88562d91fd085271d6b5
+    pristine_git_object: ecf0f7b218742d621c03a39915a06fd894c19b95
   src/tirdad_sdk/accounting_periods.py:
     id: cfbc1b1ff3b8
     last_write_checksum: sha1:cf4083680bd89f41d1ed6b8f5df1ec32fa5f8c17
