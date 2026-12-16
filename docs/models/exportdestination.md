@@ -1,0 +1,15 @@
+# ExportDestination
+
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `bucket`                                                           | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | Bucket name.                                                       |
+| `connection_id`                                                    | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | N/A                                                                |
+| `encryption`                                                       | [Optional[models.S3EncryptionType]](../models/s3encryptiontype.md) | :heavy_minus_sign:                                                 | N/A                                                                |
+| `endpoint_url`                                                     | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | Public https S3-compatible endpoint.                               |
+| `key_prefix`                                                       | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | Optional object key prefix.                                        |
+| `provider`                                                         | [Optional[models.SecretProvider]](../models/secretprovider.md)     | :heavy_minus_sign:                                                 | N/A                                                                |
+| `region`                                                           | *Optional[str]*                                                    | :heavy_minus_sign:                                                 | Cloud region, e.g. us-west-2.                                      |
+| `use_path_style`                                                   | *Optional[bool]*                                                   | :heavy_minus_sign:                                                 | Path-style addressing, needed for MinIO.                           |

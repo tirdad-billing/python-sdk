@@ -9,6 +9,7 @@
 * [commit_statement_import](#commit_statement_import) - Import a bank statement
 * [preview_statement_import](#preview_statement_import) - Preview a bank statement
 * [get_statement_import_progress](#get_statement_import_progress) - Get a statement import's progress
+* [retry_statement_matching](#retry_statement_matching) - Retry matching for a statement's failed lines
 * [get_bank_transaction](#get_bank_transaction) - Get a bank transaction
 * [confirm_bank_transaction](#confirm_bank_transaction) - Confirm a bank transaction
 * [ignore_bank_transaction](#ignore_bank_transaction) - Ignore a bank transaction
@@ -241,6 +242,48 @@ with Tirdad(
 | models.errors.ErrorResponse      | 404                              | application/json                 |
 | models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
 
+## retry_statement_matching
+
+Use when matching failed for some of an imported statement's lines (classification suggestion_failed), for example because the AI provider was out of credit or slow. Those lines go back to matching under the same 5-minute budget; poll the import's progress until classified equals total. Confirmed, ignored and person-edited lines are left alone. With all_pending, every pending line no person has handled (no customer or split chosen, not confirmed or ignored) goes back to matching, whatever matching made of it. A call with nothing to reset while some lines are still unclassified returns reset 0 and starts a run for them. When the run cannot be started the call fails with 503 and every reset line goes back to what it was, so it can be retried.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="retryStatementMatching" method="post" path="/transactions/imports/{file_sha256}/retry" -->
+```python
+from tirdad_sdk import Tirdad
+
+
+with Tirdad(
+    api_key_auth="<YOUR_API_KEY_HERE>",
+) as tirdad:
+
+    res = tirdad.transactions.retry_statement_matching(file_sha256="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                 | Type                                                                                      | Required                                                                                  | Description                                                                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `file_sha256`                                                                             | *str*                                                                                     | :heavy_check_mark:                                                                        | The file's file_sha256, from the import response                                          |
+| `all_pending`                                                                             | *Optional[bool]*                                                                          | :heavy_minus_sign:                                                                        | AllPending resets every pending line no person has handled, whatever matching made of it. |
+| `retries`                                                                                 | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                          | :heavy_minus_sign:                                                                        | Configuration to override the default retry behavior of the client.                       |
+
+### Response
+
+**[models.RetryStatementMatchingResponse](../../models/retrystatementmatchingresponse.md)**
+
+### Errors
+
+| Error Type                       | Status Code                      | Content Type                     |
+| -------------------------------- | -------------------------------- | -------------------------------- |
+| models.errors.ErrorResponse      | 400, 403, 404                    | application/json                 |
+| models.errors.ErrorResponse      | 503                              | application/json                 |
+| models.errors.TirdadDefaultError | 4XX, 5XX                         | \*/\*                            |
+
 ## get_bank_transaction
 
 Use to show one bank statement line: the line as read, what matching suggests, and once confirmed the customer and the split.
@@ -309,12 +352,12 @@ with Tirdad(
 
 ### Parameters
 
-| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `id`                                                                              | *str*                                                                             | :heavy_check_mark:                                                                | Bank transaction ID                                                               |
-| `lines`                                                                           | List[[models.BankTransactionSplitLine](../../models/banktransactionsplitline.md)] | :heavy_check_mark:                                                                | N/A                                                                               |
-| `customer_id`                                                                     | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | N/A                                                                               |
-| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
+| Parameter                                                               | Type                                                                    | Required                                                                | Description                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `id`                                                                    | *str*                                                                   | :heavy_check_mark:                                                      | Bank transaction ID                                                     |
+| `lines`                                                                 | List[[models.BanktransactionLine](../../models/banktransactionline.md)] | :heavy_check_mark:                                                      | N/A                                                                     |
+| `customer_id`                                                           | *Optional[str]*                                                         | :heavy_minus_sign:                                                      | N/A                                                                     |
+| `retries`                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)        | :heavy_minus_sign:                                                      | Configuration to override the default retry behavior of the client.     |
 
 ### Response
 

@@ -1,0 +1,9 @@
+# RemoveBillingEntityBrandingAssetRequest
+
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `id`                                                                                               | *str*                                                                                              | :heavy_check_mark:                                                                                 | Billing entity ID                                                                                  |
+| `asset`                                                                                            | [models.RemoveBillingEntityBrandingAssetAsset](../models/removebillingentitybrandingassetasset.md) | :heavy_check_mark:                                                                                 | Asset                                                                                              |

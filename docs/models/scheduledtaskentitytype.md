@@ -15,6 +15,7 @@ value: ScheduledTaskEntityType = "events"
 This is an open enum. Unrecognized values will not fail type checks.
 
 - `"events"`
+- `"raw_events"`
 - `"invoice"`
 - `"credit_topups"`
 - `"wallet_debits"`

@@ -15,6 +15,7 @@ class UpdateCommitmentRequestTypedDict(TypedDict):
     invoice_label: NotRequired[str]
     metadata: NotRequired[Dict[str, str]]
     name: NotRequired[str]
+    product_id: NotRequired[str]
 
 
 class UpdateCommitmentRequest(BaseModel):
@@ -29,10 +30,19 @@ class UpdateCommitmentRequest(BaseModel):
 
     name: Optional[str] = None
 
+    product_id: Optional[str] = None
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["end_date", "invoice_description", "invoice_label", "metadata", "name"]
+            [
+                "end_date",
+                "invoice_description",
+                "invoice_label",
+                "metadata",
+                "name",
+                "product_id",
+            ]
         )
         serialized = handler(self)
         m = {}

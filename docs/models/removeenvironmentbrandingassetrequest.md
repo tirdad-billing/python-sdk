@@ -1,0 +1,9 @@
+# RemoveEnvironmentBrandingAssetRequest
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `id`                                                                                           | *str*                                                                                          | :heavy_check_mark:                                                                             | Environment ID                                                                                 |
+| `asset`                                                                                        | [models.RemoveEnvironmentBrandingAssetAsset](../models/removeenvironmentbrandingassetasset.md) | :heavy_check_mark:                                                                             | Asset                                                                                          |

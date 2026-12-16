@@ -39,6 +39,7 @@ class CreateCommitmentRequestTypedDict(TypedDict):
     metadata: NotRequired[Dict[str, str]]
     overage_price: NotRequired[CommitmentPriceInputTypedDict]
     priority: NotRequired[int]
+    product_id: NotRequired[str]
     subscription_id: NotRequired[str]
     r"""SubscriptionID is required on POST /commitments and set server-side on inline commitments."""
     value: NotRequired[str]
@@ -85,6 +86,8 @@ class CreateCommitmentRequest(BaseModel):
 
     priority: Optional[int] = None
 
+    product_id: Optional[str] = None
+
     subscription_id: Optional[str] = None
     r"""SubscriptionID is required on POST /commitments and set server-side on inline commitments."""
 
@@ -107,6 +110,7 @@ class CreateCommitmentRequest(BaseModel):
                 "metadata",
                 "overage_price",
                 "priority",
+                "product_id",
                 "subscription_id",
                 "value",
             ]

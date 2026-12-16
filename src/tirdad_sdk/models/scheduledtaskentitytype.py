@@ -8,6 +8,7 @@ from typing import Literal, Union
 ScheduledTaskEntityType = Union[
     Literal[
         "events",
+        "raw_events",
         "invoice",
         "credit_topups",
         "wallet_debits",

@@ -62,6 +62,7 @@ class InvoiceLineItemResponseTypedDict(TypedDict):
     price_unit_amount: NotRequired[str]
     price_unit_id: NotRequired[str]
     quantity: NotRequired[str]
+    quantity_display: NotRequired[str]
     status: NotRequired[Status]
     subscription_id: NotRequired[str]
     subscription_line_item_id: NotRequired[str]
@@ -153,6 +154,8 @@ class InvoiceLineItemResponse(BaseModel):
 
     quantity: Optional[str] = None
 
+    quantity_display: Optional[str] = None
+
     status: Optional[Status] = None
 
     subscription_id: Optional[str] = None
@@ -209,6 +212,7 @@ class InvoiceLineItemResponse(BaseModel):
                 "price_unit_amount",
                 "price_unit_id",
                 "quantity",
+                "quantity_display",
                 "status",
                 "subscription_id",
                 "subscription_line_item_id",

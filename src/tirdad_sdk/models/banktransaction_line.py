@@ -7,14 +7,14 @@ from typing import Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class BankTransactionSplitLineTypedDict(TypedDict):
+class BanktransactionLineTypedDict(TypedDict):
     invoice_id: str
     amount: NotRequired[str]
     invoice_number: NotRequired[str]
     r"""InvoiceNumber is the invoice's number, set when the line is confirmed; a request's value is ignored."""
 
 
-class BankTransactionSplitLine(BaseModel):
+class BanktransactionLine(BaseModel):
     invoice_id: str
 
     amount: Optional[str] = None

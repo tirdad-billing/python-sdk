@@ -87,7 +87,7 @@ with Tirdad(
     api_key_auth="<YOUR_API_KEY_HERE>",
 ) as tirdad:
 
-    res = tirdad.scheduled_tasks.create_scheduled_task(entity_type="revenue_facts", interval="weekly")
+    res = tirdad.scheduled_tasks.create_scheduled_task(entity_type="usage_analytics", interval="weekly")
 
     # Handle response
     print(res)
@@ -101,6 +101,7 @@ with Tirdad(
 | `entity_type`                                                             | [models.ScheduledTaskEntityType](../../models/scheduledtaskentitytype.md) | :heavy_check_mark:                                                        | N/A                                                                       |
 | `interval`                                                                | [models.ScheduledTaskInterval](../../models/scheduledtaskinterval.md)     | :heavy_check_mark:                                                        | N/A                                                                       |
 | `connection_id`                                                           | *Optional[str]*                                                           | :heavy_minus_sign:                                                        | N/A                                                                       |
+| `destinations`                                                            | List[[models.ExportDestination](../../models/exportdestination.md)]       | :heavy_minus_sign:                                                        | Storage targets; excludes connection_id.                                  |
 | `email_config`                                                            | [Optional[models.ExportEmailConfig]](../../models/exportemailconfig.md)   | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `enabled`                                                                 | *Optional[bool]*                                                          | :heavy_minus_sign:                                                        | N/A                                                                       |
 | `job_config`                                                              | [Optional[models.S3JobConfig]](../../models/s3jobconfig.md)               | :heavy_minus_sign:                                                        | N/A                                                                       |
@@ -233,6 +234,7 @@ with Tirdad(
 | Parameter                                                               | Type                                                                    | Required                                                                | Description                                                             |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `id`                                                                    | *str*                                                                   | :heavy_check_mark:                                                      | Scheduled Task ID                                                       |
+| `destinations`                                                          | List[[models.ExportDestination](../../models/exportdestination.md)]     | :heavy_minus_sign:                                                      | Nil keeps; empty uses Tirdad storage.                                |
 | `email_config`                                                          | [Optional[models.ExportEmailConfig]](../../models/exportemailconfig.md) | :heavy_minus_sign:                                                      | N/A                                                                     |
 | `enabled`                                                               | *Optional[bool]*                                                        | :heavy_minus_sign:                                                      | N/A                                                                     |
 | `name`                                                                  | *Optional[str]*                                                         | :heavy_minus_sign:                                                      | N/A                                                                     |

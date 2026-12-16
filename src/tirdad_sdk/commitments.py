@@ -42,6 +42,7 @@ class Commitments(BaseSDK):
             Union[models.CommitmentPriceInput, models.CommitmentPriceInputTypedDict]
         ] = None,
         priority: Optional[int] = None,
+        product_id: Optional[str] = None,
         subscription_id: Optional[str] = None,
         value: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -71,6 +72,7 @@ class Commitments(BaseSDK):
         :param metadata:
         :param overage_price:
         :param priority:
+        :param product_id:
         :param subscription_id: SubscriptionID is required on POST /commitments and set server-side on inline commitments.
         :param value:
         :param retries: Override the default retry configuration for this method
@@ -112,6 +114,7 @@ class Commitments(BaseSDK):
                 overage_price, Optional[models.CommitmentPriceInput]
             ),
             priority=priority,
+            product_id=product_id,
             scope=utils.get_pydantic_model(scope, models.CommitmentScopeInput),
             start_date=start_date,
             subscription_id=subscription_id,
@@ -220,6 +223,7 @@ class Commitments(BaseSDK):
             Union[models.CommitmentPriceInput, models.CommitmentPriceInputTypedDict]
         ] = None,
         priority: Optional[int] = None,
+        product_id: Optional[str] = None,
         subscription_id: Optional[str] = None,
         value: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -249,6 +253,7 @@ class Commitments(BaseSDK):
         :param metadata:
         :param overage_price:
         :param priority:
+        :param product_id:
         :param subscription_id: SubscriptionID is required on POST /commitments and set server-side on inline commitments.
         :param value:
         :param retries: Override the default retry configuration for this method
@@ -290,6 +295,7 @@ class Commitments(BaseSDK):
                 overage_price, Optional[models.CommitmentPriceInput]
             ),
             priority=priority,
+            product_id=product_id,
             scope=utils.get_pydantic_model(scope, models.CommitmentScopeInput),
             start_date=start_date,
             subscription_id=subscription_id,
@@ -398,6 +404,7 @@ class Commitments(BaseSDK):
             Union[models.CommitmentPriceInput, models.CommitmentPriceInputTypedDict]
         ] = None,
         priority: Optional[int] = None,
+        product_id: Optional[str] = None,
         subscription_id: Optional[str] = None,
         value: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -427,6 +434,7 @@ class Commitments(BaseSDK):
         :param metadata:
         :param overage_price:
         :param priority:
+        :param product_id:
         :param subscription_id: SubscriptionID is required on POST /commitments and set server-side on inline commitments.
         :param value:
         :param retries: Override the default retry configuration for this method
@@ -468,6 +476,7 @@ class Commitments(BaseSDK):
                 overage_price, Optional[models.CommitmentPriceInput]
             ),
             priority=priority,
+            product_id=product_id,
             scope=utils.get_pydantic_model(scope, models.CommitmentScopeInput),
             start_date=start_date,
             subscription_id=subscription_id,
@@ -579,6 +588,7 @@ class Commitments(BaseSDK):
             Union[models.CommitmentPriceInput, models.CommitmentPriceInputTypedDict]
         ] = None,
         priority: Optional[int] = None,
+        product_id: Optional[str] = None,
         subscription_id: Optional[str] = None,
         value: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -608,6 +618,7 @@ class Commitments(BaseSDK):
         :param metadata:
         :param overage_price:
         :param priority:
+        :param product_id:
         :param subscription_id: SubscriptionID is required on POST /commitments and set server-side on inline commitments.
         :param value:
         :param retries: Override the default retry configuration for this method
@@ -649,6 +660,7 @@ class Commitments(BaseSDK):
                 overage_price, Optional[models.CommitmentPriceInput]
             ),
             priority=priority,
+            product_id=product_id,
             scope=utils.get_pydantic_model(scope, models.CommitmentScopeInput),
             start_date=start_date,
             subscription_id=subscription_id,
@@ -1257,6 +1269,7 @@ class Commitments(BaseSDK):
         invoice_label: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         name: Optional[str] = None,
+        product_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1272,6 +1285,7 @@ class Commitments(BaseSDK):
         :param invoice_label:
         :param metadata:
         :param name:
+        :param product_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1295,6 +1309,7 @@ class Commitments(BaseSDK):
                 invoice_label=invoice_label,
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 name=name,
+                product_id=product_id,
             ),
         )
 
@@ -1376,6 +1391,7 @@ class Commitments(BaseSDK):
         invoice_label: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         name: Optional[str] = None,
+        product_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1391,6 +1407,7 @@ class Commitments(BaseSDK):
         :param invoice_label:
         :param metadata:
         :param name:
+        :param product_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1414,6 +1431,7 @@ class Commitments(BaseSDK):
                 invoice_label=invoice_label,
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 name=name,
+                product_id=product_id,
             ),
         )
 

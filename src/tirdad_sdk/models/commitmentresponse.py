@@ -50,6 +50,7 @@ class CommitmentResponseTypedDict(TypedDict):
     on_early_termination: NotRequired[CommitmentEarlyTermination]
     overage_price_id: NotRequired[str]
     priority: NotRequired[int]
+    product_id: NotRequired[str]
     scope_entity_id: NotRequired[str]
     scope_entity_type: NotRequired[CommitmentScopeType]
     start_date: NotRequired[datetime]
@@ -118,6 +119,8 @@ class CommitmentResponse(BaseModel):
 
     priority: Optional[int] = None
 
+    product_id: Optional[str] = None
+
     scope_entity_id: Optional[str] = None
 
     scope_entity_type: Optional[CommitmentScopeType] = None
@@ -173,6 +176,7 @@ class CommitmentResponse(BaseModel):
                 "on_early_termination",
                 "overage_price_id",
                 "priority",
+                "product_id",
                 "scope_entity_id",
                 "scope_entity_type",
                 "start_date",

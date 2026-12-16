@@ -18,6 +18,7 @@ class UsageBreakdownItemTypedDict(TypedDict):
     r"""percentage is the percentage of total line item cost from this group (optional)"""
     usage: NotRequired[str]
     r"""usage is the total usage amount from this group (optional, for additional context)"""
+    usage_display: NotRequired[str]
 
 
 class UsageBreakdownItem(BaseModel):
@@ -36,10 +37,19 @@ class UsageBreakdownItem(BaseModel):
     usage: Optional[str] = None
     r"""usage is the total usage amount from this group (optional, for additional context)"""
 
+    usage_display: Optional[str] = None
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["cost", "event_count", "grouped_by", "percentage", "usage"]
+            [
+                "cost",
+                "event_count",
+                "grouped_by",
+                "percentage",
+                "usage",
+                "usage_display",
+            ]
         )
         serialized = handler(self)
         m = {}

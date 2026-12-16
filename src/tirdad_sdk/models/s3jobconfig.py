@@ -13,46 +13,46 @@ from typing_extensions import NotRequired, TypedDict
 
 class S3JobConfigTypedDict(TypedDict):
     bucket: NotRequired[str]
-    r"""S3 bucket name"""
+    r"""Bucket name."""
     compression: NotRequired[S3CompressionType]
     encryption: NotRequired[S3EncryptionType]
     endpoint_url: NotRequired[str]
-    r"""Custom S3-compatible endpoint URL; must be https on a publicly routable host"""
+    r"""Public https S3-compatible endpoint."""
     export_metadata_fields: NotRequired[List[ExportMetadataFieldTypedDict]]
     r"""Optional user-selected metadata columns"""
     key_prefix: NotRequired[str]
-    r"""Optional prefix for S3 keys (e.g., \"flexprice-exports/\")"""
+    r"""Optional object key prefix."""
     provider: NotRequired[SecretProvider]
     region: NotRequired[str]
-    r"""AWS region (e.g., \"us-west-2\")"""
+    r"""Cloud region, e.g. us-west-2."""
     use_path_style: NotRequired[bool]
-    r"""Use path-style addressing (required for MinIO)"""
+    r"""Path-style addressing, needed for MinIO."""
 
 
 class S3JobConfig(BaseModel):
     bucket: Optional[str] = None
-    r"""S3 bucket name"""
+    r"""Bucket name."""
 
     compression: Optional[S3CompressionType] = None
 
     encryption: Optional[S3EncryptionType] = None
 
     endpoint_url: Optional[str] = None
-    r"""Custom S3-compatible endpoint URL; must be https on a publicly routable host"""
+    r"""Public https S3-compatible endpoint."""
 
     export_metadata_fields: Optional[List[ExportMetadataField]] = None
     r"""Optional user-selected metadata columns"""
 
     key_prefix: Optional[str] = None
-    r"""Optional prefix for S3 keys (e.g., \"flexprice-exports/\")"""
+    r"""Optional object key prefix."""
 
     provider: Optional[SecretProvider] = None
 
     region: Optional[str] = None
-    r"""AWS region (e.g., \"us-west-2\")"""
+    r"""Cloud region, e.g. us-west-2."""
 
     use_path_style: Optional[bool] = None
-    r"""Use path-style addressing (required for MinIO)"""
+    r"""Path-style addressing, needed for MinIO."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

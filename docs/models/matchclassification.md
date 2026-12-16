@@ -26,3 +26,4 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"double_payment"`
 - `"currency_mismatch"`
 - `"not_customer_payment"`
+- `"suggestion_failed"`

@@ -22,3 +22,4 @@ value: Classification = "exact_match"
 - `"double_payment"`
 - `"currency_mismatch"`
 - `"not_customer_payment"`
+- `"suggestion_failed"`

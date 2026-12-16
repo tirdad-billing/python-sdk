@@ -12,6 +12,8 @@ class ScheduledTaskCapabilitiesResponseTypedDict(TypedDict):
     customer_filter: NotRequired[bool]
     r"""CustomerFilter is true when customer_filter exports are enabled."""
     email: NotRequired[ExportEmailCapabilityTypedDict]
+    multi_destination: NotRequired[bool]
+    r"""MultiDestination enables several destinations."""
 
 
 class ScheduledTaskCapabilitiesResponse(BaseModel):
@@ -20,9 +22,12 @@ class ScheduledTaskCapabilitiesResponse(BaseModel):
 
     email: Optional[ExportEmailCapability] = None
 
+    multi_destination: Optional[bool] = None
+    r"""MultiDestination enables several destinations."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["customer_filter", "email"])
+        optional_fields = set(["customer_filter", "email", "multi_destination"])
         serialized = handler(self)
         m = {}
 

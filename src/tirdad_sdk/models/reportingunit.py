@@ -9,7 +9,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class ReportingUnitTypedDict(TypedDict):
     conversion_rate: NotRequired[str]
-    r"""Multiplier: reporting_unit_value = unit_value * conversion_rate; must be > 0"""
+    r"""Base units per reporting unit. Must be positive."""
     unit_plural: NotRequired[str]
     r"""Display unit label, plural (e.g. \"seconds\")"""
     unit_singular: NotRequired[str]
@@ -18,7 +18,7 @@ class ReportingUnitTypedDict(TypedDict):
 
 class ReportingUnit(BaseModel):
     conversion_rate: Optional[str] = None
-    r"""Multiplier: reporting_unit_value = unit_value * conversion_rate; must be > 0"""
+    r"""Base units per reporting unit. Must be positive."""
 
     unit_plural: Optional[str] = None
     r"""Display unit label, plural (e.g. \"seconds\")"""
